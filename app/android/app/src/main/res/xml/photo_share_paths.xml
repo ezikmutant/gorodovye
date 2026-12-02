@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Откуда системное меню отправки может взять снимок. Перед отправкой
+     снимок копируется в кэш, в папку share/: свои фото лежат вне папок,
+     которые умеет раздавать FileProvider (`MainActivity.share`). -->
+<paths>
+    <cache-path name="share" path="share/" />
+</paths>

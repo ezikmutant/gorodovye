@@ -75,7 +75,7 @@ final chipPage = ComponentPage(
   ]),
   matrixTitle: 'Два состояния',
   matrix: (context) => Wrap(
-    spacing: Space.s2,
+    spacing: Space.s8,
     children: [
       DsChip(label: 'default', onTap: () {}),
       DsChip(label: 'selected', selected: true, onTap: () {}),
@@ -126,7 +126,7 @@ final filterRowPage = ComponentPage(
   ],
   build: (context, a, set) => Container(
     width: 240,
-    padding: const EdgeInsets.symmetric(vertical: Space.s2),
+    padding: const EdgeInsets.symmetric(vertical: Space.s8),
     decoration: BoxDecoration(
       color: S.surfaceDefault,
       borderRadius: BorderRadius.circular(Radii.md),
@@ -230,19 +230,19 @@ final spoilerPage = ComponentPage(
           child: Text('Подсказка',
               style: T.bodySm.copyWith(color: InkMode.light.textSubtle)),
         ),
-        const SizedBox(height: Space.s2),
+        const SizedBox(height: Space.s8),
         DsSpoiler(
           title: 'text · revealed',
           revealed: true,
           child: Text('Подсказка',
               style: T.bodySm.copyWith(color: InkMode.light.textSubtle)),
         ),
-        const SizedBox(height: Space.s2),
+        const SizedBox(height: Space.s8),
         DsSpoiler(
             title: 'photo · hidden',
             kind: DsSpoilerKind.photo,
             child: _photoSlot()),
-        const SizedBox(height: Space.s2),
+        const SizedBox(height: Space.s8),
         DsSpoiler(
           title: 'photo · revealed',
           kind: DsSpoilerKind.photo,
@@ -281,10 +281,10 @@ final spoilerPage = ComponentPage(
 Widget _photoSlot() => Column(
       children: [
         for (var i = 0; i < 3; i++) ...[
-          if (i > 0) const SizedBox(height: Space.s2),
+          if (i > 0) const SizedBox(height: Space.s8),
           Container(
             width: double.infinity,
-            height: Space.s40,
+            height: Space.s160,
             decoration: BoxDecoration(
               color: const [
                 S.surfaceTileSage,
@@ -419,9 +419,9 @@ final toastPage = ComponentPage(
     child: Column(
       children: [
         DsToastError(message: M.offlineMap, onAction: () {}),
-        const SizedBox(height: Space.s2),
+        const SizedBox(height: Space.s8),
         const DsToastError(message: M.offlineAlbum),
-        const SizedBox(height: Space.s2),
+        const SizedBox(height: Space.s8),
         DsToastError(message: M.saveFailed, onAction: () {}),
       ],
     ),
@@ -452,7 +452,8 @@ final inkStampPage = ComponentPage(
       type: 'DsStampForm',
       initial: DsStampForm.round,
       options: DsStampForm.values,
-      doc: 'round — круглая печать, signature — росчерк, block — прямоугольник.',
+      doc:
+          'round — круглая печать, signature — росчерк, block — прямоугольник.',
     ),
     Prop(
       name: 'ink',
@@ -480,15 +481,15 @@ final inkStampPage = ComponentPage(
     children: [
       for (final ink in _inks.entries)
         Padding(
-          padding: const EdgeInsets.only(bottom: Space.s4),
+          padding: const EdgeInsets.only(bottom: Space.s16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Mono(ink.key),
-              const SizedBox(height: Space.s2),
+              const SizedBox(height: Space.s8),
               Wrap(
-                spacing: Space.s5,
-                runSpacing: Space.s5,
+                spacing: Space.s20,
+                runSpacing: Space.s20,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   for (final form in DsStampForm.values)
@@ -517,4 +518,199 @@ final elementPages = <ComponentPage>[
   foundBadgePage,
   toastPage,
   inkStampPage,
+  filterPanelPage,
+  calendarPage,
 ];
+
+/// Панель фильтров целиком. Одна на карту и на альбом — это требование,
+/// а не совпадение: «поведение коллекций аналогично карте, чтоб компонент
+/// был один» (09.09.2026).
+final filterPanelPage = ComponentPage(
+  name: 'DsFilterPanel',
+  figma: 'MapFilters · 474:5189',
+  doc: 'Выпадающая панель, 240 в ширину. Собирается из групп: строки '
+      'с галочкой — «один из», чипы — «сколько угодно». Форма кодирует тип '
+      'выбора, объяснять это текстом не нужно. Имя историческое: панель '
+      'завелась на карте, а в фильтрах альбома (`716:5669`) стоит тот же '
+      'инстанс — меняется только содержимое групп. Пустых групп не бывает: '
+      'фильтровать не по чему — группу не передают вовсе.',
+  stage: Stage.sunken,
+  props: [
+    const Prop(
+      name: 'groups',
+      type: 'List<DsFilterGroup>',
+      initial: 'Сортировка + Коллекции',
+      kind: ControlKind.radio,
+      options: ['Сортировка + Коллекции', 'Только сортировка', 'Как на карте'],
+      doc: 'Группы сверху вниз, между ними линия. `DsFilterChoice` — строки '
+          'с галочкой, `DsFilterChips` — чипы со сбросом от двух выбранных.',
+    ),
+  ],
+  build: (context, a, set) => _FilterPanelDemo(shape: a.get<String>('groups')),
+  code: (a) => snippet('DsFilterPanel', [
+    'groups: [',
+    '  DsFilterChoice(title: \'Сортировка\', options: _orders,',
+    '      selected: _order, onPick: (o) => setState(() => _order = o)),',
+    '  DsFilterChips(title: \'Коллекции\', options: _all,',
+    '      selected: _picked, onToggle: _toggle, onClear: _clear),',
+    ']',
+  ]),
+  matrixTitle: 'Две группы и одна',
+  matrix: (context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: const [
+      _FilterPanelDemo(shape: 'Сортировка + Коллекции'),
+      SizedBox(width: Space.s24),
+      _FilterPanelDemo(shape: 'Только сортировка'),
+    ],
+  ),
+  notes: const [
+    'Сброс коллекций появляется, когда выбраны два чипа или больше.',
+    'Сброс встаёт первым в ряду — место у него постоянное, а конец ряда '
+        'переезжает при переносе строк.',
+  ],
+);
+
+class _FilterPanelDemo extends StatefulWidget {
+  const _FilterPanelDemo({required this.shape});
+
+  final String shape;
+
+  @override
+  State<_FilterPanelDemo> createState() => _FilterPanelDemoState();
+}
+
+class _FilterPanelDemoState extends State<_FilterPanelDemo> {
+  String _choice = 'Сначала новые';
+  final _picked = <String>{'Драконы'};
+
+  @override
+  Widget build(BuildContext context) {
+    final map = widget.shape == 'Как на карте';
+    final options = map
+        ? ['Все', 'Найдено', 'Не найдено']
+        : ['Сначала новые', 'Сначала старые', 'По алфавиту'];
+    if (!options.contains(_choice)) _choice = options.first;
+    return DsFilterPanel(groups: [
+      DsFilterChoice(
+        title: map ? 'Показывать' : 'Сортировка',
+        options: options,
+        selected: _choice,
+        onPick: (o) => setState(() => _choice = o),
+      ),
+      if (widget.shape != 'Только сортировка')
+        DsFilterChips(
+          title: 'Коллекции',
+          options: map
+              ? ['Звери', 'Птицы', 'Мифические', 'Без коллекции']
+              : ['Драконы', 'Совы', 'Новый год', 'Без коллекции'],
+          selected: _picked,
+          onToggle: (c) => setState(() {
+            if (!_picked.remove(c)) _picked.add(c);
+          }),
+          onClear: () => setState(_picked.clear),
+        ),
+    ]);
+  }
+}
+
+/// Календарь диапазона. В Figma его нет намеренно: «календарик можно рисовать
+/// сразу в коде» (09.09.2026).
+final calendarPage = ComponentPage(
+  name: 'DsCalendar',
+  figma: 'в макете нет · рисуется кодом',
+  doc: 'Месяц сеткой с выбором отрезка. Устройство взято с телеграмовского '
+      'выбора даты, краски и шрифты наши. Точки под числами — дни, когда '
+      'что-то нашли: календарь не только выбирает отрезок, но и показывает, '
+      'где искать нечего. Будущее не выбирается — находок там не бывает. '
+      'Компонент без памяти: месяц и отрезок приходят снаружи, а логика '
+      '«первый тап — начало, второй — конец» живёт внутри, потому что она '
+      'про календарь, а не про экран.',
+  stage: Stage.plain,
+  props: [
+    const Prop(
+      name: 'marked',
+      type: 'Set<DateTime>',
+      initial: true,
+      kind: ControlKind.toggle,
+      doc: 'Дни сборов. Точка под числом.',
+    ),
+    const Prop(
+      name: 'last',
+      type: 'DateTime?',
+      initial: true,
+      kind: ControlKind.toggle,
+      doc: 'Последний доступный день, обычно сегодня. Дальше выбирать нечего.',
+    ),
+  ],
+  build: (context, a, set) => _CalendarDemo(
+    marked: a.get<bool>('marked'),
+    capped: a.get<bool>('last'),
+  ),
+  code: (a) => snippet('DsCalendar', [
+    'month: _month',
+    'marked: _daysWithFinds',
+    'range: _range',
+    if (a.get<bool>('last')) 'last: DateTime.now()',
+    'onMonthChanged: (m) => setState(() => _month = m)',
+    'onRangeChanged: (r) => setState(() => _range = r)',
+  ]),
+  matrixTitle: 'Пустой и с выбранным отрезком',
+  matrix: (context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: const [
+      _CalendarDemo(marked: true, capped: true),
+      SizedBox(width: Space.s24),
+      _CalendarDemo(marked: true, capped: true, preset: true),
+    ],
+  ),
+  notes: const [
+    'Тап по готовому отрезку начинает новый, а не растягивает старый: иначе '
+        'из выбранной недели не выйти, не найдя сброс.',
+    'Один выбранный день — кружок, а не обрубок ленты: пока второй край '
+        'не выбран, ленте не от чего до чего идти.',
+  ],
+);
+
+class _CalendarDemo extends StatefulWidget {
+  const _CalendarDemo({
+    required this.marked,
+    required this.capped,
+    this.preset = false,
+  });
+
+  final bool marked;
+  final bool capped;
+  final bool preset;
+
+  @override
+  State<_CalendarDemo> createState() => _CalendarDemoState();
+}
+
+class _CalendarDemoState extends State<_CalendarDemo> {
+  static final _today = DateTime(2026, 9, 9);
+  DateTime _month = DateTime(2026, 9);
+  late DsDateRange? _range = widget.preset
+      ? DsDateRange(DateTime(2026, 9, 2), DateTime(2026, 9, 6))
+      : null;
+
+  static final _marked = <DateTime>{
+    for (final d in [1, 4, 5, 6, 9]) DateTime(2026, 9, d),
+    for (final d in [2, 3, 9, 14, 15, 21, 28]) DateTime(2026, 8, d),
+  };
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        width: 343,
+        child: DsCalendar(
+          month: _month,
+          marked: widget.marked ? _marked : const {},
+          range: _range,
+          last: widget.capped ? _today : null,
+          onMonthChanged: (m) => setState(() => _month = m),
+          onRangeChanged: (r) => setState(() => _range = r),
+        ),
+      );
+}

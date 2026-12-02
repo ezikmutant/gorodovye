@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Резервная копия Android 12+ (03.10.2026).
+
+     В облако (Google Диск, лимит 25 МБ на приложение) — только настройки
+     и находки: shared_preferences, килобайты. Без правил туда шло всё,
+     включая кэш фото мест и роликов (`media/`) и свои снимки (`photos/`),
+     лимит превышался, и Android останавливал копию целиком — находки
+     при смене телефона не переезжали.
+
+     При переносе прямо с телефона на телефон лимита нет — туда идут
+     и свои снимки. Кэш не нужен нигде: он скачается заново. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="." />
+        <include domain="root" path="photos/" />
+    </device-transfer>
+</data-extraction-rules>

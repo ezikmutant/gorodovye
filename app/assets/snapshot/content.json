@@ -1,0 +1,3700 @@
+{
+  "gorodovye": [
+    {
+      "address": "Сивцев Вражек, 11",
+      "arVariants": {
+        "15": "assets/babochka.ar15.e5f5fdce.webp"
+      },
+      "figureBox": [
+        0.0422,
+        0.2484,
+        0.9484,
+        0.85
+      ],
+      "findRadiusM": 90,
+      "id": "babochka",
+      "idlePreset": "breath",
+      "lat": 55.74752,
+      "locateHint": "В сквере",
+      "lon": 37.5958,
+      "lookPhotos": [
+        "assets/babochka-1.9269d4bd.webp",
+        "assets/babochka-2.3e49e8be.webp",
+        "assets/babochka-3.2ce05a4b.webp"
+      ],
+      "name": "Бабочка",
+      "posterUrl": "assets/babochka.poster.6543ced2.webp",
+      "spriteUrl": "assets/babochka.poster.6543ced2.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Небольшой сквер — выставка работ скульптора Александра Бурганова. Конкретно бабочка на руке называется «Экология»."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/babochka.sheet.first.9e2ac972.webp",
+      "videoSheetUrl": "assets/babochka.sheet.32694d9a.mp4"
+    },
+    {
+      "address": "Зеленая зона напротив Коломенской набережной, 10",
+      "arVariants": {
+        "15": "assets/belka-i-oreh.ar15.44f337a8.webp"
+      },
+      "figureBox": [
+        0.2766,
+        0.0563,
+        0.7234,
+        0.9437
+      ],
+      "findRadiusM": 40,
+      "id": "belka-i-oreh",
+      "idlePreset": "breath",
+      "lat": 55.67885,
+      "locateHint": "Белка видна с дорожки у воды, на том же дереве внизу — еще ящерица",
+      "lon": 37.70606,
+      "lookPhotos": [
+        "assets/belka-i-oreh-1.eb446fe2.webp",
+        "assets/belka-i-oreh-2.bd17bb7f.webp",
+        "assets/belka-i-oreh-3.69648f99.webp"
+      ],
+      "name": "Белка и орех",
+      "posterUrl": "assets/belka-i-oreh.poster.9fd66346.webp",
+      "sets": [
+        "na-derevyah"
+      ],
+      "spriteUrl": "assets/belka-i-oreh.poster.9fd66346.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "href": "https://yandex.ru/maps/?um=constructor%3Aa65c73340d36803148007d283295f98081d51548f9808c2efe53994318405716&source=constructorLink",
+              "t": "Карта рисунков на деревьях"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/belka-i-oreh.sheet.first.3a1699db.webp",
+      "videoSheetUrl": "assets/belka-i-oreh.sheet.dcffb3a6.mp4"
+    },
+    {
+      "address": "Средний Кисловский переулок, 5/6, стр.2",
+      "arVariants": {
+        "15": "assets/belka-s-pistoletom.ar15.91eed556.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.1,
+        0.15,
+        0.8906,
+        0.8922
+      ],
+      "findRadiusM": 50,
+      "id": "belka-s-pistoletom",
+      "idlePreset": "calm",
+      "lat": 55.75544,
+      "locateHint": "Белка находится во дворе, за воротами с таксой. Дверь обычно открыта, если толкнуть.",
+      "lon": 37.60357,
+      "lookPhotos": [
+        "assets/belka-s-pistoletom-1.92db75ae.webp",
+        "assets/belka-s-pistoletom-2.58c101a5.webp",
+        "assets/belka-s-pistoletom-3.e0868475.webp"
+      ],
+      "name": "Белка с пистолетом",
+      "posterUrl": "assets/belka-s-pistoletom.poster.bbc80e9a.webp",
+      "spriteUrl": "assets/belka-s-pistoletom.poster.bbc80e9a.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Белка — копия скульптуры, установленной в Будапеште. Там ее «подложили» к памятнику лейтенанту Коломбо — получилось, что детектив расследует убийство зверька."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "t": "Есть версия, что российскую копию сделал скульптор  Борис Черствый, чья мастерская располагалась в этом дворе — но якобы версия опровергнутая."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "t": "Зато по другой версии автор белки — тот же, что и у множества будапештских фигурок, Михаил Колодко. Председательнице  местного ТСЖ так понравилась оригинальная фигурка, что она упросила автора сделать копию."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/belka-s-pistoletom.sheet.first.eee00b9b.webp",
+      "videoSheetUrl": "assets/belka-s-pistoletom.sheet.bb33a820.mp4"
+    },
+    {
+      "address": "улица Пречистенка, 16/2",
+      "arVariants": {
+        "15": "assets/chetverka-loshadey.ar15.7eca6604.webp"
+      },
+      "figureBox": [
+        0.0328,
+        0.325,
+        0.9375,
+        0.7406
+      ],
+      "findRadiusM": 50,
+      "id": "chetverka-loshadey",
+      "idlePreset": "breath",
+      "lat": 55.74301,
+      "locateHint": "Фасад, выходящий на Пречистенский переулок, ближайший к Пречистинке",
+      "lon": 37.59599,
+      "lookPhotos": [
+        "assets/chetverka-loshadey-1.fd327637.webp",
+        "assets/chetverka-loshadey-2.d02ebccb.webp",
+        "assets/chetverka-loshadey-3.3a7d0dd8.webp"
+      ],
+      "name": "Четверка лошадей",
+      "posterUrl": "assets/chetverka-loshadey.poster.9ebf04c2.webp",
+      "spriteUrl": "assets/chetverka-loshadey.poster.9ebf04c2.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Сейчас здесь — Центральный дом учёных РАН."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/chetverka-loshadey.sheet.first.700b5fef.webp",
+      "videoSheetUrl": "assets/chetverka-loshadey.sheet.a941c339.mp4"
+    },
+    {
+      "address": "Набережная ЖК Ривер Парк",
+      "arVariants": {
+        "15": "assets/delfin-v-zatone.ar15.030a54b2.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.0922,
+        0.2687,
+        0.9031,
+        0.8828
+      ],
+      "findRadiusM": 40,
+      "id": "delfin-v-zatone",
+      "idlePreset": "breath",
+      "lat": 55.68496,
+      "locateHint": "На набережной, между причалом Нагатинский затон и пешеходным мостом",
+      "lon": 37.70007,
+      "lookPhotos": [
+        "assets/delfin-v-zatone-1.6d48b6b7.webp",
+        "assets/delfin-v-zatone-2.c563f0a6.webp"
+      ],
+      "name": "Дельфин в затоне",
+      "posterUrl": "assets/delfin-v-zatone.poster.6fc5091f.webp",
+      "sets": [
+        "vodnyy-mir"
+      ],
+      "spriteUrl": "assets/delfin-v-zatone.poster.6fc5091f.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Помимо дельфинов, еще есть собаки и бегемоты, а за углом — скаты"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/delfin-v-zatone.sheet.first.b9d1be90.webp",
+      "videoSheetUrl": "assets/delfin-v-zatone.sheet.860575a3.mp4"
+    },
+    {
+      "address": "Шоссе Энтузиастов, 31м",
+      "arVariants": {
+        "15": "assets/dinozavr-v-kustah.ar15.5db30167.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.1938,
+        0.0891,
+        0.7828,
+        0.9453
+      ],
+      "findRadiusM": 60,
+      "id": "dinozavr-v-kustah",
+      "idlePreset": "breath",
+      "lat": 55.76019,
+      "locateHint": "В кустах за кинотеатром Манас (прямо позади), между конным манежем и Шосе Энтузиастов",
+      "lon": 37.75552,
+      "lookPhotos": [
+        "assets/dinozavr-v-kustah-1.0cc3d52b.webp",
+        "assets/dinozavr-v-kustah-2.93d80dc7.webp",
+        "assets/dinozavr-v-kustah-3.eee18ea5.webp"
+      ],
+      "name": "Динозавр в кустах",
+      "posterUrl": "assets/dinozavr-v-kustah.poster.3f2fe6aa.webp",
+      "spriteUrl": "assets/dinozavr-v-kustah.poster.3f2fe6aa.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/dinozavr-v-kustah.sheet.first.17223332.webp",
+      "videoSheetUrl": "assets/dinozavr-v-kustah.sheet.d63c94b5.mp4"
+    },
+    {
+      "address": "Курсовой переулок, 1",
+      "arVariants": {
+        "15": "assets/dom-percovoy.ar15.8376481b.webp"
+      },
+      "figureBox": [
+        0.0563,
+        0.3016,
+        0.9297,
+        0.7781
+      ],
+      "findRadiusM": 100,
+      "id": "dom-percovoy",
+      "idlePreset": "breath",
+      "lat": 55.74249,
+      "locateHint": "Конкретно змею — на фасаде, который выходит на Храм Христа Спасителя, под балконами. Змея длинная, тянется от балкона к балкону",
+      "lon": 37.60641,
+      "lookPhotos": [
+        "assets/dom-percovoy-1.7f1ea256.webp",
+        "assets/dom-percovoy-2.1ebe1300.webp",
+        "assets/dom-percovoy-3.705605a1.webp",
+        "assets/dom-percovoy-4.8358f2bf.webp",
+        "assets/dom-percovoy-5.7b65a3d8.webp",
+        "assets/dom-percovoy-6.63786948.webp",
+        "assets/dom-percovoy-7.de2c9595.webp"
+      ],
+      "name": "Дом Перцовой",
+      "posterUrl": "assets/dom-percovoy.poster.1fc2808c.webp",
+      "secret": [
+        {
+          "spans": [
+            {
+              "t": "Домом до сих пор владеют Зинаида Александровна Перцова с ее супругом Петром Николаевичем.  Один из супругов уже давно мертв, что не мешает ему активно руководить капеллой."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "t": "В доме регулярно проводятся высокие ритуалы в формате званых вечеров."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "t": "С другой стороны Москвы-реки находится бар Стрелка, от которого до окон капеллы — 151 метр над водной гладью. И когда внутри Стрелки гуляет ОА, звук доносится до капеллы, никак не прикрытый защитными мерами, ориентированными на смертных. Это является бесконечным источником коммунальных конфликтов ОГ, экстатиков и дримспикеров. Вы не представляете, сколько ситуаций на БК было инспирировано на самом деле тем, что почтенный мэтр ОГ не мог больше слушать звуки современной музыки и кутежа с улицы."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "href": "https://unity-wod-serial.ru/index.php/%D0%94%D0%BE%D0%BC_%D0%9F%D0%B5%D1%80%D1%86%D0%BE%D0%B2%D0%BE%D0%B9",
+              "t": "Юнити"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "secretTitle": "Гостевая капелла Ордена Гермеса",
+      "spriteUrl": "assets/dom-percovoy.poster.1fc2808c.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Инициатором строительства был был инженер путей сообщения и меценат Пётр Николаевич Перцов. Он хотел создать пространство, где могли бы жить и работать талантливые художники и артисты — все еще за деньги, но с акцентом на творческую среду. В 1922 году Перцова арестовали, а в дом заселили советских военных деятелей, в том числе Троцкого."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/dom-percovoy.sheet.first.e83cbb4d.webp",
+      "videoSheetUrl": "assets/dom-percovoy.sheet.cb593abb.mp4"
+    },
+    {
+      "address": "Гоголевский бульвар, 21с1",
+      "arVariants": {
+        "15": "assets/dom-s-sovami.ar15.c438a4a7.webp"
+      },
+      "figureBox": [
+        0.0609,
+        0.2469,
+        0.9422,
+        0.8344
+      ],
+      "findRadiusM": 60,
+      "id": "dom-s-sovami",
+      "idlePreset": "breath",
+      "lat": 55.74771,
+      "locateHint": "Совы — над подъездами",
+      "lon": 37.59931,
+      "lookPhotos": [
+        "assets/dom-s-sovami-1.28930a1b.webp",
+        "assets/dom-s-sovami-2.bc898604.webp"
+      ],
+      "name": "Дом с совами",
+      "posterUrl": "assets/dom-s-sovami.poster.dfd0fe46.webp",
+      "sets": [
+        "sovy"
+      ],
+      "spriteUrl": "assets/dom-s-sovami.poster.dfd0fe46.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/dom-s-sovami.sheet.first.ab1b68ef.webp",
+      "videoSheetUrl": "assets/dom-s-sovami.sheet.2ea8f4eb.mp4"
+    },
+    {
+      "address": "улица Покровка, 15/16с1",
+      "arVariants": {
+        "15": "assets/dom-so-zveryami.ar15.5ac68608.webp"
+      },
+      "figureBox": [
+        0.1406,
+        0.05,
+        0.8906,
+        0.95
+      ],
+      "findRadiusM": 70,
+      "id": "dom-so-zveryami",
+      "idlePreset": "breath",
+      "lat": 55.75932,
+      "locateHint": "Такой фасад пропустить сложно...",
+      "lon": 37.64515,
+      "lookPhotos": [
+        "assets/dom-so-zveryami-1.e58f757f.webp",
+        "assets/dom-so-zveryami-2.4f1da866.webp",
+        "assets/dom-so-zveryami-3.281b5168.webp",
+        "assets/dom-so-zveryami-4.25d54268.webp",
+        "assets/dom-so-zveryami-5.6416c433.webp",
+        "assets/dom-so-zveryami-6.4bb3633a.webp"
+      ],
+      "name": "Дом со зверями",
+      "posterUrl": "assets/dom-so-zveryami.poster.2446adc3.webp",
+      "sets": [
+        "koshachi",
+        "pticy-ne-sovy",
+        "sovy"
+      ],
+      "spriteUrl": "assets/dom-so-zveryami.poster.2446adc3.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Доходный дом на Чистопрудном бульваре на деньги церкви (он даже назывался доходный дом при церкви Троицы на Грязех). Фантастические твари появились не в первой редакции планов — художник Вашков предложил изменить вид фасада, когда строительство уже началось. Говорят, звери вдохновлены резьбой на Дмитровском храме во Владимире."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/dom-so-zveryami.sheet.first.8168adb3.webp",
+      "videoSheetUrl": "assets/dom-so-zveryami.sheet.4abb3664.mp4"
+    },
+    {
+      "address": "Измайловский парк, аллея напротив 7-й парковой",
+      "arVariants": {
+        "15": "assets/drakon-s-gribami.ar15.81d99566.webp"
+      },
+      "figureBox": [
+        0.1531,
+        0.1359,
+        0.8656,
+        0.9328
+      ],
+      "findRadiusM": 50,
+      "id": "drakon-s-gribami",
+      "idlePreset": "breath",
+      "lat": 55.78491,
+      "locateHint": "Прямо возле тропинки, на березе, если смотреть в сторону метро, довольно бледный",
+      "lon": 37.78592,
+      "lookPhotos": [
+        "assets/drakon-s-gribami-1.fe01ece5.webp",
+        "assets/drakon-s-gribami-2.07fd20d3.webp"
+      ],
+      "name": "Дракон с грибами",
+      "posterUrl": "assets/drakon-s-gribami.poster.e2113f66.webp",
+      "sets": [
+        "na-derevyah"
+      ],
+      "spriteUrl": "assets/drakon-s-gribami.poster.e2113f66.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "href": "https://yandex.ru/maps/?um=constructor%3Aa65c73340d36803148007d283295f98081d51548f9808c2efe53994318405716&source=constructorLink",
+              "t": "Карта рисунков на деревьях"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/drakon-s-gribami.sheet.first.a24097ed.webp",
+      "videoSheetUrl": "assets/drakon-s-gribami.sheet.77cd60dd.mp4"
+    },
+    {
+      "address": "Парк Измайлово",
+      "arVariants": {
+        "15": "assets/dva-filina.ar15.10906dc8.webp"
+      },
+      "figureBox": [
+        0.3438,
+        0.05,
+        0.6547,
+        0.9812
+      ],
+      "findRadiusM": 60,
+      "id": "dva-filina",
+      "idlePreset": "breath",
+      "lat": 55.78454,
+      "locateHint": "Видны с тропинки, раздвоенное дерево",
+      "lon": 37.78667,
+      "lookPhotos": [
+        "assets/dva-filina-1.085b8e30.webp",
+        "assets/dva-filina-2.cf83ebec.webp"
+      ],
+      "name": "Два филина",
+      "posterUrl": "assets/dva-filina.poster.01d4dbd1.webp",
+      "sets": [
+        "na-derevyah",
+        "sovy"
+      ],
+      "spriteUrl": "assets/dva-filina.poster.01d4dbd1.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "href": "https://yandex.ru/maps/?um=constructor%3Aa65c73340d36803148007d283295f98081d51548f9808c2efe53994318405716&source=constructorLink",
+              "t": "Карта рисунков на деревьях"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/dva-filina.sheet.first.b1000d5e.webp",
+      "videoSheetUrl": "assets/dva-filina.sheet.39da9574.mp4"
+    },
+    {
+      "address": "Молочный переулок, 1",
+      "arVariants": {
+        "15": "assets/dvulikiy-yanus.ar15.1196023f.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.1281,
+        0.1172,
+        0.9156,
+        0.9219
+      ],
+      "findRadiusM": 50,
+      "id": "dvulikiy-yanus",
+      "idlePreset": "breath",
+      "lat": 55.73898,
+      "locateHint": "В угловом сквере. Сейчас Янус за забором и оценить его со второго лица, возможно, не получится.",
+      "lon": 37.60242,
+      "lookPhotos": [
+        "assets/dvulikiy-yanus-1.737e8102.webp",
+        "assets/dvulikiy-yanus-2.85015b80.webp"
+      ],
+      "name": "Двуликий Янус",
+      "posterUrl": "assets/dvulikiy-yanus.poster.fba4a73d.webp",
+      "spriteUrl": "assets/dvulikiy-yanus.poster.fba4a73d.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/dvulikiy-yanus.sheet.first.44fe5003.webp",
+      "videoSheetUrl": "assets/dvulikiy-yanus.sheet.ef10f08c.mp4"
+    },
+    {
+      "address": "Парк искусств Музеон",
+      "arVariants": {
+        "15": "assets/edinorog-iz-muzeona.ar15.da4a7103.webp"
+      },
+      "figureBox": [
+        0.1281,
+        0.1172,
+        0.7625,
+        0.9469
+      ],
+      "findRadiusM": 70,
+      "id": "edinorog-iz-muzeona",
+      "idlePreset": "breath",
+      "lat": 55.73586,
+      "locateHint": "В скоплении скульптур  возле того края Третьяковки, что дальше от Парка Горького",
+      "lon": 37.60815,
+      "lookPhotos": [
+        "assets/edinorog-iz-muzeona-1.d0ad8fce.webp"
+      ],
+      "name": "Единорог из Музеона",
+      "posterUrl": "assets/edinorog-iz-muzeona.poster.59c90337.webp",
+      "secret": [
+        {
+          "spans": [
+            {
+              "t": "В Музеоне можно найти представителей разных фракций ОА: экстатиков, вампиров (до прихода Обсидиановой Бабочки), подменышей."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "t": "Негласно на этой территории проходят светские и творческие «дуэли» между представителями Культа Экстаза. Разумеется, активность экстатиков вдохновляет и привлекает туда обычных людей."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "t": "Место не принадлежит фактически ни одному из известных экстатиков города, однако является общепризнанной площадкой для самовыражения и соревнования в области музыки, искусства, живописи, инсталляций."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "href": "https://unity-wod-serial.ru/index.php/%D0%9C%D1%83%D0%B7%D0%B5%D0%BE%D0%BD",
+              "t": "Юнити"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "spriteUrl": "assets/edinorog-iz-muzeona.poster.59c90337.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Местность, где сейчас находится парк «Музеон», когда-то звалась Бабьим городком."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "t": "По легенде, когда на Москву шел с набегом хан Тохтамыш, жители укрылись за стенами Кремля. И вот якобы 50 женщин, или, как их тогда называли, баб, к закрытию ворот не успели. По другой версии в Кремль их не пустил воевода, опасаясь голода. Но, завидев неприятеля, женщины не испугались, а дали ему отпор — практически проиллюстрировав фразу про коня на скаку."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "t": "Присланных от татар посланцев обезглавили, и женщины держали оборону еще два дня, пока за ними не приплыли лодки и героических дам не забрали наконец в Кремль: бабы едят мало, а проблемы решают круто."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "t": "Есть, конечно, и более прозаическая версия происхождения названия — бабами раньше звали сваи, которыми укрепляли топкий берег Москвы-реки."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/edinorog-iz-muzeona.sheet.first.9350a6a3.webp",
+      "videoSheetUrl": "assets/edinorog-iz-muzeona.sheet.22a15d53.mp4"
+    },
+    {
+      "address": "Нащокинский переулок, 8",
+      "arVariants": {
+        "15": "assets/edinorog-pod-baldahinom.ar15.285b0f0d.webp"
+      },
+      "figureBox": [
+        0.0484,
+        0.0563,
+        0.9453,
+        0.9422
+      ],
+      "findRadiusM": 50,
+      "id": "edinorog-pod-baldahinom",
+      "idlePreset": "breath",
+      "lat": 55.74587,
+      "locateHint": "Над входом",
+      "lon": 37.59867,
+      "lookPhotos": [
+        "assets/edinorog-pod-baldahinom-1.7c02d6cd.webp",
+        "assets/edinorog-pod-baldahinom-2.5ea1a187.webp",
+        "assets/edinorog-pod-baldahinom-3.5351bd1d.webp"
+      ],
+      "name": "Единорог под балдахином",
+      "posterUrl": "assets/edinorog-pod-baldahinom.poster.e584d59e.webp",
+      "spriteUrl": "assets/edinorog-pod-baldahinom.poster.e584d59e.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Готический доходный дом был построен в самом конце XIX века. А вот горгулья тут появилась только в 2005 году в ходе реставрации. Был ли раньше единорог, разные источники пишут как-то скромно и с сомнением."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/edinorog-pod-baldahinom.sheet.first.24fed41f.webp",
+      "videoSheetUrl": "assets/edinorog-pod-baldahinom.sheet.4e82ddc4.mp4"
+    },
+    {
+      "address": "Измайловский парк",
+      "arVariants": {
+        "15": "assets/ezhik-v-tumane.ar15.19f4ec0e.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.1234,
+        0.0281,
+        0.8625,
+        0.9812
+      ],
+      "findRadiusM": 60,
+      "id": "ezhik-v-tumane",
+      "idlePreset": "breath",
+      "lat": 55.77822,
+      "locateHint": "Дерево прямо у асфальтированной дорожки, если идти к метро — справа",
+      "lon": 37.78291,
+      "lookPhotos": [
+        "assets/ezhik-v-tumane-1.b43a5cb8.webp",
+        "assets/ezhik-v-tumane-2.df890a43.webp",
+        "assets/ezhik-v-tumane-3.8b7b379c.webp"
+      ],
+      "name": "Ежик в тумане",
+      "posterUrl": "assets/ezhik-v-tumane.poster.948fd759.webp",
+      "sets": [
+        "na-derevyah"
+      ],
+      "spriteUrl": "assets/ezhik-v-tumane.poster.948fd759.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "href": "https://yandex.ru/maps/?um=constructor%3Aa65c73340d36803148007d283295f98081d51548f9808c2efe53994318405716&source=constructorLink",
+              "t": "Карта рисунков на деревьях"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/ezhik-v-tumane.sheet.first.e961d7c0.webp",
+      "videoSheetUrl": "assets/ezhik-v-tumane.sheet.2dd4e2cf.mp4"
+    },
+    {
+      "address": "Коломенская набережная, зеленая зона напротив дома 8",
+      "arVariants": {
+        "15": "assets/fenek.ar15.fd8cc09e.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.0766,
+        0.1656,
+        0.8281,
+        0.9078
+      ],
+      "findRadiusM": 50,
+      "id": "fenek",
+      "idlePreset": "breath",
+      "lat": 55.68042,
+      "locateHint": "Виден с главной дорожки, если идти к Кленовому бульвару — справа. На соседнем дереве еще енот",
+      "lon": 37.70757,
+      "lookPhotos": [
+        "assets/fenek-1.2e05afe3.webp",
+        "assets/fenek-2.592df948.webp"
+      ],
+      "name": "Фенек",
+      "posterUrl": "assets/fenek.poster.db6e4df2.webp",
+      "sets": [
+        "na-derevyah"
+      ],
+      "spriteUrl": "assets/fenek.poster.db6e4df2.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "href": "https://yandex.ru/maps/?um=constructor%3Aa65c73340d36803148007d283295f98081d51548f9808c2efe53994318405716&source=constructorLink",
+              "t": "Карта рисунков на деревьях"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/fenek.sheet.first.f523948a.webp",
+      "videoSheetUrl": "assets/fenek.sheet.527316c2.mp4"
+    },
+    {
+      "address": "Измайловский парк, аллея напротив 7-й парковой",
+      "arVariants": {
+        "15": "assets/fioletovyy-slon.ar15.4a2977ca.webp"
+      },
+      "figureBox": [
+        0.1116,
+        0.0566,
+        0.9245,
+        0.9403
+      ],
+      "findRadiusM": 40,
+      "id": "fioletovyy-slon",
+      "idlePreset": "breath",
+      "lat": 55.78791,
+      "locateHint": "Измайловский 75, в парке напротив подземного перехода. Прямо у асфальтрованной площадки, дерево за скамейкой",
+      "lon": 37.79425,
+      "lookPhotos": [
+        "assets/fioletovyy-slon-1.7321f171.webp",
+        "assets/fioletovyy-slon-2.2bdacbb2.webp",
+        "assets/fioletovyy-slon-3.ebe5f0fc.webp"
+      ],
+      "name": "Фиолетовый слон",
+      "posterUrl": "assets/fioletovyy-slon.poster.8cf72882.webp",
+      "sets": [
+        "na-derevyah"
+      ],
+      "spriteUrl": "assets/fioletovyy-slon.poster.8cf72882.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "href": "https://yandex.ru/maps/?um=constructor%3Aa65c73340d36803148007d283295f98081d51548f9808c2efe53994318405716&source=constructorLink",
+              "t": "Карта рисунков на деревьях"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/fioletovyy-slon.sheet.first.d44a6bf3.webp",
+      "videoSheetUrl": "assets/fioletovyy-slon.sheet.639fe509.mp4"
+    },
+    {
+      "address": "улица Кузнецкий Мост, 22с4",
+      "arVariants": {
+        "15": "assets/golubi.ar15.92c4df4e.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.1328,
+        0.0953,
+        0.8031,
+        0.9406
+      ],
+      "findRadiusM": 40,
+      "id": "golubi",
+      "idlePreset": "breath",
+      "lat": 55.76125,
+      "locateHint": "Сбоку от метро за туалетом, возле Дома работников искусств",
+      "lon": 37.62444,
+      "lookPhotos": [
+        "assets/golubi-1.eb52f3d5.webp"
+      ],
+      "name": "Голуби",
+      "posterUrl": "assets/golubi.poster.76907dbf.webp",
+      "sets": [
+        "pticy-ne-sovy"
+      ],
+      "spriteUrl": "assets/golubi.poster.76907dbf.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Перед памятником — эмблема «ЦДРИ-75» (Центральный дом работников искусств). Окрестные голуби памятник себе, похоже, ценят."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/golubi.sheet.first.8b0df246.webp",
+      "videoSheetUrl": "assets/golubi.sheet.9ab1643b.mp4"
+    },
+    {
+      "address": "улица Спиридоновка, 17",
+      "arVariants": {
+        "15": "assets/gorgulya-kotoraya-boitsya-vysoty.ar15.c4ebac1e.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.1062,
+        0.1047,
+        0.8938,
+        0.8703
+      ],
+      "findRadiusM": 60,
+      "id": "gorgulya-kotoraya-boitsya-vysoty",
+      "idlePreset": "breath",
+      "lat": 55.7613,
+      "locateHint": "Особняк Зинаиды Морозовой. Псевдо-горгулья (потому что из нее не идет водосток) живет со стороны ближе к воротам — правда, в сам особняк попасть нельзя. На водостоках есть еще горгульи — уже настоящие.",
+      "lon": 37.59118,
+      "lookPhotos": [
+        "assets/gorgulya-kotoraya-boitsya-vysoty-1.843abe9b.webp",
+        "assets/gorgulya-kotoraya-boitsya-vysoty-2.15c470ef.webp",
+        "assets/gorgulya-kotoraya-boitsya-vysoty-3.6e9ccea0.webp"
+      ],
+      "name": "Горгулья, которая боится высоты",
+      "posterUrl": "assets/gorgulya-kotoraya-boitsya-vysoty.poster.74d07407.webp",
+      "spriteUrl": "assets/gorgulya-kotoraya-boitsya-vysoty.poster.74d07407.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Если быть технически корректным, никакая не горгулья — так называются только те архитектурные элементы, которые являются водостоками. Но в современности горгульями стали звать любых подобного вида существ."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "t": "Здание, где она живает — особняк Зинаиды Морозовой. Он считается одним из самых ярких образцов московского модерна и знаковой работой архитектора Шехтеля."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "t": "Внутрь и на территорию хода нет — это режимный дом приемов МИД."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/gorgulya-kotoraya-boitsya-vysoty.sheet.first.f57afdf9.webp",
+      "videoSheetUrl": "assets/gorgulya-kotoraya-boitsya-vysoty.sheet.be45d8f5.mp4"
+    },
+    {
+      "address": "Малый Кисловский переулок, 5А/8с1",
+      "arVariants": {
+        "15": "assets/gorgulya-na-posolstve.ar15.efd81343.webp"
+      },
+      "figureBox": [
+        0.0828,
+        0.0641,
+        0.8984,
+        0.9187
+      ],
+      "findRadiusM": 50,
+      "id": "gorgulya-na-posolstve",
+      "idlePreset": "calm",
+      "lat": 55.75499,
+      "locateHint": "По краям крыши со стороны Малого Кисловского",
+      "lon": 37.60229,
+      "lookPhotos": [
+        "assets/gorgulya-na-posolstve-1.b1622afb.webp"
+      ],
+      "name": "Горгулья на посольстве",
+      "posterUrl": "assets/gorgulya-na-posolstve.poster.2ae35c03.webp",
+      "spriteUrl": "assets/gorgulya-na-posolstve.poster.2ae35c03.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Усадьба Наумова — Олениной — Думнова сменила много владельцев. Горела в пожаре 1812 года, восстанавливалась. Горгулий (как их все называют, но все еще настоящая горгулья — только с водостоком!) сюда водрузили во время реконструкции 1894 года."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/gorgulya-na-posolstve.sheet.first.46de7ac0.webp",
+      "videoSheetUrl": "assets/gorgulya-na-posolstve.sheet.d8004a56.mp4"
+    },
+    {
+      "address": "улица Остоженка, 20",
+      "arVariants": {
+        "15": "assets/gornye-kozly.ar15.9f597d7e.webp"
+      },
+      "figureBox": [
+        0.1203,
+        0.1047,
+        0.8203,
+        0.9203
+      ],
+      "findRadiusM": 50,
+      "id": "gornye-kozly",
+      "idlePreset": "breath",
+      "lat": 55.74117,
+      "locateHint": "Над окнами третьего этажа",
+      "lon": 37.59835,
+      "lookPhotos": [
+        "assets/gornye-kozly-1.10d78dc3.webp",
+        "assets/gornye-kozly-2.fc64f0ef.webp",
+        "assets/gornye-kozly-3.db9bb01b.webp"
+      ],
+      "name": "Горные козлы",
+      "posterUrl": "assets/gornye-kozly.poster.78ab73da.webp",
+      "spriteUrl": "assets/gornye-kozly.poster.78ab73da.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/gornye-kozly.sheet.first.a854dcab.webp",
+      "videoSheetUrl": "assets/gornye-kozly.sheet.b2067849.mp4"
+    },
+    {
+      "address": "Гончарная улица, 7/4с1",
+      "arVariants": {
+        "15": "assets/gremlin-kak-iskusstvo-prinadlezhit-narodu.ar15.9bfc8004.webp"
+      },
+      "figureBox": [
+        0.15,
+        0.1078,
+        0.7953,
+        0.8906
+      ],
+      "findRadiusM": 40,
+      "id": "gremlin-kak-iskusstvo-prinadlezhit-narodu",
+      "idlePreset": "breath",
+      "lat": 55.74568,
+      "locateHint": "У торца здания со стороны Рюмина переулка",
+      "lon": 37.64648,
+      "lookPhotos": [
+        "assets/gremlin-kak-iskusstvo-prinadlezhit-narodu-1.b29d69da.webp",
+        "assets/gremlin-kak-iskusstvo-prinadlezhit-narodu-2.63f12034.webp",
+        "assets/gremlin-kak-iskusstvo-prinadlezhit-narodu-3.179f963e.webp"
+      ],
+      "name": "Гремлин (как искусство принадлежит народу)",
+      "posterUrl": "assets/gremlin-kak-iskusstvo-prinadlezhit-narodu.poster.a222103b.webp",
+      "spriteUrl": "assets/gremlin-kak-iskusstvo-prinadlezhit-narodu.poster.a222103b.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Особняк Филевского — деревянное здание в самом центре Москвы. Будете на месте — посмотрите на его наличники, карнизы, резьбу! Сейчас внутри культурное пространство и бар, так что во дворик, и особняк можно проникнуть."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/gremlin-kak-iskusstvo-prinadlezhit-narodu.sheet.first.534991f3.webp",
+      "videoSheetUrl": "assets/gremlin-kak-iskusstvo-prinadlezhit-narodu.sheet.d8ef43c7.mp4"
+    },
+    {
+      "address": "Гагаринский переулок, 11",
+      "arVariants": {
+        "15": "assets/grifon-klassicheskiy.ar15.b967fed2.webp"
+      },
+      "figureBox": [
+        0.1437,
+        0.1953,
+        0.8594,
+        0.9219
+      ],
+      "findRadiusM": 50,
+      "id": "grifon-klassicheskiy",
+      "idlePreset": "breath",
+      "lat": 55.7446,
+      "locateHint": "По обеим сторонам крыши",
+      "lon": 37.59705,
+      "lookPhotos": [
+        "assets/grifon-klassicheskiy-1.46213d62.webp",
+        "assets/grifon-klassicheskiy-2.edada43a.webp",
+        "assets/grifon-klassicheskiy-3.d1338b21.webp"
+      ],
+      "name": "Грифон классический",
+      "posterUrl": "assets/grifon-klassicheskiy.poster.95de4517.webp",
+      "spriteUrl": "assets/grifon-klassicheskiy.poster.95de4517.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Больше, чем грифоны, внимание привлекает резьба над входом — топор и лопатка в треугольнике (линейке) и прочие инструменты. Но, похоже, архитектор Фалеев, который построил дом для себя, был не масоном, а гражданским инженером, и набор — его профессиональный. Но вдруг масоном он тоже был!"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/grifon-klassicheskiy.sheet.first.70c20225.webp",
+      "videoSheetUrl": "assets/grifon-klassicheskiy.sheet.085f9345.mp4"
+    },
+    {
+      "address": "улица Воздвиженка, 18/9",
+      "arVariants": {
+        "15": "assets/grifon-na-vozdvizhenke.ar15.d03c256c.webp"
+      },
+      "figureBox": [
+        0.1,
+        0.0875,
+        0.9234,
+        0.9313
+      ],
+      "findRadiusM": 50,
+      "id": "grifon-na-vozdvizhenke",
+      "idlePreset": "lively",
+      "lat": 55.75324,
+      "locateHint": "Усадьба Шаховского, герб над главным входом",
+      "lon": 37.60285,
+      "lookPhotos": [
+        "assets/grifon-na-vozdvizhenke-1.e8b866e1.webp",
+        "assets/grifon-na-vozdvizhenke-2.a9597908.webp",
+        "assets/grifon-na-vozdvizhenke-3.0afc4dfb.webp"
+      ],
+      "name": "Грифон на Воздвиженке",
+      "posterUrl": "assets/grifon-na-vozdvizhenke.poster.69a8890c.webp",
+      "sets": [
+        "grifony"
+      ],
+      "spriteUrl": "assets/grifon-na-vozdvizhenke.poster.69a8890c.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Усадьба Шаховского, а герб — Осиповых."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "t": "Был пожалован действительному статскому советнику Дмитрию Тимофеевичу Осиповскому в 1878."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "t": "Если представить его цветным, то герб такой: в лазоревом поле, усеянном золотыми шестилучевыми звездами, изображена золотая же башня, над которой – серебряные комета, в виде хвостатой шестилучевой звезды, и полумесяц. На щите - дворянский коронованный шлем; в нашлемнике – три страусовых пера: лазоревое между золотыми. Лазоревый намет подбит геральдически: справа золотом, а слева – серебром. Щитодержатели – золотые грифон и лев, имеющие червленое вооружение (глаза, языки, когти)."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "t": "Так что вообще-то грифончик должен бы быть золотым."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/grifon-na-vozdvizhenke.sheet.first.5068eede.webp",
+      "videoSheetUrl": "assets/grifon-na-vozdvizhenke.sheet.eda42230.mp4"
+    },
+    {
+      "address": "улцица Варварка, 10",
+      "arVariants": {
+        "15": "assets/grifon-romanovyh.ar15.0d2afcb2.webp"
+      },
+      "figureBox": [
+        0.1609,
+        0.0234,
+        0.8422,
+        0.9016
+      ],
+      "findRadiusM": 70,
+      "id": "grifon-romanovyh",
+      "idlePreset": "breath",
+      "lat": 55.75276,
+      "locateHint": "Грифонов на палатах несколько, подойдет любой — на флюгере и над дверью, выходящей на Варварку",
+      "lon": 37.62922,
+      "lookPhotos": [
+        "assets/grifon-romanovyh-1.f5f70ea0.webp",
+        "assets/grifon-romanovyh-2.55a1b4b9.webp",
+        "assets/grifon-romanovyh-3.61e10d4a.webp",
+        "assets/grifon-romanovyh-4.a032716f.webp"
+      ],
+      "name": "Грифон Романовых",
+      "posterUrl": "assets/grifon-romanovyh.poster.59a1be6f.webp",
+      "secret": [
+        {
+          "spans": [
+            {
+              "t": "Палаты Романовых стали излюбленным местом тусовок молодежи Империи Полумесяца."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "t": "Духи надежды часто посещают это место, где молодые волки любят вырваться из-под присмотра старших и обсуждают, как они бы сделали, дай им волю. У палат есть уютный задний дворик, скрытый от глаз, где можно проводить небольшие ритуалы."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "t": "«Ящик шампанского», — слышится здесь почти всегда."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "href": "https://unity-wod-serial.ru/index.php/%D0%9F%D0%B0%D0%BB%D0%B0%D1%82%D1%8B_%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%D0%BE%D0%B2%D1%8B%D1%85",
+              "t": "Юнити"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "secretTitle": "Модная туса для юных среброклыков",
+      "sets": [
+        "grifony"
+      ],
+      "spriteUrl": "assets/grifon-romanovyh.poster.59a1be6f.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Грифон — родовой герб Романовых"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/grifon-romanovyh.sheet.first.0c2fee78.webp",
+      "videoSheetUrl": "assets/grifon-romanovyh.sheet.9422b8bb.mp4"
+    },
+    {
+      "address": "улица Кузнецкий Мост, 19с1",
+      "arVariants": {
+        "15": "assets/grifon-rusalka.ar15.a1692c22.webp"
+      },
+      "figureBox": [
+        0.175,
+        0.0359,
+        0.7922,
+        0.9688
+      ],
+      "findRadiusM": 50,
+      "id": "grifon-rusalka",
+      "idlePreset": "breath",
+      "lat": 55.76207,
+      "locateHint": "Пассаж Гагарина, по краям от «триумфальной арки».",
+      "lon": 37.62579,
+      "lookPhotos": [
+        "assets/grifon-rusalka-1.922db008.webp",
+        "assets/grifon-rusalka-2.f69376e7.webp"
+      ],
+      "name": "Грифон-русалка",
+      "posterUrl": "assets/grifon-rusalka.poster.afb5c1f8.webp",
+      "sets": [
+        "grifony"
+      ],
+      "spriteUrl": "assets/grifon-rusalka.poster.afb5c1f8.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Необычные грифоны с гиппокампьими хвостами стоят по обе стороны от арки с кораблем, рострой, кадуцеем... в общем, всем и сразу для обозначения торгового процветания и доставки товаров! (наверное)."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/grifon-rusalka.sheet.first.cb61edba.webp",
+      "videoSheetUrl": "assets/grifon-rusalka.sheet.bc1b8352.mp4"
+    },
+    {
+      "address": "1-й Казачий переулок, 6с1",
+      "arVariants": {
+        "15": "assets/grifony-dinozavroobraznye.ar15.24e32604.webp"
+      },
+      "figureBox": [
+        0.0422,
+        0.1578,
+        0.9281,
+        0.8953
+      ],
+      "findRadiusM": 50,
+      "id": "grifony-dinozavroobraznye",
+      "idlePreset": "breath",
+      "lat": 55.73502,
+      "locateHint": "Под окнами первого этажа, на уровне глаз",
+      "lon": 37.62282,
+      "lookPhotos": [
+        "assets/grifony-dinozavroobraznye-1.9dbebefc.webp",
+        "assets/grifony-dinozavroobraznye-2.dbb86691.webp"
+      ],
+      "name": "Грифоны динозаврообразные",
+      "posterUrl": "assets/grifony-dinozavroobraznye.poster.7c195665.webp",
+      "sets": [
+        "grifony"
+      ],
+      "spriteUrl": "assets/grifony-dinozavroobraznye.poster.7c195665.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Как и с большинством таких усадеб, владельцы дома в начале XX века бежали — на этот раз в Палестину. Сейчас после многих перепетий здесь находится арт-пространство."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/grifony-dinozavroobraznye.sheet.first.fe7a604d.webp",
+      "videoSheetUrl": "assets/grifony-dinozavroobraznye.sheet.c2474029.mp4"
+    },
+    {
+      "address": "Пятницкая улица, 25А",
+      "arVariants": {
+        "15": "assets/hatiko.ar15.ef9bd16f.webp"
+      },
+      "figureBox": [
+        0.2281,
+        0.0453,
+        0.9313,
+        0.9719
+      ],
+      "findRadiusM": 50,
+      "id": "hatiko",
+      "idlePreset": "breath",
+      "lat": 55.74156,
+      "locateHint": "Возле кафе",
+      "lon": 37.62867,
+      "lookPhotos": [
+        "assets/hatiko-1.e3cd198f.webp"
+      ],
+      "name": "Хатико",
+      "posterUrl": "assets/hatiko.poster.e67fb30d.webp",
+      "sets": [
+        "sobaki"
+      ],
+      "spriteUrl": "assets/hatiko.poster.e67fb30d.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/hatiko.sheet.first.d1d811b2.webp",
+      "videoSheetUrl": "assets/hatiko.sheet.77ab2c4d.mp4"
+    },
+    {
+      "address": "Сквер Бажова, угол улицы Бажова и Малахитовой",
+      "arVariants": {
+        "15": "assets/hozyayka-mednoy-gory.ar15.ed772e03.webp"
+      },
+      "figureBox": [
+        0.3109,
+        0.0516,
+        0.6813,
+        0.9625
+      ],
+      "findRadiusM": 50,
+      "id": "hozyayka-mednoy-gory",
+      "idlePreset": "breath",
+      "lat": 55.8325,
+      "locateHint": "Между Данилой-мастером и Серебряным копытцем",
+      "lon": 37.65957,
+      "lookPhotos": [
+        "assets/hozyayka-mednoy-gory-1.3579f87b.webp"
+      ],
+      "name": "Хозяйка Медной горы",
+      "posterUrl": "assets/hozyayka-mednoy-gory.poster.db662de3.webp",
+      "spriteUrl": "assets/hozyayka-mednoy-gory.poster.db662de3.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/hozyayka-mednoy-gory.sheet.first.f7d4cddb.webp",
+      "videoSheetUrl": "assets/hozyayka-mednoy-gory.sheet.7758b5f6.mp4"
+    },
+    {
+      "address": "Мясницкая улица, 40с4",
+      "arVariants": {
+        "15": "assets/igrayuschie-tigryata.ar15.2c414cfe.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.0991,
+        0.0613,
+        0.8884,
+        0.9371
+      ],
+      "findRadiusM": 50,
+      "id": "igrayuschie-tigryata",
+      "idlePreset": "breath",
+      "lat": 55.76709,
+      "locateHint": "Тигрята видны с Мясницкой улицы",
+      "lon": 37.64185,
+      "lookPhotos": [
+        "assets/igrayuschie-tigryata-1.bacd7bea.webp",
+        "assets/igrayuschie-tigryata-2.37da6e2a.webp"
+      ],
+      "name": "Играющие тигрята",
+      "posterUrl": "assets/igrayuschie-tigryata.poster.95b30f6e.webp",
+      "sets": [
+        "koshachi"
+      ],
+      "spriteUrl": "assets/igrayuschie-tigryata.poster.95b30f6e.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "В здании позади тигрят находится штаб-квартира центра по сохранению амурского тигра."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/igrayuschie-tigryata.sheet.first.7d430b4a.webp",
+      "videoSheetUrl": "assets/igrayuschie-tigryata.sheet.c9e88503.mp4"
+    },
+    {
+      "address": "Денежный переулок, 5с1",
+      "arVariants": {
+        "15": "assets/italyanskie-drakonchiki.ar15.3cca9287.webp"
+      },
+      "figureBox": [
+        0.0734,
+        0.1156,
+        0.8688,
+        0.9203
+      ],
+      "findRadiusM": 60,
+      "id": "italyanskie-drakonchiki",
+      "idlePreset": "breath",
+      "lat": 55.74315,
+      "locateHint": "Драконо- и грифонообразных созданий на посольстве несколько, конкретно эти — рядом с полукруглой рамой окон",
+      "lon": 37.58764,
+      "lookPhotos": [
+        "assets/italyanskie-drakonchiki-1.e4cba8c8.webp",
+        "assets/italyanskie-drakonchiki-2.5e168e76.webp"
+      ],
+      "name": "Итальянские дракончики",
+      "posterUrl": "assets/italyanskie-drakonchiki.poster.0864cd37.webp",
+      "sets": [
+        "grifony"
+      ],
+      "spriteUrl": "assets/italyanskie-drakonchiki.poster.0864cd37.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/italyanskie-drakonchiki.sheet.first.2dfd8907.webp",
+      "videoSheetUrl": "assets/italyanskie-drakonchiki.sheet.54a64214.mp4"
+    },
+    {
+      "address": "Измайловский парк, недалеко от Шоссе Энтузиастов, 74/2",
+      "arVariants": {
+        "15": "assets/kaban-u-lohani.ar15.e59609db.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.1844,
+        0.1484,
+        0.7812,
+        0.9484
+      ],
+      "findRadiusM": 60,
+      "id": "kaban-u-lohani",
+      "idlePreset": "breath",
+      "lat": 55.7673,
+      "locateHint": "Тропа Зеленое кольцо, выше пятилучевой развилки",
+      "lon": 37.78335,
+      "lookPhotos": [
+        "assets/kaban-u-lohani-1.5fdf51c4.webp",
+        "assets/kaban-u-lohani-2.11a839de.webp",
+        "assets/kaban-u-lohani-3.98c89403.webp",
+        "assets/kaban-u-lohani-4.abc16e11.webp"
+      ],
+      "name": "Кабан у лохани",
+      "posterUrl": "assets/kaban-u-lohani.poster.d9b05abb.webp",
+      "spriteUrl": "assets/kaban-u-lohani.poster.d9b05abb.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/kaban-u-lohani.sheet.first.9d616f07.webp",
+      "videoSheetUrl": "assets/kaban-u-lohani.sheet.5016eaa2.mp4"
+    },
+    {
+      "address": "Парк Свиблово",
+      "arVariants": {
+        "15": "assets/karp-iz-sviblovo.ar15.ea315dc4.webp"
+      },
+      "figureBox": [
+        0.1969,
+        0.0406,
+        0.7562,
+        0.9469
+      ],
+      "findRadiusM": 50,
+      "id": "karp-iz-sviblovo",
+      "idlePreset": "breath",
+      "lat": 55.85375,
+      "locateHint": "У моста к Храму Воздуха, вправо от Троицкой Церкви",
+      "lon": 37.63571,
+      "lookPhotos": [
+        "assets/karp-iz-sviblovo-1.a9e87adc.webp",
+        "assets/karp-iz-sviblovo-2.424b2d80.webp"
+      ],
+      "name": "Карп из Свиблово",
+      "posterUrl": "assets/karp-iz-sviblovo.poster.99d920a6.webp",
+      "sets": [
+        "vodnyy-mir"
+      ],
+      "spriteUrl": "assets/karp-iz-sviblovo.poster.99d920a6.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Увы, родник не питьевой"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/karp-iz-sviblovo.sheet.first.afacf885.webp",
+      "videoSheetUrl": "assets/karp-iz-sviblovo.sheet.bab2a78e.mp4"
+    },
+    {
+      "address": "Во дворах у детской площадки, издалека видно дерево (дуб с цепью и русалкой)",
+      "arVariants": {
+        "15": "assets/kot-i-rusalka.ar15.f75fe1a0.webp"
+      },
+      "figureBox": [
+        0.2547,
+        0.0359,
+        0.6859,
+        0.9719
+      ],
+      "findRadiusM": 50,
+      "id": "kot-i-rusalka",
+      "idlePreset": "breath",
+      "lat": 55.68271,
+      "locateHint": "Кленовый бульвар, 10к2",
+      "lon": 37.67229,
+      "lookPhotos": [
+        "assets/kot-i-rusalka-1.bf380529.webp",
+        "assets/kot-i-rusalka-2.95c6dbee.webp"
+      ],
+      "name": "Кот и русалка",
+      "posterUrl": "assets/kot-i-rusalka.poster.ddc83dce.webp",
+      "sets": [
+        "koshachi"
+      ],
+      "spriteUrl": "assets/kot-i-rusalka.poster.ddc83dce.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/kot-i-rusalka.sheet.first.a9a98f3e.webp",
+      "videoSheetUrl": "assets/kot-i-rusalka.sheet.9b959b00.mp4"
+    },
+    {
+      "address": "Измайловский парк, восточный берег Красного пруда",
+      "arVariants": {
+        "15": "assets/kot-s-fonarem.ar15.34f500f3.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.325,
+        0.0375,
+        0.6516,
+        0.9703
+      ],
+      "findRadiusM": 80,
+      "id": "kot-s-fonarem",
+      "idlePreset": "breath",
+      "lat": 55.77359,
+      "locateHint": "Восточнее Красного пруда, чуть севернее главной дорожки (дерево видно с нее)",
+      "lon": 37.77525,
+      "lookPhotos": [
+        "assets/kot-s-fonarem-1.f33456dd.webp",
+        "assets/kot-s-fonarem-2.bab8a240.webp",
+        "assets/kot-s-fonarem-3.e311efa4.webp"
+      ],
+      "name": "Кот с фонарем",
+      "posterUrl": "assets/kot-s-fonarem.poster.70d3693d.webp",
+      "secret": [
+        {
+          "spans": [
+            {
+              "t": "Он же «Каэрн Полумесяца», центральный каэрн Российской Империи на протяжении уже многих лет. Раскинулся на территории Измайловского парка, но, как и всегда в случае каэрнов, точное место входа закрыто от посетителей. Говорят, в центре каэрна находится в умбре огромный и очень старый терем. Раньше, поговаривают в тереме жил кабал «Кошачья колыбель» и те женщины, которые связаны феями из них, а потом это стало местом каэрна. Символ каэрна — жар-птица."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "href": "https://unity-wod-serial.ru/index.php/%D0%98%D0%B7%D0%BC%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D1%8D%D1%80%D0%BD",
+              "t": "Юнити"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "secretTitle": "Измайловский каэрн",
+      "sets": [
+        "koshachi",
+        "na-derevyah"
+      ],
+      "spriteUrl": "assets/kot-s-fonarem.poster.70d3693d.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "href": "https://yandex.ru/maps/?um=constructor%3Aa65c73340d36803148007d283295f98081d51548f9808c2efe53994318405716&source=constructorLink",
+              "t": "Карта рисунков на деревьях"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/kot-s-fonarem.sheet.first.62fb1b5d.webp",
+      "videoSheetUrl": "assets/kot-s-fonarem.sheet.69f70529.mp4"
+    },
+    {
+      "address": "1-й Казачий переулок, 8с1",
+      "arVariants": {
+        "15": "assets/kot-uchenyy-i-art-ograda.ar15.778ae5db.webp"
+      },
+      "figureBox": [
+        0.3578,
+        0.0703,
+        0.6734,
+        0.9547
+      ],
+      "findRadiusM": 60,
+      "id": "kot-uchenyy-i-art-ograda",
+      "idlePreset": "breath",
+      "lat": 55.73505,
+      "locateHint": "Забор превращен в арт-объект — не пропустить. Кот на дубе с золотой цепью",
+      "lon": 37.6221,
+      "lookPhotos": [
+        "assets/kot-uchenyy-i-art-ograda-1.ce0be670.webp",
+        "assets/kot-uchenyy-i-art-ograda-2.eecd972b.webp",
+        "assets/kot-uchenyy-i-art-ograda-3.832b077a.webp",
+        "assets/kot-uchenyy-i-art-ograda-4.a38eed04.webp",
+        "assets/kot-uchenyy-i-art-ograda-5.b4e9ef17.webp"
+      ],
+      "name": "Кот ученый и арт-ограда",
+      "posterUrl": "assets/kot-uchenyy-i-art-ograda.poster.0c4c4c41.webp",
+      "sets": [
+        "koshachi"
+      ],
+      "spriteUrl": "assets/kot-uchenyy-i-art-ograda.poster.0c4c4c41.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "За забором — деревянный дом. По слухам, жилец одной из квартир — художник. Еще говорят, что раньше в этом доме был единственный в Москве независимый книжный."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/kot-uchenyy-i-art-ograda.sheet.first.a5777761.webp",
+      "videoSheetUrl": "assets/kot-uchenyy-i-art-ograda.sheet.a9454320.mp4"
+    },
+    {
+      "address": "улица Земляной Вал, 59/2с1",
+      "arVariants": {
+        "15": "assets/kotik-na-podushke.ar15.4c80a243.webp"
+      },
+      "figureBox": [
+        0.2406,
+        0.0609,
+        0.7531,
+        0.9875
+      ],
+      "findRadiusM": 50,
+      "id": "kotik-na-podushke",
+      "idlePreset": "breath",
+      "lat": 55.74942,
+      "locateHint": "В маленьком сквере целая выставка скульптур. Котик — за скульптурой автомобиля, она видна с дороги",
+      "lon": 37.65633,
+      "lookPhotos": [
+        "assets/kotik-na-podushke-1.2286133f.webp",
+        "assets/kotik-na-podushke-5.a4f8c298.webp",
+        "assets/kotik-na-podushke-2.58209fa1.webp",
+        "assets/kotik-na-podushke-3.093a3d26.webp",
+        "assets/kotik-na-podushke-4.28a2271b.webp"
+      ],
+      "name": "Котик на подушке",
+      "posterUrl": "assets/kotik-na-podushke.poster.ed096d96.webp",
+      "sets": [
+        "koshachi"
+      ],
+      "spriteUrl": "assets/kotik-na-podushke.poster.ed096d96.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Обратите внимание — шерсть котика состоит из множества маленьких рыб!"
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "t": "Первым здесь появился памятник Булгакову — автомобиль с Мастером и Маргаритой, за рулем которого сидит грач. Чем-то не угодил памятник Патриаршим и его пристроили тут. А потом вокруг наросло странных творений скульптора Рукавишникова. Котик из них — самый безобидный. Хотя с учетом рыбности..."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/kotik-na-podushke.sheet.first.92cf9d58.webp",
+      "videoSheetUrl": "assets/kotik-na-podushke.sheet.7b32f4ea.mp4"
+    },
+    {
+      "address": "Варшавское шоссе, 68 к2",
+      "arVariants": {
+        "15": "assets/koty-i-loskutnoe-odeyalo.ar15.552605d9.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.1109,
+        0.1531,
+        0.8812,
+        0.8547
+      ],
+      "findRadiusM": 50,
+      "id": "koty-i-loskutnoe-odeyalo",
+      "idlePreset": "breath",
+      "lat": 55.65934,
+      "locateHint": "В арке дома. Советую проверить все арки этого и соседних домов! Там еще много. Напротив еще панно Лоскутное одеяло, а в другой арке того же дома — Прекрасное далеко с Алисой Селезневой",
+      "lon": 37.61876,
+      "lookPhotos": [
+        "assets/koty-i-loskutnoe-odeyalo-1.f7e31b99.webp",
+        "assets/koty-i-loskutnoe-odeyalo-2.0cf438a5.webp",
+        "assets/koty-i-loskutnoe-odeyalo-3.a4079568.webp",
+        "assets/koty-i-loskutnoe-odeyalo-4.4a446a8c.webp",
+        "assets/koty-i-loskutnoe-odeyalo-5.5cc2e0a8.webp",
+        "assets/koty-i-loskutnoe-odeyalo-6.e6ec220c.webp"
+      ],
+      "name": "Коты и лоскутное одеяло",
+      "posterUrl": "assets/koty-i-loskutnoe-odeyalo.poster.9bf67e9d.webp",
+      "sets": [
+        "koshachi"
+      ],
+      "spriteUrl": "assets/koty-i-loskutnoe-odeyalo.poster.9bf67e9d.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Мозаики по всему кварталу — проект галереи-мастерской Варшавка, ее учеников и местных жителей."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/koty-i-loskutnoe-odeyalo.sheet.first.72a0b3ff.webp",
+      "videoSheetUrl": "assets/koty-i-loskutnoe-odeyalo.sheet.0b955fbd.mp4"
+    },
+    {
+      "address": "Сретенский бульвар, 6/1с1",
+      "arVariants": {
+        "15": "assets/krasnoglazaya-salamandra.ar15.783ee69e.webp"
+      },
+      "figureBox": [
+        0.1031,
+        0.3203,
+        0.9469,
+        0.7688
+      ],
+      "findRadiusM": 40,
+      "id": "krasnoglazaya-salamandra",
+      "idlePreset": "breath",
+      "lat": 55.76593,
+      "locateHint": "Под балконом с торца дома, над зеленым насаждением. Другие балконы и барельефы тоже фантастические и разные!",
+      "lon": 37.63416,
+      "lookPhotos": [
+        "assets/krasnoglazaya-salamandra-1.8eae9fea.webp",
+        "assets/krasnoglazaya-salamandra-2.e0d4a028.webp"
+      ],
+      "name": "Красноглазая саламандра",
+      "posterUrl": "assets/krasnoglazaya-salamandra.poster.d6029870.webp",
+      "spriteUrl": "assets/krasnoglazaya-salamandra.poster.d6029870.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Несколько корпусов дома страхового общества Россия вообще известны эксцентричным модерновым зоопарком. Само общество прославилось тем, что первым стало страховать не имущество, а человеческую жизнь, а также строило доходные дома, и этот тоже. Он был не только дорогим и красивым, но и технически сверхпродвинутым — несколько отопительных котлов, электрический лифт в каждом подъзде, своя скважина и электростанция, а система вентиляции обеспечивала фильтрацию, подогрев и увлажнение подаваемого в квартиры воздуха."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/krasnoglazaya-salamandra.sheet.first.4187e84f.webp",
+      "videoSheetUrl": "assets/krasnoglazaya-salamandra.sheet.1dd7aa34.mp4"
+    },
+    {
+      "address": "Малая Никитская улица, 20",
+      "arVariants": {
+        "15": "assets/krylatyy-volk.ar15.077f796a.webp"
+      },
+      "figureBox": [
+        0.1484,
+        0.0875,
+        0.7797,
+        0.9453
+      ],
+      "findRadiusM": 50,
+      "id": "krylatyy-volk",
+      "idlePreset": "lively",
+      "lat": 55.75935,
+      "locateHint": "Волк и другие скульптуры стоят во дворике Центрального Дома Архитектора. Вход с Малой Никитской, между домом 20с1 и посольством Лаоса",
+      "lon": 37.58947,
+      "lookPhotos": [
+        "assets/krylatyy-volk-1.321ef3d1.webp",
+        "assets/krylatyy-volk-2.1b41bd9e.webp"
+      ],
+      "name": "Крылатый волк",
+      "posterUrl": "assets/krylatyy-volk.poster.cc71e9b1.webp",
+      "sets": [
+        "sobaki"
+      ],
+      "spriteUrl": "assets/krylatyy-volk.poster.cc71e9b1.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/krylatyy-volk.sheet.first.92e00e70.webp",
+      "videoSheetUrl": "assets/krylatyy-volk.sheet.d82d3486.mp4"
+    },
+    {
+      "address": "Набережная ЖК Ривер Парк",
+      "arVariants": {
+        "15": "assets/kupayuschiesya-sobaki.ar15.f805d600.webp"
+      },
+      "figureBox": [
+        0.0531,
+        0.1891,
+        0.9453,
+        0.825
+      ],
+      "findRadiusM": 40,
+      "id": "kupayuschiesya-sobaki",
+      "idlePreset": "breath",
+      "lat": 55.68621,
+      "locateHint": "Возле причала Нагатинский затон",
+      "lon": 37.70108,
+      "lookPhotos": [
+        "assets/kupayuschiesya-sobaki-1.a6a8501a.webp",
+        "assets/kupayuschiesya-sobaki-2.3c6e3070.webp"
+      ],
+      "name": "Купающиеся собаки",
+      "posterUrl": "assets/kupayuschiesya-sobaki.poster.cdfb9317.webp",
+      "sets": [
+        "sobaki"
+      ],
+      "spriteUrl": "assets/kupayuschiesya-sobaki.poster.cdfb9317.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Еще на красивой современной набережной есть бегемоты, дельфины и скаты"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/kupayuschiesya-sobaki.sheet.first.a0489d56.webp",
+      "videoSheetUrl": "assets/kupayuschiesya-sobaki.sheet.f32ca8b2.mp4"
+    },
+    {
+      "address": "Фонтан у метро Новокузнецкая",
+      "arVariants": {
+        "15": "assets/kuznechik-poznaniya.ar15.668f72e7.webp"
+      },
+      "figureBox": [
+        0.0531,
+        0.2812,
+        0.9156,
+        0.7859
+      ],
+      "findRadiusM": 60,
+      "id": "kuznechik-poznaniya",
+      "idlePreset": "breath",
+      "lat": 55.74193,
+      "locateHint": "На яблоках, которые стоят по 4 сторонам от фонтана Адам и Ева",
+      "lon": 37.62898,
+      "lookPhotos": [
+        "assets/kuznechik-poznaniya-1.87841f39.webp",
+        "assets/kuznechik-poznaniya-2.90da8735.webp"
+      ],
+      "name": "Кузнечик познания",
+      "posterUrl": "assets/kuznechik-poznaniya.poster.95cf4c55.webp",
+      "spriteUrl": "assets/kuznechik-poznaniya.poster.95cf4c55.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/kuznechik-poznaniya.sheet.first.9647eb1d.webp",
+      "videoSheetUrl": "assets/kuznechik-poznaniya.sheet.5289c949.mp4"
+    },
+    {
+      "address": "Сретенский бульвар, 6/1с2",
+      "arVariants": {
+        "15": "assets/letuchie-myshi-na-strahovom-obschestve.ar15.22aa8df8.webp"
+      },
+      "figureBox": [
+        0.1844,
+        0.1187,
+        0.8031,
+        0.85
+      ],
+      "findRadiusM": 70,
+      "id": "letuchie-myshi-na-strahovom-obschestve",
+      "idlePreset": "breath",
+      "lat": 55.76585,
+      "locateHint": "Мыши притаились под балконами",
+      "lon": 37.63528,
+      "lookPhotos": [
+        "assets/letuchie-myshi-na-strahovom-obschestve-1.34969153.webp",
+        "assets/letuchie-myshi-na-strahovom-obschestve-2.7e943eef.webp",
+        "assets/letuchie-myshi-na-strahovom-obschestve-3.ba83fc99.webp"
+      ],
+      "name": "Летучие мыши на страховом обществе",
+      "posterUrl": "assets/letuchie-myshi-na-strahovom-obschestve.poster.c496b442.webp",
+      "spriteUrl": "assets/letuchie-myshi-na-strahovom-obschestve.poster.c496b442.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Несколько корпусов дома страхового общества Россия вообще известны эксцентричным модерновым зоопарком. Само общество прославилось тем, что первым стало страховать не имущество, а человеческую жизнь, а также строило доходные дома, и этот тоже. Он был не только дорогим и красивым, но и технически сверхпродвинутым — несколько отопительных котлов, электрический лифт в каждом подъзде, своя скважина и электростанция, а система вентиляции обеспечивала фильтрацию, подогрев и увлажнение подаваемого в квартиры воздуха."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/letuchie-myshi-na-strahovom-obschestve.sheet.first.11f6bd99.webp",
+      "videoSheetUrl": "assets/letuchie-myshi-na-strahovom-obschestve.sheet.65f9002e.mp4"
+    },
+    {
+      "address": "Никольская улица, 15 ст1",
+      "arVariants": {
+        "15": "assets/lev-edinorog-i-pechatnyy-dvor.ar15.d559b609.webp"
+      },
+      "figureBox": [
+        0.075,
+        0.1047,
+        0.9062,
+        0.9422
+      ],
+      "findRadiusM": 50,
+      "id": "lev-edinorog-i-pechatnyy-dvor",
+      "idlePreset": "breath",
+      "lat": 55.75734,
+      "locateHint": "Над главной аркой Московского Печатного Двора.",
+      "lon": 37.62276,
+      "lookPhotos": [
+        "assets/lev-edinorog-i-pechatnyy-dvor-1.0d5ec4df.webp",
+        "assets/lev-edinorog-i-pechatnyy-dvor-2.ec52a051.webp",
+        "assets/lev-edinorog-i-pechatnyy-dvor-3.0855c2d0.webp",
+        "assets/lev-edinorog-i-pechatnyy-dvor-4.7c2a7a73.webp"
+      ],
+      "name": "Лев, единорог и печатный двор",
+      "posterUrl": "assets/lev-edinorog-i-pechatnyy-dvor.poster.705b0389.webp",
+      "sets": [
+        "koshachi"
+      ],
+      "spriteUrl": "assets/lev-edinorog-i-pechatnyy-dvor.poster.705b0389.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Возможно, самые известные лев и единорог Москвы — логотип Московского печатного двора. Изображались на печатях и книгах. Бренидинг XVI века! Именно здесь была издана первая на территории Русского государства книга и напечатана первая газета."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/lev-edinorog-i-pechatnyy-dvor.sheet.first.8dcc4df8.webp",
+      "videoSheetUrl": "assets/lev-edinorog-i-pechatnyy-dvor.sheet.d45ec66a.mp4"
+    },
+    {
+      "address": "улица Остоженка, 21",
+      "arVariants": {
+        "15": "assets/lev-na-kryshe.ar15.9e8c178e.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.0578,
+        0.1672,
+        0.9641,
+        0.9094
+      ],
+      "findRadiusM": 70,
+      "id": "lev-na-kryshe",
+      "idlePreset": "breath",
+      "lat": 55.74071,
+      "locateHint": "На крыше, сложно не заметить, лев большой",
+      "lon": 37.598,
+      "lookPhotos": [
+        "assets/lev-na-kryshe-1.3a32d84a.webp",
+        "assets/lev-na-kryshe-2.99c12d83.webp"
+      ],
+      "name": "Лев на крыше",
+      "posterUrl": "assets/lev-na-kryshe.poster.8e2b6872.webp",
+      "sets": [
+        "koshachi"
+      ],
+      "spriteUrl": "assets/lev-na-kryshe.poster.8e2b6872.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Дом вошел в историю как особняк Кекушевой, потому что архитектор Кекушев его построил для себя, а записал на жену. Вскоре они развелись, Кекушев разорился, и карьера его угасла в нищете и больницах. А дом очень красивый, помимо льва там еще есть резные грифоны и множество растений. Скульптура льва не оригинальная — та пропала в неизвестном направлении, а эту создали уже при реставрации."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/lev-na-kryshe.sheet.first.cd6a9e2e.webp",
+      "videoSheetUrl": "assets/lev-na-kryshe.sheet.d7046aff.mp4"
+    },
+    {
+      "address": "Голиковский переулок, 8",
+      "arVariants": {
+        "15": "assets/malenkaya-ulitochka.ar15.31b37ced.webp"
+      },
+      "figureBox": [
+        0.05,
+        0.2984,
+        0.9422,
+        0.7766
+      ],
+      "findRadiusM": 50,
+      "id": "malenkaya-ulitochka",
+      "idlePreset": "breath",
+      "lat": 55.73955,
+      "locateHint": "На перилах крыльца",
+      "lon": 37.62677,
+      "lookPhotos": [
+        "assets/malenkaya-ulitochka-1.a623c56e.webp"
+      ],
+      "name": "Маленькая улиточка",
+      "posterUrl": "assets/malenkaya-ulitochka.poster.474b8637.webp",
+      "spriteUrl": "assets/malenkaya-ulitochka.poster.474b8637.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/malenkaya-ulitochka.sheet.first.aa4c3dd2.webp",
+      "videoSheetUrl": "assets/malenkaya-ulitochka.sheet.3a25ab84.mp4"
+    },
+    {
+      "address": "Измайловский парк, аллея напротив 7-й парковой",
+      "arVariants": {
+        "15": "assets/mama-sovushka.ar15.3142f788.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.1984,
+        0.1203,
+        0.8234,
+        0.9453
+      ],
+      "findRadiusM": 100,
+      "id": "mama-sovushka",
+      "idlePreset": "breath",
+      "lat": 55.78681,
+      "locateHint": "Возле тропинки",
+      "lon": 37.79433,
+      "lookPhotos": [
+        "assets/mama-sovushka-1.4d05ce64.webp",
+        "assets/mama-sovushka-2.cf797ae2.webp"
+      ],
+      "name": "Мама совушка",
+      "posterUrl": "assets/mama-sovushka.poster.e3e08010.webp",
+      "sets": [
+        "na-derevyah",
+        "sovy"
+      ],
+      "spriteUrl": "assets/mama-sovushka.poster.e3e08010.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "href": "https://yandex.ru/maps/?um=constructor%3Aa65c73340d36803148007d283295f98081d51548f9808c2efe53994318405716&source=constructorLink",
+              "t": "Карта рисунков на деревьях"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/mama-sovushka.sheet.first.c2f693a3.webp",
+      "videoSheetUrl": "assets/mama-sovushka.sheet.a7a5c1a9.mp4"
+    },
+    {
+      "address": "Покровский бульвар, 5",
+      "arVariants": {
+        "15": "assets/modnye-sovy-na-byvshey-ats.ar15.be44ce34.webp"
+      },
+      "figureBox": [
+        0.2219,
+        0.1359,
+        0.7766,
+        0.9281
+      ],
+      "findRadiusM": 100,
+      "id": "modnye-sovy-na-byvshey-ats",
+      "idlePreset": "breath",
+      "lat": 55.75601,
+      "locateHint": "На самом верху фасада, который выходит на бульвар. С двух сторон от римских цифр.",
+      "lon": 37.64905,
+      "lookPhotos": [
+        "assets/modnye-sovy-na-byvshey-ats-1.c15431f7.webp",
+        "assets/modnye-sovy-na-byvshey-ats-2.f77a6efc.webp"
+      ],
+      "name": "Модные совы на бывшей АТС",
+      "posterUrl": "assets/modnye-sovy-na-byvshey-ats.poster.62da3e5f.webp",
+      "sets": [
+        "sovy"
+      ],
+      "spriteUrl": "assets/modnye-sovy-na-byvshey-ats.poster.62da3e5f.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Дом новый, а место — старое. С 19 века тут располагались усадьбы знати, а в советское время — Таганская АТС (здание не уцелело, но что-то в облике современника угадывается)."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/modnye-sovy-na-byvshey-ats.sheet.first.e47f9602.webp",
+      "videoSheetUrl": "assets/modnye-sovy-na-byvshey-ats.sheet.44530221.mp4"
+    },
+    {
+      "address": "Измайловский парк, Красный пруд",
+      "arVariants": {
+        "15": "assets/mumi-troll-i-freken-snork.ar15.20c3da31.webp"
+      },
+      "figureBox": [
+        0.1594,
+        0.0344,
+        0.8313,
+        0.9625
+      ],
+      "findRadiusM": 50,
+      "id": "mumi-troll-i-freken-snork",
+      "idlePreset": "breath",
+      "lat": 55.7742,
+      "locateHint": "На западной стороне пруда, примерно посередине, чуть ниже беседки, видны от тропинки у воды",
+      "lon": 37.77332,
+      "lookPhotos": [
+        "assets/mumi-troll-i-freken-snork-1.e9e58cfb.webp",
+        "assets/mumi-troll-i-freken-snork-2.d7d96667.webp"
+      ],
+      "name": "Муми-тролль и фрекен Снорк",
+      "posterUrl": "assets/mumi-troll-i-freken-snork.poster.ebcf9bfd.webp",
+      "sets": [
+        "na-derevyah"
+      ],
+      "spriteUrl": "assets/mumi-troll-i-freken-snork.poster.ebcf9bfd.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "href": "https://yandex.ru/maps/?um=constructor%3Aa65c73340d36803148007d283295f98081d51548f9808c2efe53994318405716&source=constructorLink",
+              "t": "Карта рисунков на деревьях"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/mumi-troll-i-freken-snork.sheet.first.7c77aa71.webp",
+      "videoSheetUrl": "assets/mumi-troll-i-freken-snork.sheet.9d13ed93.mp4"
+    },
+    {
+      "address": "Площадь Туве Янсон, ближайшее здание — Скандинавский бульвар, 9",
+      "arVariants": {
+        "15": "assets/mumi-troll-na-lyzhah.ar15.9b5ac593.webp"
+      },
+      "figureBox": [
+        0.1719,
+        0.1266,
+        0.7797,
+        0.8719
+      ],
+      "findRadiusM": 70,
+      "id": "mumi-troll-na-lyzhah",
+      "idlePreset": "breath",
+      "lat": 55.56287,
+      "locateHint": "От дороги виден другой муми-тролль — с фонарем. Тот, что на лыжах — чуть дальше по площади. Там же их еще несколько",
+      "lon": 37.50193,
+      "lookPhotos": [
+        "assets/mumi-troll-na-lyzhah-1.e112fa16.webp",
+        "assets/mumi-troll-na-lyzhah-2.8f5e5ed4.webp",
+        "assets/mumi-troll-na-lyzhah-3.001c9fa3.webp",
+        "assets/mumi-troll-na-lyzhah-4.5ef7e305.webp",
+        "assets/mumi-troll-na-lyzhah-5.25c41ae9.webp"
+      ],
+      "name": "Муми-тролль на лыжах",
+      "posterUrl": "assets/mumi-troll-na-lyzhah.poster.bf3b6a34.webp",
+      "spriteUrl": "assets/mumi-troll-na-lyzhah.poster.bf3b6a34.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Площадь Туве Янсон — уютная пешеходная зона в Комунарке у ЖК Скандинавия. Тут есть сама Туве Янсон (с муми-троллем) и целое муми-семейство."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/mumi-troll-na-lyzhah.sheet.first.caa2bd60.webp",
+      "videoSheetUrl": "assets/mumi-troll-na-lyzhah.sheet.d08de4d9.mp4"
+    },
+    {
+      "address": "улица Остоженка, 37/7с1",
+      "arVariants": {
+        "15": "assets/mumu.ar15.4ec43c90.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.1781,
+        0.1547,
+        0.8812,
+        0.8984
+      ],
+      "findRadiusM": 50,
+      "id": "mumu",
+      "idlePreset": "breath",
+      "lat": 55.73857,
+      "locateHint": "Во дворике Музея Тургенева (открыто в часы работы музея), с обратной стороны от главного входа",
+      "lon": 37.59623,
+      "lookPhotos": [
+        "assets/mumu-1.a04d1705.webp",
+        "assets/mumu-2.27dd1c43.webp"
+      ],
+      "name": "Муму",
+      "posterUrl": "assets/mumu.poster.c113dabc.webp",
+      "sets": [
+        "sobaki"
+      ],
+      "spriteUrl": "assets/mumu.poster.c113dabc.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/mumu.sheet.first.f577c22a.webp",
+      "videoSheetUrl": "assets/mumu.sheet.68088954.mp4"
+    },
+    {
+      "address": "Набережная ЖК Ривер Парк",
+      "arVariants": {
+        "15": "assets/nablyudayuschiy-begemot.ar15.85f19d54.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.1719,
+        0.2516,
+        0.8875,
+        0.8547
+      ],
+      "findRadiusM": 50,
+      "id": "nablyudayuschiy-begemot",
+      "idlePreset": "breath",
+      "lat": 55.68247,
+      "locateHint": "На набережной, чуть ниже велопешеходного моста",
+      "lon": 37.69814,
+      "lookPhotos": [
+        "assets/nablyudayuschiy-begemot-1.be5fd058.webp",
+        "assets/nablyudayuschiy-begemot-2.f2f80ad2.webp",
+        "assets/nablyudayuschiy-begemot-3.dcec9d66.webp"
+      ],
+      "name": "Наблюдающий бегемот",
+      "posterUrl": "assets/nablyudayuschiy-begemot.poster.b0bbc1e0.webp",
+      "sets": [
+        "vodnyy-mir"
+      ],
+      "spriteUrl": "assets/nablyudayuschiy-begemot.poster.b0bbc1e0.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Помимо бегемотов, еще есть собаки и дельфины, а за углом — скаты"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/nablyudayuschiy-begemot.sheet.first.71ce0f89.webp",
+      "videoSheetUrl": "assets/nablyudayuschiy-begemot.sheet.f91b13bd.mp4"
+    },
+    {
+      "address": "Пречистенка улица, дом 20",
+      "arVariants": {
+        "15": "assets/orly-i-morskie-grifony.ar15.c9821a71.webp"
+      },
+      "figureBox": [
+        0.0359,
+        0.2734,
+        0.9266,
+        0.8578
+      ],
+      "findRadiusM": 50,
+      "id": "orly-i-morskie-grifony",
+      "idlePreset": "breath",
+      "lat": 55.74241,
+      "locateHint": "Над центральными окнами и над фронтонами с вазами. А грифонов — чуть сбоку над морской ракушкой.",
+      "lon": 37.59539,
+      "lookPhotos": [
+        "assets/orly-i-morskie-grifony-1.52c1f223.webp",
+        "assets/orly-i-morskie-grifony-2.51da37bf.webp",
+        "assets/orly-i-morskie-grifony-3.1cf58517.webp"
+      ],
+      "name": "Орлы и морские грифоны",
+      "posterUrl": "assets/orly-i-morskie-grifony.poster.5f290e4f.webp",
+      "sets": [
+        "grifony",
+        "pticy-ne-sovy"
+      ],
+      "spriteUrl": "assets/orly-i-morskie-grifony.poster.5f290e4f.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Кажется, хозяева этого доходного дома Ушковы очень любили водоплавающую разновидность грифонов — в Казани ими украшен целый принадлежащий им дом. А вот тут на фасаде грифоны конкурируют с орлами. Занятно, что когда Ушковы эмигрировали в Париж, там они поселились в бывшем доме Айседоры Дункан. А советские власти предоставили ей дом Ушковых, потому что там был репетиционный зал. Поменялись."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/orly-i-morskie-grifony.sheet.first.fcd8366d.webp",
+      "videoSheetUrl": "assets/orly-i-morskie-grifony.sheet.babf21b3.mp4"
+    },
+    {
+      "address": "Тверской бульвар напротив дома 19",
+      "arVariants": {
+        "15": "assets/pavliny-s-tverskogo.ar15.a0c44e0c.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.0625,
+        0.0875,
+        0.9547,
+        0.9547
+      ],
+      "findRadiusM": 40,
+      "id": "pavliny-s-tverskogo",
+      "idlePreset": "lively",
+      "lat": 55.76137,
+      "locateHint": "Слева от памятника Есенину. Летом павлины прячутся в траве",
+      "lon": 37.60184,
+      "lookPhotos": [
+        "assets/pavliny-s-tverskogo-1.79197d06.webp",
+        "assets/pavliny-s-tverskogo-2.6e6c67a1.webp",
+        "assets/pavliny-s-tverskogo-3.739fc1b7.webp",
+        "assets/pavliny-s-tverskogo-4.4281835b.webp"
+      ],
+      "name": "Павлины",
+      "posterUrl": "assets/pavliny-s-tverskogo.poster.a9bb9d1e.webp",
+      "sets": [
+        "pticy-ne-sovy"
+      ],
+      "spriteUrl": "assets/pavliny-s-tverskogo.poster.a9bb9d1e.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/pavliny-s-tverskogo.sheet.first.e2930824.webp",
+      "videoSheetUrl": "assets/pavliny-s-tverskogo.sheet.485e3076.mp4"
+    },
+    {
+      "address": "Тверской бульвар напротив дома 19",
+      "arVariants": {
+        "15": "assets/pegas.ar15.b3284287.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.1408,
+        0.0775,
+        0.8813,
+        0.9177
+      ],
+      "findRadiusM": 40,
+      "id": "pegas",
+      "idlePreset": "breath",
+      "lat": 55.76162,
+      "locateHint": "Справа от памятника Есенину. Летом прячется в траве",
+      "lon": 37.60199,
+      "lookPhotos": [
+        "assets/pegas-1.824615db.webp",
+        "assets/pegas-2.1616f4f3.webp",
+        "assets/pegas-3.efcc3a6a.webp"
+      ],
+      "name": "Пегас",
+      "posterUrl": "assets/pegas.poster.8dc3221a.webp",
+      "spriteUrl": "assets/pegas.poster.8dc3221a.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/pegas.sheet.first.bc80c782.webp",
+      "videoSheetUrl": "assets/pegas.sheet.bb24a249.mp4"
+    },
+    {
+      "address": "Садовая-Черногрязская улица, 13/3к1",
+      "arVariants": {
+        "15": "assets/pisayuschaya-sobaka.ar15.4d82e636.webp"
+      },
+      "figureBox": [
+        0.0187,
+        0.2344,
+        0.9547,
+        0.8281
+      ],
+      "findRadiusM": 50,
+      "id": "pisayuschaya-sobaka",
+      "idlePreset": "breath",
+      "lat": 55.7651,
+      "locateHint": "Пройти во двор в арку, вход есть и со Старой Басманной, и с Садовой-Черногрязской. Там милый дворик с фонтаном",
+      "lon": 37.65635,
+      "lookPhotos": [
+        "assets/pisayuschaya-sobaka-1.e5264a21.webp",
+        "assets/pisayuschaya-sobaka-2.130fbd53.webp",
+        "assets/pisayuschaya-sobaka-3.52a0bbb5.webp"
+      ],
+      "name": "Писающая собака",
+      "posterUrl": "assets/pisayuschaya-sobaka.poster.c75a9a6f.webp",
+      "sets": [
+        "sobaki"
+      ],
+      "spriteUrl": "assets/pisayuschaya-sobaka.poster.c75a9a6f.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Сейчас напоминающий замок дом с резьбой в виде кленовых листьев и фонтаном — просто небольшой бизнес-центр. Говорят, его для себя строил бизнесмен, меценат, благотворитель и основатель музея русской иконы, но разбился на вертолете."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/pisayuschaya-sobaka.sheet.first.c42878ed.webp",
+      "videoSheetUrl": "assets/pisayuschaya-sobaka.sheet.2ad8a5bb.mp4"
+    },
+    {
+      "address": "Малый Каретный пер., 3/2с1",
+      "arVariants": {
+        "15": "assets/podbochenivshiesya-letuchie-myshi.ar15.9b3dfd17.webp"
+      },
+      "figureBox": [
+        0.0297,
+        0.1172,
+        0.9672,
+        0.8656
+      ],
+      "findRadiusM": 50,
+      "id": "podbochenivshiesya-letuchie-myshi",
+      "idlePreset": "breath",
+      "lat": 55.77128,
+      "locateHint": "По всему фасаду над окнами второго этажа",
+      "lon": 37.61259,
+      "lookPhotos": [
+        "assets/podbochenivshiesya-letuchie-myshi-1.dafa7ca1.webp",
+        "assets/podbochenivshiesya-letuchie-myshi-2.8b67f8d9.webp",
+        "assets/podbochenivshiesya-letuchie-myshi-3.d6a98969.webp"
+      ],
+      "name": "Подбоченившиеся летучие мыши",
+      "posterUrl": "assets/podbochenivshiesya-letuchie-myshi.poster.89429ccc.webp",
+      "spriteUrl": "assets/podbochenivshiesya-letuchie-myshi.poster.89429ccc.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "По легенде, летучие мыши появились на доходном доме Каракаша для борьбы с пьянством — дескать, в районе было много трактиров, и вот гуляки выходили, видели мышей и решали, что пить хватит. Ну или по крайней мере хватит пить возле этого дома! А может и просто мода — готика, совы, летучие мыши на заре ХХ века были популярны."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/podbochenivshiesya-letuchie-myshi.sheet.first.7ac098d4.webp",
+      "videoSheetUrl": "assets/podbochenivshiesya-letuchie-myshi.sheet.f1b982a8.mp4"
+    },
+    {
+      "address": "Новая площадь, 3/4, Политехнический музей",
+      "arVariants": {
+        "15": "assets/politehnicheskie-belki.ar15.dd947410.webp"
+      },
+      "figureBox": [
+        0.1594,
+        0.1516,
+        0.8469,
+        0.8969
+      ],
+      "findRadiusM": 40,
+      "id": "politehnicheskie-belki",
+      "idlePreset": "breath",
+      "lat": 55.75778,
+      "locateHint": "Боковой фасад, выходящий к амфитеатру и Лубянке. Под мозаиками.",
+      "lon": 37.62952,
+      "lookPhotos": [
+        "assets/politehnicheskie-belki-1.55fb4c3a.webp",
+        "assets/politehnicheskie-belki-2.68477c81.webp",
+        "assets/politehnicheskie-belki-3.f52db7d3.webp"
+      ],
+      "name": "Политехнические белки",
+      "posterUrl": "assets/politehnicheskie-belki.poster.31803e93.webp",
+      "sets": [
+        "sovy"
+      ],
+      "spriteUrl": "assets/politehnicheskie-belki.poster.31803e93.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Обратите внимание на кованые решетки балконов на том же фасаде — они сделаны в виде сов"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/politehnicheskie-belki.sheet.first.82ab5bef.webp",
+      "videoSheetUrl": "assets/politehnicheskie-belki.sheet.938cea34.mp4"
+    },
+    {
+      "address": "Электролитный проезд, 3с86",
+      "arVariants": {
+        "15": "assets/posledniy-belyy-nosorog-istreblennyy-evropeyskimi-kolonizatorami.ar15.ec5b9337.webp"
+      },
+      "figureBox": [
+        0.1766,
+        0.0891,
+        0.7844,
+        0.9625
+      ],
+      "findRadiusM": 70,
+      "id": "posledniy-belyy-nosorog-istreblennyy-evropeyskimi-kolonizatorami",
+      "idlePreset": "breath",
+      "lat": 55.67732,
+      "locateHint": "В глубине спорткомплекса, за зданием Высшей лиги. Вход совершенно свободный",
+      "lon": 37.61923,
+      "lookPhotos": [
+        "assets/posledniy-belyy-nosorog-istreblennyy-evropeyskimi-kolonizatorami-1.c198e612.webp",
+        "assets/posledniy-belyy-nosorog-istreblennyy-evropeyskimi-kolonizatorami-2.9b993419.webp"
+      ],
+      "name": "Последний белый носорог, истребленный европейскими колонизаторами",
+      "posterUrl": "assets/posledniy-belyy-nosorog-istreblennyy-evropeyskimi-kolonizatorami.poster.2e8f4dde.webp",
+      "spriteUrl": "assets/posledniy-belyy-nosorog-istreblennyy-evropeyskimi-kolonizatorami.poster.2e8f4dde.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Памятник правда так называется — Последнему белому носорогу, истребленному европейскими колонизаторами. Веселый монумент на грустную тему. Последний вольный белый носорог был убит браконьерами в 2008, а спустя десять лет умер последний в зоопарке."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/posledniy-belyy-nosorog-istreblennyy-evropeyskimi-kolonizatorami.sheet.first.05d45192.webp",
+      "videoSheetUrl": "assets/posledniy-belyy-nosorog-istreblennyy-evropeyskimi-kolonizatorami.sheet.379bfcf6.mp4"
+    },
+    {
+      "address": "Парк Северного речного вокзала",
+      "arVariants": {
+        "15": "assets/ptica-na-fontane.ar15.98739ef4.webp"
+      },
+      "figureBox": [
+        0.2109,
+        0.1031,
+        0.7453,
+        0.9703
+      ],
+      "findRadiusM": 350,
+      "id": "ptica-na-fontane",
+      "idlePreset": "breath",
+      "lat": 55.85251,
+      "locateHint": "Парный фонтаны по бокам от здания Северного речного вокзала — Северный и Южный",
+      "lon": 37.46895,
+      "lookPhotos": [
+        "assets/ptica-na-fontane-1.fd53f00f.webp",
+        "assets/ptica-na-fontane-2.bbbdc62c.webp",
+        "assets/ptica-na-fontane-3.d17c3ebd.webp"
+      ],
+      "name": "Птица на фонтане",
+      "posterUrl": "assets/ptica-na-fontane.poster.159e460b.webp",
+      "sets": [
+        "pticy-ne-sovy"
+      ],
+      "spriteUrl": "assets/ptica-na-fontane.poster.159e460b.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "В интернете птицу на этом фонтане называли лебедем-крикуном, журавлем, цаплей и арктическим гусем. На самом деле гуси — на другом фонтане, вместе с белыми медведями."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/ptica-na-fontane.sheet.first.d4e8cc3f.webp",
+      "videoSheetUrl": "assets/ptica-na-fontane.sheet.a3797e94.mp4"
+    },
+    {
+      "address": "Глазовский переулок, 8с1",
+      "arVariants": {
+        "15": "assets/rak-i-som.ar15.852f239b.webp"
+      },
+      "figureBox": [
+        0.1078,
+        0.0469,
+        0.9156,
+        0.9141
+      ],
+      "findRadiusM": 50,
+      "id": "rak-i-som",
+      "idlePreset": "breath",
+      "lat": 55.74407,
+      "locateHint": "Над парадной дверью",
+      "lon": 37.58642,
+      "lookPhotos": [
+        "assets/rak-i-som-1.c23fd05d.webp",
+        "assets/rak-i-som-2.19909b62.webp",
+        "assets/rak-i-som-3.45b9c7ab.webp"
+      ],
+      "name": "Рак и сом",
+      "posterUrl": "assets/rak-i-som.poster.be8ddc32.webp",
+      "sets": [
+        "vodnyy-mir"
+      ],
+      "spriteUrl": "assets/rak-i-som.poster.be8ddc32.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Особняк Листа — первое московское здание в стиле модерн. Все его окна — разного размера, а фасады ассиметричные. Помимо речных обитателей, еще есть панно со львом (с торца, высоко) и маленькое панно с подснежниками с того же торца (тоже высоко)."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/rak-i-som.sheet.first.8b0b1870.webp",
+      "videoSheetUrl": "assets/rak-i-som.sheet.97478204.mp4"
+    },
+    {
+      "address": "Варшавское шоссе, 72 к2",
+      "arVariants": {
+        "15": "assets/ruka-pomoschi.ar15.f5c269fd.webp"
+      },
+      "figureBox": [
+        0.1297,
+        0.1219,
+        0.8578,
+        0.9031
+      ],
+      "findRadiusM": 40,
+      "id": "ruka-pomoschi",
+      "idlePreset": "breath",
+      "lat": 55.65711,
+      "locateHint": "В арке дома. Советую проверить все арки этого и соседних домов! Там еще много.",
+      "lon": 37.61887,
+      "lookPhotos": [
+        "assets/ruka-pomoschi-1.4d12e2b4.webp",
+        "assets/ruka-pomoschi-2.e4abd488.webp",
+        "assets/ruka-pomoschi-3.3e5cc524.webp",
+        "assets/ruka-pomoschi-4.d987cd61.webp",
+        "assets/ruka-pomoschi-5.2b7eb04f.webp"
+      ],
+      "name": "Рука помощи",
+      "posterUrl": "assets/ruka-pomoschi.poster.89e7a4df.webp",
+      "spriteUrl": "assets/ruka-pomoschi.poster.89e7a4df.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/ruka-pomoschi.sheet.first.9b5c9102.webp",
+      "videoSheetUrl": "assets/ruka-pomoschi.sheet.1616d48b.mp4"
+    },
+    {
+      "address": "Большая Грузинская улица, 1 с 1",
+      "arVariants": {
+        "15": "assets/ryba-mech.ar15.30a974ba.webp"
+      },
+      "figureBox": [
+        0.025,
+        0.2188,
+        0.9719,
+        0.7063
+      ],
+      "findRadiusM": 300,
+      "id": "ryba-mech",
+      "idlePreset": "breath",
+      "lat": 55.76113,
+      "locateHint": "Флюгеры над главным входом зоопарка",
+      "lon": 37.5784,
+      "lookPhotos": [
+        "assets/ryba-mech-1.996e72be.webp",
+        "assets/ryba-mech-2.2d375e4f.webp",
+        "assets/ryba-mech-3.10ef8749.webp"
+      ],
+      "name": "Рыба-меч",
+      "posterUrl": "assets/ryba-mech.poster.54aaded8.webp",
+      "secret": [
+        {
+          "spans": [
+            {
+              "t": "Где-то в районе Московского зоопарка расположены входы в Храм Великого Крокодила. Доподлинно не ясно кто или что такое «Великий Крокодил», и к худу он или к добру, но эта сущность уже долгое время пытается укрепиться в Москве."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "t": "Говорят, что просветленный его мудростью носферату Ратбургер несет знание о том, каковы цели и нрав Великого Крокодила. Итогом деятельности Ратбургера и стало строительство Крокохрама."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "href": "https://unity-wod-serial.ru/index.php/%D0%A5%D1%80%D0%B0%D0%BC_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B3%D0%BE_%D0%9A%D1%80%D0%BE%D0%BA%D0%BE%D0%B4%D0%B8%D0%BB%D0%B0",
+              "t": "Юнити"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "secretTitle": "Крокохрам",
+      "sets": [
+        "vodnyy-mir"
+      ],
+      "spriteUrl": "assets/ryba-mech.poster.54aaded8.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Всего на шпиле главного входа в Московский зоопарк – девять флюгеров:"
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "items": [
+            [
+              {
+                "t": "рыба-меч (самый верхний);"
+              }
+            ],
+            [
+              {
+                "t": "морской конёк;"
+              }
+            ],
+            [
+              {
+                "t": "креветка;"
+              }
+            ],
+            [
+              {
+                "t": "хамелеон;"
+              }
+            ],
+            [
+              {
+                "t": "мечехвост;"
+              }
+            ],
+            [
+              {
+                "t": "змея;"
+              }
+            ],
+            [
+              {
+                "t": "богомол;"
+              }
+            ],
+            [
+              {
+                "t": "летучая мышь."
+              }
+            ]
+          ],
+          "type": "ul"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/ryba-mech.sheet.first.57c71260.webp",
+      "videoSheetUrl": "assets/ryba-mech.sheet.e9f7a24e.mp4"
+    },
+    {
+      "address": "Гончарная улица, 24",
+      "arVariants": {
+        "15": "assets/ryselvica.ar15.1a91a6e2.webp"
+      },
+      "figureBox": [
+        0.3063,
+        0.0547,
+        0.6594,
+        0.9688
+      ],
+      "findRadiusM": 50,
+      "id": "ryselvica",
+      "idlePreset": "breath",
+      "lat": 55.74386,
+      "locateHint": "На одном из белых выступов над окнами первого этажа",
+      "lon": 37.64853,
+      "lookPhotos": [
+        "assets/ryselvica-1.11497fd4.webp",
+        "assets/ryselvica-2.cdc268c8.webp"
+      ],
+      "name": "Рысельвица",
+      "posterUrl": "assets/ryselvica.poster.c9a4a563.webp",
+      "sets": [
+        "koshachi"
+      ],
+      "spriteUrl": "assets/ryselvica.poster.c9a4a563.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/ryselvica.sheet.first.20c89fd8.webp",
+      "videoSheetUrl": "assets/ryselvica.sheet.48c45b0a.mp4"
+    },
+    {
+      "address": "Саларьевская улица, 11",
+      "arVariants": {
+        "15": "assets/ryzhiy-kot.ar15.668fed05.webp"
+      },
+      "figureBox": [
+        0.1187,
+        0.0734,
+        0.8953,
+        0.9187
+      ],
+      "findRadiusM": 150,
+      "id": "ryzhiy-kot",
+      "idlePreset": "breath",
+      "lat": 55.61609,
+      "locateHint": "На крыше техпостройки",
+      "lon": 37.41366,
+      "lookPhotos": [
+        "assets/ryzhiy-kot-1.0d8bbad5.webp",
+        "assets/ryzhiy-kot-2.89ea28e3.webp",
+        "assets/ryzhiy-kot-3.618f0b5c.webp"
+      ],
+      "name": "Рыжий кот",
+      "posterUrl": "assets/ryzhiy-kot.poster.c11098c9.webp",
+      "sets": [
+        "koshachi"
+      ],
+      "spriteUrl": "assets/ryzhiy-kot.poster.c11098c9.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Гигантский рыжий кот быстро попал во все блоги и стал местной звездой"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/ryzhiy-kot.sheet.first.80c8268e.webp",
+      "videoSheetUrl": "assets/ryzhiy-kot.sheet.a40c11e1.mp4"
+    },
+    {
+      "address": "Измайловский парк, аллея напротив 7-й парковой",
+      "arVariants": {
+        "15": "assets/semeyka-belok.ar15.b9fb2ddd.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.1969,
+        0.0703,
+        0.8094,
+        0.9703
+      ],
+      "findRadiusM": 50,
+      "id": "semeyka-belok",
+      "idlePreset": "breath",
+      "lat": 55.78748,
+      "locateHint": "Слева от дорожки, если смотреть на проспект, хорошо с нее видны",
+      "lon": 37.7948,
+      "lookPhotos": [
+        "assets/semeyka-belok-1.af126e90.webp",
+        "assets/semeyka-belok-2.e802dd4f.webp"
+      ],
+      "name": "Семейка белок",
+      "posterUrl": "assets/semeyka-belok.poster.2b8c2e56.webp",
+      "sets": [
+        "na-derevyah"
+      ],
+      "spriteUrl": "assets/semeyka-belok.poster.2b8c2e56.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "href": "https://yandex.ru/maps/?um=constructor%3Aa65c73340d36803148007d283295f98081d51548f9808c2efe53994318405716&source=constructorLink",
+              "t": "Карта рисунков на деревьях"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/semeyka-belok.sheet.first.d7db92c8.webp",
+      "videoSheetUrl": "assets/semeyka-belok.sheet.abaea36e.mp4"
+    },
+    {
+      "address": "Большой Козихинский переулок, 10",
+      "arVariants": {
+        "15": "assets/shipyaschiy-kotik.ar15.6c98edb9.webp"
+      },
+      "figureBox": [
+        0.1172,
+        0.2172,
+        0.9156,
+        0.8406
+      ],
+      "findRadiusM": 50,
+      "id": "shipyaschiy-kotik",
+      "idlePreset": "breath",
+      "lat": 55.76288,
+      "locateHint": "Над окнами третьего этажа",
+      "lon": 37.59737,
+      "lookPhotos": [
+        "assets/shipyaschiy-kotik-1.39996c6d.webp",
+        "assets/shipyaschiy-kotik-2.f3ee7100.webp",
+        "assets/shipyaschiy-kotik-3.4e2d57f3.webp",
+        "assets/shipyaschiy-kotik-4.0a98e8de.webp"
+      ],
+      "name": "Шипящий котик",
+      "posterUrl": "assets/shipyaschiy-kotik.poster.aff73c30.webp",
+      "sets": [
+        "koshachi"
+      ],
+      "spriteUrl": "assets/shipyaschiy-kotik.poster.aff73c30.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Доходный дом Клингсланда называют то «Домом с кошками», то «Домом с рысями». А переулок, где он стоит — Козихинский — якобы получил название из-за того, что когда-то тут пасли коз."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/shipyaschiy-kotik.sheet.first.e9093772.webp",
+      "videoSheetUrl": "assets/shipyaschiy-kotik.sheet.d2e760f0.mp4"
+    },
+    {
+      "address": "Коробейников переулок, 16с1",
+      "arVariants": {
+        "15": "assets/sinyaya-ptica.ar15.db1166ae.webp"
+      },
+      "figureBox": [
+        0.0609,
+        0.1469,
+        0.9422,
+        0.9344
+      ],
+      "findRadiusM": 50,
+      "id": "sinyaya-ptica",
+      "idlePreset": "breath",
+      "lat": 55.73858,
+      "locateHint": "Птиц несколько, эта — на боку балкона, балкон над входом с Коробейникова переулка",
+      "lon": 37.5991,
+      "lookPhotos": [
+        "assets/sinyaya-ptica-1.92e89a5f.webp",
+        "assets/sinyaya-ptica-2.01e03c5b.webp",
+        "assets/sinyaya-ptica-3.de6b400f.webp"
+      ],
+      "name": "Синяя птица",
+      "posterUrl": "assets/sinyaya-ptica.poster.fc28a8a6.webp",
+      "sets": [
+        "pticy-ne-sovy"
+      ],
+      "spriteUrl": "assets/sinyaya-ptica.poster.fc28a8a6.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/sinyaya-ptica.sheet.first.4bcbfc1f.webp",
+      "videoSheetUrl": "assets/sinyaya-ptica.sheet.db08fe97.mp4"
+    },
+    {
+      "address": "Набережная ЖК Ривер Парк",
+      "arVariants": {
+        "15": "assets/skat-za-reshetkoy.ar15.2c30730a.webp"
+      },
+      "figureBox": [
+        0.1,
+        0.2562,
+        0.9375,
+        0.7438
+      ],
+      "findRadiusM": 50,
+      "id": "skat-za-reshetkoy",
+      "idlePreset": "breath",
+      "lat": 55.6881,
+      "locateHint": "Набережная напротив верфи, у двух мини затонов",
+      "lon": 37.69906,
+      "lookPhotos": [
+        "assets/skat-za-reshetkoy-1.5e6192bd.webp",
+        "assets/skat-za-reshetkoy-2.7dc8b040.webp",
+        "assets/skat-za-reshetkoy-3.1e04fff8.webp"
+      ],
+      "name": "Скат за решеткой",
+      "posterUrl": "assets/skat-za-reshetkoy.poster.bc2024d3.webp",
+      "sets": [
+        "vodnyy-mir"
+      ],
+      "spriteUrl": "assets/skat-za-reshetkoy.poster.bc2024d3.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Еще на красивой современной набережной есть бегемоты, дельфины и собаки. Увы, доступ к скатам — для местных жителей, но и из-за забора они прекрасно видны."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/skat-za-reshetkoy.sheet.first.793ddd8e.webp",
+      "videoSheetUrl": "assets/skat-za-reshetkoy.sheet.1db549ea.mp4"
+    },
+    {
+      "address": "Измайловский парк, зеленое кольцо",
+      "arVariants": {
+        "15": "assets/snusmumrik-i-belka.ar15.53d1dd57.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.2266,
+        0.0984,
+        0.7344,
+        0.9594
+      ],
+      "findRadiusM": 60,
+      "id": "snusmumrik-i-belka",
+      "idlePreset": "breath",
+      "lat": 55.7727,
+      "locateHint": "Рядом с памятным камнем про липняк, возле дорожки",
+      "lon": 37.78323,
+      "lookPhotos": [
+        "assets/snusmumrik-i-belka-1.f9565f0e.webp",
+        "assets/snusmumrik-i-belka-2.2178adcf.webp",
+        "assets/snusmumrik-i-belka-3.5d2d5f66.webp"
+      ],
+      "name": "Снусмумрик и белка",
+      "posterUrl": "assets/snusmumrik-i-belka.poster.05691dd3.webp",
+      "sets": [
+        "na-derevyah"
+      ],
+      "spriteUrl": "assets/snusmumrik-i-belka.poster.05691dd3.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "href": "https://yandex.ru/maps/?um=constructor%3Aa65c73340d36803148007d283295f98081d51548f9808c2efe53994318405716&source=constructorLink",
+              "t": "Карта рисунков на деревьях"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/snusmumrik-i-belka.sheet.first.a7b81842.webp",
+      "videoSheetUrl": "assets/snusmumrik-i-belka.sheet.3ff451fa.mp4"
+    },
+    {
+      "address": "улица Щипок, 18с2",
+      "arVariants": {
+        "15": "assets/sova-mozaichnaya.ar15.4342beb4.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.2219,
+        0.0719,
+        0.8047,
+        0.9266
+      ],
+      "findRadiusM": 50,
+      "id": "sova-mozaichnaya",
+      "idlePreset": "breath",
+      "lat": 55.72421,
+      "locateHint": "По бокам от арочного окна первого этажа, которое выходит на улицу Щипок.",
+      "lon": 37.63367,
+      "lookPhotos": [
+        "assets/sova-mozaichnaya-1.7d1bcc5f.webp",
+        "assets/sova-mozaichnaya-2.1f013611.webp"
+      ],
+      "name": "Сова мозаичная",
+      "posterUrl": "assets/sova-mozaichnaya.poster.ae1bb653.webp",
+      "sets": [
+        "sovy"
+      ],
+      "spriteUrl": "assets/sova-mozaichnaya.poster.ae1bb653.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Не только модерну радовать Москву совами и зверями, тут мозаика совсем современная."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/sova-mozaichnaya.sheet.first.cfa49762.webp",
+      "videoSheetUrl": "assets/sova-mozaichnaya.sheet.651a28dc.mp4"
+    },
+    {
+      "address": "Гранатный переулок, 2с2",
+      "arVariants": {
+        "15": "assets/sova-ushastaya.ar15.21bae78e.webp"
+      },
+      "figureBox": [
+        0.0156,
+        0.3156,
+        0.9797,
+        0.7359
+      ],
+      "findRadiusM": 40,
+      "id": "sova-ushastaya",
+      "idlePreset": "breath",
+      "lat": 55.75932,
+      "locateHint": "Сов на здании четыре, на окнах второго этажа. Две на фасаде, выходящем на Спиридоновку, одна на фасаде, выходящем в Гранатный переулок и одна на углу дома",
+      "lon": 37.59408,
+      "lookPhotos": [
+        "assets/sova-ushastaya-1.6049eb15.webp",
+        "assets/sova-ushastaya-2.ce46a193.webp",
+        "assets/sova-ushastaya-3.c15d38c9.webp",
+        "assets/sova-ushastaya-4.730e3c37.webp"
+      ],
+      "name": "Сова ушастая",
+      "posterUrl": "assets/sova-ushastaya.poster.4c977cab.webp",
+      "sets": [
+        "sovy"
+      ],
+      "spriteUrl": "assets/sova-ushastaya.poster.4c977cab.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Доходный дом братьев Армянских. В советское время тут жили художники и актеры театра им. Мейерхольда. Нынешний вид дом обрел в конце 1930-х годов, когда его четырехэтажную часть надстроили одним этажом, а трехэтажную - двумя. Но совы — совы были сразу!"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/sova-ushastaya.sheet.first.8575aff1.webp",
+      "videoSheetUrl": "assets/sova-ushastaya.sheet.df507fcd.mp4"
+    },
+    {
+      "address": "Самокатная улица, 1",
+      "arVariants": {
+        "15": "assets/sova-vozle-kristalla.ar15.45bb47a5.webp"
+      },
+      "figureBox": [
+        0.0172,
+        0.2609,
+        0.9609,
+        0.8031
+      ],
+      "findRadiusM": 60,
+      "id": "sova-vozle-kristalla",
+      "idlePreset": "lively",
+      "lat": 55.7581,
+      "locateHint": "Красный забор по Самокатной между д1с2 и д1с3. Башенки тоже имеет смысл рассмотреть! За забором виднеется парковка, церковь и здание ткацкой фабрики",
+      "lon": 37.67774,
+      "lookPhotos": [
+        "assets/sova-vozle-kristalla-1.e918af14.webp",
+        "assets/sova-vozle-kristalla-2.097d0122.webp",
+        "assets/sova-vozle-kristalla-3.9988c659.webp"
+      ],
+      "name": "Сова возле Кристалла",
+      "posterUrl": "assets/sova-vozle-kristalla.poster.7c6c8d8f.webp",
+      "sets": [
+        "sovy"
+      ],
+      "spriteUrl": "assets/sova-vozle-kristalla.poster.7c6c8d8f.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Помимо совы, на сказочном заборе можно найти и белку с орешками, и лягушку в короне и со стрелой. Забор построили вроде бы в 80-х, но точных данных я пока не нашла."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/sova-vozle-kristalla.sheet.first.56b24341.webp",
+      "videoSheetUrl": "assets/sova-vozle-kristalla.sheet.f59ef866.mp4"
+    },
+    {
+      "address": "улица Ильинка, 3/8",
+      "arVariants": {
+        "15": "assets/sovremennyy-grifon.ar15.9bc2a61e.webp"
+      },
+      "figureBox": [
+        0.1859,
+        0.1078,
+        0.8609,
+        0.9016
+      ],
+      "findRadiusM": 40,
+      "id": "sovremennyy-grifon",
+      "idlePreset": "breath",
+      "lat": 55.75529,
+      "locateHint": "У входа в современный ЖК",
+      "lon": 37.62398,
+      "lookPhotos": [
+        "assets/sovremennyy-grifon-1.d9c3b5cd.webp",
+        "assets/sovremennyy-grifon-2.b283caa3.webp"
+      ],
+      "name": "Современный грифон",
+      "posterUrl": "assets/sovremennyy-grifon.poster.fc03fb61.webp",
+      "sets": [
+        "grifony"
+      ],
+      "spriteUrl": "assets/sovremennyy-grifon.poster.fc03fb61.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/sovremennyy-grifon.sheet.first.2058f98c.webp",
+      "videoSheetUrl": "assets/sovremennyy-grifon.sheet.026489c0.mp4"
+    },
+    {
+      "address": "2-й Зачатьевский переулок, 2с19",
+      "arVariants": {
+        "15": "assets/stradayuschee-srednevekove-monastyrskoy-ogrady.ar15.d66fa44a.webp"
+      },
+      "figureBox": [
+        0.0891,
+        0.1281,
+        0.925,
+        0.8891
+      ],
+      "findRadiusM": 150,
+      "id": "stradayuschee-srednevekove-monastyrskoy-ogrady",
+      "idlePreset": "breath",
+      "lat": 55.73972,
+      "locateHint": "Вся ограда монастыря покрыта изразцами с изображениями, как из средневекового бестиария — смотри плитки в среднем ряду. Самые необычные — ближе к главному входу, а позади в основном птички",
+      "lon": 37.59964,
+      "lookPhotos": [
+        "assets/stradayuschee-srednevekove-monastyrskoy-ogrady-1.99e1dae8.webp",
+        "assets/stradayuschee-srednevekove-monastyrskoy-ogrady-2.c8e3cd72.webp",
+        "assets/stradayuschee-srednevekove-monastyrskoy-ogrady-3.fa78f604.webp",
+        "assets/stradayuschee-srednevekove-monastyrskoy-ogrady-4.d104e899.webp",
+        "assets/stradayuschee-srednevekove-monastyrskoy-ogrady-5.17fb774c.webp",
+        "assets/stradayuschee-srednevekove-monastyrskoy-ogrady-6.416d29ba.webp",
+        "assets/stradayuschee-srednevekove-monastyrskoy-ogrady-7.e5b24a8c.webp",
+        "assets/stradayuschee-srednevekove-monastyrskoy-ogrady-8.d481681e.webp",
+        "assets/stradayuschee-srednevekove-monastyrskoy-ogrady-9.3a4facc7.webp",
+        "assets/stradayuschee-srednevekove-monastyrskoy-ogrady-10.432c40b5.webp"
+      ],
+      "name": "Страдающее средневековье монастырской ограды",
+      "posterUrl": "assets/stradayuschee-srednevekove-monastyrskoy-ogrady.poster.b54c7aa8.webp",
+      "spriteUrl": "assets/stradayuschee-srednevekove-monastyrskoy-ogrady.poster.b54c7aa8.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/stradayuschee-srednevekove-monastyrskoy-ogrady.sheet.first.e986e003.webp",
+      "videoSheetUrl": "assets/stradayuschee-srednevekove-monastyrskoy-ogrady.sheet.60ef1a05.mp4"
+    },
+    {
+      "address": "Нагатинская набережная, 48/2",
+      "arVariants": {
+        "15": "assets/taksa-na-progulke.ar15.169503bf.webp"
+      },
+      "figureBox": [
+        0.0859,
+        0.2516,
+        0.8531,
+        0.8688
+      ],
+      "findRadiusM": 60,
+      "id": "taksa-na-progulke",
+      "idlePreset": "breath",
+      "lat": 55.68968,
+      "locateHint": "Три жанровые скульптуры девушек в пешеходной зоне на набережной — такса идет на поводке у одной из них",
+      "lon": 37.68546,
+      "lookPhotos": [
+        "assets/taksa-na-progulke-1.56bc8586.webp",
+        "assets/taksa-na-progulke-2.2d03b65a.webp"
+      ],
+      "name": "Такса на прогулке",
+      "posterUrl": "assets/taksa-na-progulke.poster.f9bcacce.webp",
+      "sets": [
+        "sobaki"
+      ],
+      "spriteUrl": "assets/taksa-na-progulke.poster.f9bcacce.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/taksa-na-progulke.sheet.first.391077d8.webp",
+      "videoSheetUrl": "assets/taksa-na-progulke.sheet.77609b7c.mp4"
+    },
+    {
+      "address": "Средний Кисловский переулок, 5/6 с 14",
+      "arVariants": {
+        "15": "assets/taksa.ar15.19ae191f.webp"
+      },
+      "figureBox": [
+        0.0459,
+        0.2453,
+        0.9066,
+        0.837
+      ],
+      "findRadiusM": 40,
+      "id": "taksa",
+      "idlePreset": "breath",
+      "lat": 55.75586,
+      "locateHint": "Над воротами во дворик, со стороны переулка.",
+      "lon": 37.60352,
+      "lookPhotos": [
+        "assets/taksa-1.7cae79d2.webp"
+      ],
+      "name": "Такса",
+      "posterUrl": "assets/taksa.poster.d88bb092.webp",
+      "sets": [
+        "sobaki"
+      ],
+      "spriteUrl": "assets/taksa.poster.d88bb092.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Если ворота открыты — обязательно заходите во двор! Там еще много скульптур —  работы жившего в этом доме скульптора. Но говорят, что такса — не его, а венгерская, от самого автора будапештских городских фигурок. И что белка во дворе — тоже венгерка. А остальные уже московские."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/taksa.sheet.first.07c86faa.webp",
+      "videoSheetUrl": "assets/taksa.sheet.e163953d.mp4"
+    },
+    {
+      "address": "Измайловский парк, Красный пруд",
+      "arVariants": {
+        "15": "assets/totoro.ar15.aa1dc596.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.2609,
+        0.0406,
+        0.7438,
+        0.9266
+      ],
+      "findRadiusM": 50,
+      "id": "totoro",
+      "idlePreset": "breath",
+      "lat": 55.77554,
+      "locateHint": "Верхний угол пруда, возле пересечения аллей и памятного камня Красный пруд, виден от пруда",
+      "lon": 37.77443,
+      "lookPhotos": [
+        "assets/totoro-1.0d2dadb2.webp",
+        "assets/totoro-2.bb460730.webp",
+        "assets/totoro-3.97b03234.webp",
+        "assets/totoro-4.27a1981f.webp"
+      ],
+      "name": "Тоторо",
+      "posterUrl": "assets/totoro.poster.543056f7.webp",
+      "sets": [
+        "na-derevyah"
+      ],
+      "spriteUrl": "assets/totoro.poster.543056f7.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "href": "https://yandex.ru/maps/?um=constructor%3Aa65c73340d36803148007d283295f98081d51548f9808c2efe53994318405716&source=constructorLink",
+              "t": "Карта рисунков на деревьях"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/totoro.sheet.first.f10be34f.webp",
+      "videoSheetUrl": "assets/totoro.sheet.e258de77.mp4"
+    },
+    {
+      "address": "ДК Коммунарка — посёлок Коммунарка, 14А",
+      "arVariants": {
+        "15": "assets/tri-korovy.ar15.6fe7f4c3.webp"
+      },
+      "figureBox": [
+        0.1965,
+        0.1022,
+        0.7752,
+        0.9088
+      ],
+      "findRadiusM": 70,
+      "id": "tri-korovy",
+      "idlePreset": "breath",
+      "lat": 55.56963,
+      "locateHint": "Три коровы стоят прямо перед входом в ДК",
+      "lon": 37.47722,
+      "lookPhotos": [
+        "assets/tri-korovy-1.7e180ae3.webp",
+        "assets/tri-korovy-2.383bb9a2.webp",
+        "assets/tri-korovy-3.13f26539.webp"
+      ],
+      "name": "Три коровы",
+      "posterUrl": "assets/tri-korovy.poster.af2a756f.webp",
+      "spriteUrl": "assets/tri-korovy.poster.af2a756f.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/tri-korovy.sheet.first.d0915474.webp",
+      "videoSheetUrl": "assets/tri-korovy.sheet.1de15250.mp4"
+    },
+    {
+      "address": "Варшавское шоссе, 72 к2",
+      "arVariants": {
+        "15": "assets/uley.ar15.8b695040.webp"
+      },
+      "figureBox": [
+        0.0469,
+        0.0906,
+        0.9047,
+        0.9297
+      ],
+      "findRadiusM": 40,
+      "id": "uley",
+      "idlePreset": "breath",
+      "lat": 55.65646,
+      "locateHint": "В арке дома. Советую проверить все арки этого и соседних домов! Там еще много. Эта «бабочка» — в зеленой рамке, над сотой с сумкой и под сотами с кораллами и с падающим человеком.",
+      "lon": 37.61873,
+      "lookPhotos": [
+        "assets/uley-1.6de0497a.webp",
+        "assets/uley-2.afa92935.webp",
+        "assets/uley-3.89417249.webp",
+        "assets/uley-4.d38a1bb1.webp"
+      ],
+      "name": "Улей",
+      "posterUrl": "assets/uley.poster.cbfb99fc.webp",
+      "spriteUrl": "assets/uley.poster.cbfb99fc.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Мозаики по всему кварталу — проект галереи-мастерской Варшавка, ее учеников и местных жителей."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/uley.sheet.first.b4aee1b7.webp",
+      "videoSheetUrl": "assets/uley.sheet.1b6e94bb.mp4"
+    },
+    {
+      "address": "Садовническая улица, 69",
+      "arVariants": {
+        "15": "assets/ulitka.ar15.f935a626.webp"
+      },
+      "figureBox": [
+        0.1709,
+        0.0475,
+        0.7769,
+        0.9177
+      ],
+      "findRadiusM": 40,
+      "id": "ulitka",
+      "idlePreset": "calm",
+      "lat": 55.73716,
+      "locateHint": "На торце дома со стороны зеленого насаждения",
+      "lon": 37.64238,
+      "lookPhotos": [
+        "assets/ulitka-1.af18448d.webp"
+      ],
+      "name": "Улитка",
+      "posterUrl": "assets/ulitka.poster.9fa184d1.webp",
+      "spriteUrl": "assets/ulitka.poster.9fa184d1.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Семь ползущих вверх улиток — своеобразная реклама расположенного в том же доме ресторана французской кухни. А у входа в ресторан стоит пара синих сурикатов."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/ulitka.sheet.first.253c0b77.webp",
+      "videoSheetUrl": "assets/ulitka.sheet.6a661240.mp4"
+    },
+    {
+      "address": "Судостроительная улица, 27, дворик Басни Крылова",
+      "arVariants": {
+        "15": "assets/vorona-bez-syra.ar15.cc785a4d.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.0844,
+        0.2078,
+        0.8688,
+        0.9453
+      ],
+      "findRadiusM": 90,
+      "id": "vorona-bez-syra",
+      "idlePreset": "breath",
+      "lat": 55.68387,
+      "locateHint": "Во дворике за Пятерочкой. Помимо вороны и лисицы там еще есть слон и моська и множество мелких жанровых скульптур с книгами",
+      "lon": 37.6808,
+      "lookPhotos": [
+        "assets/vorona-bez-syra-1.6a60f07a.webp",
+        "assets/vorona-bez-syra-2.6df8036f.webp",
+        "assets/vorona-bez-syra-3.14b5bdf7.webp",
+        "assets/vorona-bez-syra-4.1679341e.webp"
+      ],
+      "name": "Ворона без сыра",
+      "posterUrl": "assets/vorona-bez-syra.poster.d5ea9a10.webp",
+      "sets": [
+        "pticy-ne-sovy"
+      ],
+      "spriteUrl": "assets/vorona-bez-syra.poster.d5ea9a10.webp",
+      "status": "published",
+      "videoSheetFirstUrl": "assets/vorona-bez-syra.sheet.first.f2c08152.webp",
+      "videoSheetUrl": "assets/vorona-bez-syra.sheet.66bf6751.mp4"
+    },
+    {
+      "address": "Варшавское шоссе, 74 к2",
+      "arVariants": {
+        "15": "assets/yascherica-eshera.ar15.d6153922.webp"
+      },
+      "figureBox": [
+        0.0578,
+        0.1969,
+        0.8938,
+        0.8313
+      ],
+      "findRadiusM": 40,
+      "id": "yascherica-eshera",
+      "idlePreset": "breath",
+      "lat": 55.65504,
+      "locateHint": "В арке дома. Советую проверить все арки этого и соседних домов! В этом же доме дальше по проспекту — не отмеченные в игре лица с зеркалами.",
+      "lon": 37.61873,
+      "lookPhotos": [
+        "assets/yascherica-eshera-1.c7cbf59f.webp",
+        "assets/yascherica-eshera-2.c3ed314e.webp",
+        "assets/yascherica-eshera-3.b22d848e.webp",
+        "assets/yascherica-eshera-4.82b96eb7.webp",
+        "assets/yascherica-eshera-5.c4dbd622.webp"
+      ],
+      "name": "Ящерица Эшера",
+      "posterUrl": "assets/yascherica-eshera.poster.476641ca.webp",
+      "spriteUrl": "assets/yascherica-eshera.poster.476641ca.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Мозаики по всему кварталу — проект галереи-мастерской Варшавка, ее учеников и местных жителей."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/yascherica-eshera.sheet.first.37d461b9.webp",
+      "videoSheetUrl": "assets/yascherica-eshera.sheet.c174d543.mp4"
+    },
+    {
+      "address": "Гусятников переулок, 11",
+      "arVariants": {
+        "15": "assets/yaschericy-i-rycar.ar15.4e7a4dc8.webp"
+      },
+      "figureBox": [
+        0.3203,
+        0.0563,
+        0.675,
+        0.9609
+      ],
+      "findRadiusM": 50,
+      "id": "yaschericy-i-rycar",
+      "idlePreset": "breath",
+      "lat": 55.76407,
+      "locateHint": "Над главным входом, под фигурой рыцаря",
+      "lon": 37.64227,
+      "lookPhotos": [
+        "assets/yaschericy-i-rycar-1.9c33f6f1.webp",
+        "assets/yaschericy-i-rycar-2.9ef9ae52.webp"
+      ],
+      "name": "Ящерицы и рыцарь",
+      "posterUrl": "assets/yaschericy-i-rycar.poster.52bed774.webp",
+      "spriteUrl": "assets/yaschericy-i-rycar.poster.52bed774.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Доходный дом Эпштейна, он же Дом с рыцарем. Помимо ящериц, тут есть еще много красивых готических барельефов по фасаду."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/yaschericy-i-rycar.sheet.first.9f7a1da6.webp",
+      "videoSheetUrl": "assets/yaschericy-i-rycar.sheet.f9f833e0.mp4"
+    },
+    {
+      "address": "Панкратьевский переулок, 12/12",
+      "arVariants": {
+        "15": "assets/zelenye-krylatye-lvy.ar15.0eb01513.webp"
+      },
+      "badgeOnDark": true,
+      "figureBox": [
+        0.1,
+        0.1469,
+        0.85,
+        0.8865
+      ],
+      "findRadiusM": 60,
+      "id": "zelenye-krylatye-lvy",
+      "idlePreset": "breath",
+      "lat": 55.7719,
+      "locateHint": "Под окнами 4 этажа, подпирают колонны",
+      "lon": 37.63586,
+      "lookPhotos": [
+        "assets/zelenye-krylatye-lvy-1.13037cf4.webp",
+        "assets/zelenye-krylatye-lvy-2.3c810130.webp",
+        "assets/zelenye-krylatye-lvy-3.60b9c665.webp"
+      ],
+      "name": "Зеленые крылатые львы",
+      "posterUrl": "assets/zelenye-krylatye-lvy.poster.699a822e.webp",
+      "sets": [
+        "koshachi"
+      ],
+      "spriteUrl": "assets/zelenye-krylatye-lvy.poster.699a822e.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Дом Миансаровой на Сухаревке также известен как дом с изразцами. Участок этот приобрел в приданое для своих дочерей купец, меценат и статский советник Иван Степанович Ананов, он же Ованес Ананьян, человек большого ума и крепкой деловой хватки. А его дочь, собственно Миансарова, уже заказала постройку доходного дома в неорусском модерне."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/zelenye-krylatye-lvy.sheet.first.b7c822db.webp",
+      "videoSheetUrl": "assets/zelenye-krylatye-lvy.sheet.9f2743a4.mp4"
+    },
+    {
+      "address": "улица Большая Якиманка, 43с1",
+      "arVariants": {
+        "15": "assets/zhar-ptica.ar15.e2ba1b18.webp"
+      },
+      "figureBox": [
+        0.05,
+        0.1594,
+        0.9641,
+        0.8812
+      ],
+      "findRadiusM": 50,
+      "id": "zhar-ptica",
+      "idlePreset": "breath",
+      "lat": 55.73276,
+      "locateHint": "Птиц на доме много, но эта — крупные мозаичные панно на столбах забора",
+      "lon": 37.61292,
+      "lookPhotos": [
+        "assets/zhar-ptica-1.baa64d2b.webp",
+        "assets/zhar-ptica-2.8a3c04ee.webp",
+        "assets/zhar-ptica-3.e1c4a598.webp",
+        "assets/zhar-ptica-4.1ee59940.webp",
+        "assets/zhar-ptica-5.1de9682a.webp"
+      ],
+      "name": "Жар-птица",
+      "posterUrl": "assets/zhar-ptica.poster.36f0d5a7.webp",
+      "secret": [
+        {
+          "spans": [
+            {
+              "t": "Там проживают аколиты и ученики, которые, в основном, работают или проходят практику в находящемся неподалеку Министерстве юстиции Российской Федерации."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "t": "Некоторое время в капелле проживал мастер Семиокий, ученик самого Араблиуса, шестого среди селестин. Сейчас же все уверены, что мастер покинул Москв. Среди жителей капеллы известный юрист Ордена — Гектор Роб-Мильтон."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "t": "Говорят, достаточно долго регентом Пряничного Домика являлся ученик Ордена — Мартин Оландер. Некоторое незначительное время — Четвертый Наследник. И даже Дана Оландер, кстати, тоже когда-то была регентом этой капеллы. Однако никому из них капелла не принадлежала. Она целиком и полностью владение Дома Квезитор."
+            }
+          ],
+          "type": "p"
+        },
+        {
+          "spans": [
+            {
+              "href": "https://unity-wod-serial.ru/index.php/%D0%94%D0%BE%D0%BC_%D0%98%D0%B3%D1%83%D0%BC%D0%BD%D0%BE%D0%B2%D0%B0",
+              "t": "Юнити"
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "secretTitle": "Капелла Ордена Гермеса, Дом Квезитор",
+      "sets": [
+        "pticy-ne-sovy"
+      ],
+      "spriteUrl": "assets/zhar-ptica.poster.36f0d5a7.webp",
+      "status": "published",
+      "story": [
+        {
+          "spans": [
+            {
+              "t": "Похожее на былинный терем здание было построено в конце XIX века для Николая Игумнова — купца, благотворителя, совладельца торгово-промышленного товарищества «Ярославская Большая мануфактура», владельца золотых приисков в Сибири."
+            }
+          ],
+          "type": "p"
+        }
+      ],
+      "videoSheetFirstUrl": "assets/zhar-ptica.sheet.first.d5e16f55.webp",
+      "videoSheetUrl": "assets/zhar-ptica.sheet.9c7830be.mp4"
+    }
+  ],
+  "sets": [
+    {
+      "about": "",
+      "id": "grifony",
+      "name": "Грифоны",
+      "order": null
+    },
+    {
+      "about": "",
+      "id": "koshachi",
+      "name": "Кошачьи",
+      "order": null
+    },
+    {
+      "about": "",
+      "id": "na-derevyah",
+      "name": "На деревьях",
+      "order": null
+    },
+    {
+      "about": "",
+      "id": "pticy-ne-sovy",
+      "name": "Птицы-не-совы",
+      "order": null
+    },
+    {
+      "about": "",
+      "id": "sobaki",
+      "name": "Собачьи",
+      "order": null
+    },
+    {
+      "about": "",
+      "id": "sovy",
+      "name": "Совы",
+      "order": null
+    },
+    {
+      "about": "",
+      "id": "vodnyy-mir",
+      "name": "Водный мир",
+      "order": null
+    }
+  ]
+}

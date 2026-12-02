@@ -1,0 +1,95 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Геолокация: решает, показать «Нашёл!» или «Я нашел, поверить мне». -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <!-- Камера: AR. Нет разрешения — экран «Камера выключена». -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <!-- Камера желательна, но не обязательна: без неё приложение ставится
+         и работает, просто без AR. -->
+    <uses-feature android:name="android.hardware.camera.any" android:required="false"/>
+    <!-- Свои снимки из камеры — в галерею, «Картинки/Городовые». С Android 10
+         свои файлы пишутся туда без разрешения; на 8–9 оно нужно. -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28"/>
+    <!-- Есть ли сеть: плашки «Нет сети» на карте и в альбоме. Разрешение
+         обычное — система даёт его без вопроса человеку. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <!-- Чужие разрешения — вычеркнуть (04.10.2026, перед RuStore).
+         Микрофон приносит библиотека камеры, но камера включается с
+         `enableAudio: false` и звук не пишет никогда. Рекламный
+         идентификатор приносит AppMetrica, а мы его не берём
+         (`advIdentifiersTracking: false`, `lib/data/analytics.dart`).
+         Оба магазин показывает в списке разрешений — «микрофон» у игры про
+         фасады выглядит подозрительно и не соответствует правде. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove"/>
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove"/>
+    <application
+        android:label="Городовые"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- Отправка снимков своим вызовом: мессенджер открывается отдельной
+             задачей, а не внутри «Городовых» (`MainActivity.share`). -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.photos"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/photo_share_paths" />
+        </provider>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- Ссылки наружу: телеграм автора со страницы «О Городовых»
+             и ссылки из историй. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
+        </intent>
+        <!-- Маршрут: приложение Яндекс Карт. Без этой записи Android 11+
+             не даёт даже узнать, установлено ли оно. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="yandexmaps"/>
+        </intent>
+    </queries>
+</manifest>

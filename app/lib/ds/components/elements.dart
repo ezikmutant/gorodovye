@@ -7,6 +7,7 @@
 
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
 
@@ -18,6 +19,8 @@ import '../tokens/shadows.dart';
 import '../tokens/strings.dart';
 import '../tokens/typography.dart';
 import 'foundation.dart';
+import 'secret_owl.dart';
+import '../tokens/typograph.dart';
 
 /// Множественный выбор. Figma `Chip` (`55:69`).
 ///
@@ -68,7 +71,7 @@ class _DsChipState extends State<DsChip> {
           // Высота не задана числом: 8 + строка 21 + 8 = 37, как в макете.
           // Прибитая высота разъехалась бы с подписью при другом кегле.
           padding: const EdgeInsets.symmetric(
-              horizontal: Space.s4, vertical: Space.s2),
+              horizontal: Space.s16, vertical: Space.s8),
           decoration: BoxDecoration(
             color: widget.selected ? S.surfaceActionPrimary : S.surfaceSubtle,
             borderRadius: BorderRadius.circular(Radii.full),
@@ -108,11 +111,16 @@ class DsFilterRow extends StatelessWidget {
     super.key,
     required this.label,
     this.selected = false,
+    this.count,
     this.onTap,
   });
 
   final String label;
   final bool selected;
+
+  /// Сколько окажется на экране, если выбрать строку. Пусто — числа нет:
+  /// у сортировки в альбоме считать нечего.
+  final int? count;
   final VoidCallback? onTap;
 
   @override
@@ -122,12 +130,26 @@ class DsFilterRow extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       child: Container(
         height: Sizes.touchMin,
-        padding: const EdgeInsets.symmetric(horizontal: Space.s4),
+        padding: const EdgeInsets.symmetric(horizontal: Space.s16),
         child: Row(
           children: [
             Expanded(
-              child: Text(
-                label,
+              child: Text.rich(
+                TextSpan(
+                  text: label,
+                  children: [
+                    // Число — хвост той же строки, а не отдельная колонка:
+                    // в макете (`474:5192`) это второй кусок текста через
+                    // пробел. Цвет в Figma голый, не переменная; по рендеру
+                    // это gray-300, он же `text-disabled`. Выбор строки его
+                    // не меняет — число справка, а не часть выбора.
+                    if (count != null)
+                      TextSpan(
+                        text: ' $count',
+                        style: const TextStyle(color: S.textDisabled),
+                      ),
+                  ],
+                ),
                 // Невыбранная строка приглушена (`text-subtle`), выбранная
                 // чёрная: в макете это единственное, чем они отличаются
                 // помимо галочки.
@@ -148,7 +170,7 @@ class DsFilterRow extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const SizedBox(width: Space.s3),
+                  const SizedBox(width: Space.s12),
                   DsIcon(DsIconName.check, color: InkMode.light.textDefault),
                 ],
               ),
@@ -263,7 +285,7 @@ class _DsSpoilerState extends State<DsSpoiler>
           behavior: HitTestBehavior.opaque,
           onTap: _toggle,
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: Space.s3),
+            padding: const EdgeInsets.symmetric(vertical: Space.s12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -275,8 +297,8 @@ class _DsSpoilerState extends State<DsSpoiler>
                         shape: BoxShape.circle,
                       ),
                       child: SizedBox(
-                        width: Space.s6,
-                        height: Space.s6,
+                        width: Space.s24,
+                        height: Space.s24,
                         child: Center(
                           // Цвет — часть перехода, а не отдельное событие:
                           // закрытый значок графитовый, раскрытый
@@ -301,9 +323,9 @@ class _DsSpoilerState extends State<DsSpoiler>
                         ),
                       ),
                     ),
-                    const SizedBox(width: Space.s2),
+                    const SizedBox(width: Space.s8),
                     Expanded(
-                      child: Text(widget.title,
+                      child: Text(typograph(widget.title),
                           style: T.headingLg
                               .copyWith(color: InkMode.light.textDefault)),
                     ),
@@ -323,7 +345,7 @@ class _DsSpoilerState extends State<DsSpoiler>
                     child: FadeTransition(
                       opacity: _t,
                       child: Padding(
-                        padding: const EdgeInsets.only(top: Space.s2),
+                        padding: const EdgeInsets.only(top: Space.s8),
                         child: widget.child,
                       ),
                     ),
@@ -468,6 +490,11 @@ class DsFoundBadge extends StatelessWidget {
   /// разными оттисками, и совпадение цветов выдало бы печать одной кнопкой.
   final Color labelInk;
 
+  /// Натуральная высота: 44 при полях 8 сверху и снизу (`308:2102`).
+  /// Нужна экрану, чтобы посчитать габарит повёрнутой отметки и не пустить
+  /// её на соседний текст.
+  static const height = 44.0;
+
   @override
   Widget build(BuildContext context) {
     // Прозрачность 85 % — из макета. Оттиск не ложится плашмя: краска
@@ -476,7 +503,7 @@ class DsFoundBadge extends StatelessWidget {
       opacity: 0.85,
       child: Container(
         padding: const EdgeInsets.symmetric(
-            horizontal: Space.s4, vertical: Space.s2),
+            horizontal: Space.s16, vertical: Space.s8),
         // Рамка поверх, а не в декорации: в Figma обводка внутренняя
         // и размер не меняет (247×44 при тексте 215×28 и полях по 16),
         // а `Border` в `decoration` во Flutter прибавляется к габариту.
@@ -684,7 +711,7 @@ class _DsToastErrorState extends State<DsToastError>
       mode: InkMode.onDark,
       child: Container(
         padding: const EdgeInsets.symmetric(
-            horizontal: Space.s4, vertical: Space.s3),
+            horizontal: Space.s16, vertical: Space.s12),
         decoration: BoxDecoration(
           color: S.bgError,
           borderRadius: BorderRadius.circular(Radii.base),
@@ -704,15 +731,15 @@ class _DsToastErrorState extends State<DsToastError>
               height: _lineHeight,
               child: const Center(child: DsIcon(DsIconName.warning)),
             ),
-            const SizedBox(width: Space.s2),
+            const SizedBox(width: Space.s8),
             Expanded(
-              child: Text(widget.message,
+              child: Text(typograph(widget.message),
                   style: T.bodySm.copyWith(color: InkMode.onDark.textDefault)),
             ),
             if (widget.onAction != null) ...[
               // Зазор до действия 12, а не 8: в макете внешний gap плашки
               // больше внутреннего, которым значок отбит от текста.
-              const SizedBox(width: Space.s3),
+              const SizedBox(width: Space.s12),
               _ToastAction(
                 label: widget.actionLabel,
                 onTap: widget.onAction!,
@@ -720,6 +747,79 @@ class _DsToastErrorState extends State<DsToastError>
               ),
             ],
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Уведомление о находке: «Ура, находка в альбоме!» и «Убрать (N)».
+/// Figma `790:7172`.
+///
+/// Появилось 11.09.2026 тестовым сценарием: «люди не понимают», что
+/// находка засчитана, — одного штампа мало (автор). До этого успехи
+/// подтверждались только формой, и зелёного варианта плашки не было;
+/// теперь он есть ровно здесь, до проверки на практике.
+///
+/// Въезжает сбоку и уходит туда же. [shown] переключает, а плашка остаётся
+/// в дереве и доигрывает уход сама — без рывка.
+class DsToastFound extends StatelessWidget {
+  const DsToastFound({
+    super.key,
+    required this.shown,
+    required this.message,
+    required this.actionLabel,
+    required this.onAction,
+  });
+
+  final bool shown;
+  final String message;
+  final String actionLabel;
+  final VoidCallback onAction;
+
+  static final _lineHeight = T.bodySm.fontSize! * T.bodySm.height!;
+
+  @override
+  Widget build(BuildContext context) {
+    final duration = shown ? Motion.toastIn : Motion.toastOut;
+    // При «уменьшить движение» плашка не едет, только проявляется.
+    final away = Motion.stilled(context) ? Offset.zero : const Offset(1.1, 0);
+    return IgnorePointer(
+      ignoring: !shown,
+      child: AnimatedSlide(
+        offset: shown ? Offset.zero : away,
+        duration: duration,
+        curve: Motion.easeOut,
+        child: AnimatedOpacity(
+          opacity: shown ? 1 : 0,
+          duration: duration,
+          curve: Motion.easeOut,
+          child: DsInk(
+            mode: InkMode.onDark,
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                  horizontal: Space.s16, vertical: Space.s12),
+              decoration: BoxDecoration(
+                color: S.bgSuccess,
+                borderRadius: BorderRadius.circular(Radii.base),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(typograph(message),
+                      style: T.bodySm
+                          .copyWith(color: InkMode.onDark.textDefault)),
+                  const SizedBox(height: Space.s4),
+                  _ToastAction(
+                    label: actionLabel,
+                    onTap: onAction,
+                    height: _lineHeight,
+                  ),
+                ],
+              ),
+            ),
+          ),
         ),
       ),
     );
@@ -803,14 +903,31 @@ class DsInkStamp extends StatelessWidget {
   final DsStampForm form;
   final Color ink;
 
+  /// Насколько середина **цифр** отстоит от верха оттиска.
+  ///
+  /// Нужна альбому: он ставит оттиск так, чтобы цифры легли на белую
+  /// карточку ниже фигурки, а у трёх форм цифры сидят на разной высоте.
+  /// Считать это на месте вызова значило бы повторить внутреннюю
+  /// геометрию компонента снаружи — и разойтись с ней при первой правке.
+  static double textCentre(DsStampForm form) => switch (form) {
+        // Круг 80, цифры по центру.
+        DsStampForm.round => Space.s80 / 2,
+        // Росчерк 3, зазор 4, дальше строка.
+        DsStampForm.signature => 3 + Space.s4 + _lineHeight / 2,
+        // Поля по 8 сверху и снизу.
+        DsStampForm.block => Space.s8 + _lineHeight / 2,
+      };
+
+  static final _lineHeight = T.labelSm.fontSize! * T.labelSm.height!;
+
   @override
   Widget build(BuildContext context) {
     final label = Text(date, style: T.labelSm.copyWith(color: ink));
 
     return switch (form) {
       DsStampForm.round => Container(
-          width: Space.s20,
-          height: Space.s20,
+          width: Space.s80,
+          height: Space.s80,
           alignment: Alignment.center,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
@@ -822,7 +939,7 @@ class DsInkStamp extends StatelessWidget {
           // Поля 16/8 и радиус `sm`: в макете этот оттиск — инстанс
           // `FoundBadge`, а не самостоятельная рамка (`29:72`).
           padding: const EdgeInsets.symmetric(
-              horizontal: Space.s4, vertical: Space.s2),
+              horizontal: Space.s16, vertical: Space.s8),
           decoration: BoxDecoration(
             border: Border.all(color: ink, width: 2),
             borderRadius: BorderRadius.circular(Radii.sm),
@@ -844,10 +961,316 @@ class DsInkStamp extends StatelessWidget {
                 borderRadius: BorderRadius.circular(Radii.full),
               ),
             ),
-            const SizedBox(height: Space.s1),
+            const SizedBox(height: Space.s4),
             label,
           ],
         ),
     };
   }
+}
+
+/// Пустое состояние. Figma `EmptyState` (`323:6042`).
+///
+/// **Один компонент на два разных случая**, и путать их нельзя
+/// (`ds/patterns.md`):
+///
+/// | | Альбом пуст | Фильтр ничего не нашёл |
+/// |---|---|---|
+/// | Кадр | `325:421` | `727:5850` |
+/// | Фигурка | спящий | с лупой |
+/// | Заголовок | «Пока пусто» | «Таких городовых нет» |
+/// | Кнопка | «Посмотреть на карте» | **нет** |
+///
+/// Разница не косметическая. Первое — начало игры: альбом пуст, потому что
+/// человек ещё не искал, и правильный ответ — позвать в город. Второе —
+/// тупик внутри уже собранного альбома: находки есть, их спрятал фильтр,
+/// и звать никуда не надо. Поэтому кнопка необязательная, а не «всегда
+/// есть, иногда выключена».
+///
+/// **Компонент не решает, где стоять.** В `325:421` он прижат к шапке
+/// (`shrink-0`, поля сверху и снизу нулевые), в `727:5850` — растянут
+/// на остаток экрана и отбит снизу на `space-80`. Это переопределение
+/// инстанса, и в коде оно тоже принадлежит экрану: здесь только блок.
+class DsEmptyState extends StatelessWidget {
+  const DsEmptyState({
+    super.key,
+    required this.figure,
+    required this.title,
+    required this.hint,
+    this.action,
+    this.motion,
+  });
+
+  /// Фигурка 296 в макете. Плитки под ней нет: стоит прямо на фоне экрана.
+  final ImageProvider figure;
+
+  /// Движущаяся фигурка на том же месте — клип вместо картинки.
+  ///
+  /// Компонент не знает, как клип играется: это забота экрана. Он только
+  /// кладёт его в тот же квадрат, где стояла бы картинка. Пока клип
+  /// не завёлся, экран сам показывает в нём ту же картинку — подмена
+  /// незаметна.
+  final Widget? motion;
+
+  final String title;
+  final String hint;
+
+  /// Кнопка. `null` — её нет вовсе, и это нормальное состояние компонента.
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    final ink = DsInk.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Space.s32),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // `Flexible`, а не жёсткие 296: на коротком экране или с крупным
+          // системным шрифтом фигурка отдаёт высоту тексту, а не выталкивает
+          // его за край.
+          Flexible(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 296),
+              child: AspectRatio(
+                aspectRatio: 1,
+                child: motion ?? Image(image: figure, fit: BoxFit.contain),
+              ),
+            ),
+          ),
+          const SizedBox(height: Space.s16),
+          Text(typograph(title),
+              textAlign: TextAlign.center,
+              style: T.heading2xl.copyWith(color: ink.textDefault)),
+          const SizedBox(height: Space.s16),
+          // Ширина подписи 280 — из макета. Ограничение по ширине, а не
+          // по числу строк: текст переносится, сколько нужно.
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 280),
+            child: Text(typograph(hint),
+                textAlign: TextAlign.center,
+                style: T.bodyBase.copyWith(color: ink.textMuted)),
+          ),
+          if (action != null) ...[
+            const SizedBox(height: Space.s16),
+            action!,
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Тип маркера на карте. Figma `MapMarker` (`222:723`).
+enum DsMarkerType { fresh, found, cluster }
+
+/// Маркер городового на карте.
+///
+/// **Маркер — это сама фигурка**, а не точка с иконкой: городовой виден
+/// на карте таким, каким его предстоит найти. Карта работает витриной,
+/// а не схемой (`ds/screens/map.md`).
+///
+/// | Тип | Как выглядит | Почему |
+/// |---|---|---|
+/// | `fresh` | фигурка 72 без подложки | в городе ищут ненайденных — они и крупнее |
+/// | `found` | фигурка 56 без подложки, галочка в углу | собранный отходит на второй план, но узнаётся |
+/// | `cluster` | бежевый круг 40 с числом | при отдалении маркеры сворачиваются |
+///
+/// Найденный и ненайденный различаются **размером и галочкой, а не формой**:
+/// круга-булавки у найденного больше нет (макет автора, 10.09.2026).
+///
+/// Нажатого вида нет — в макете у всех трёх только `State=default`.
+class DsMapMarker extends StatelessWidget {
+  const DsMapMarker({
+    super.key,
+    required this.type,
+    this.secret = false,
+    this.figure,
+    this.count,
+    this.onPressed,
+  });
+
+  final DsMarkerType type;
+
+  /// У городового есть тайный текст **и** тайный слой включён. Выключен —
+  /// значка нет и по карте не догадаться, у кого тайна (`ds/screens/map.md`).
+  final bool secret;
+
+  /// Фигурка городового. У кластера её нет.
+  final ImageProvider? figure;
+
+  /// Число в кластере.
+  final int? count;
+
+  final VoidCallback? onPressed;
+
+  /// Габарит по типу: `222:581`, `756:5448`, `285:1681`.
+  static double sideOf(DsMarkerType type) => switch (type) {
+        DsMarkerType.fresh => 72,
+        DsMarkerType.found => 56,
+        DsMarkerType.cluster => 40,
+      };
+
+  /// Самый крупный габарит — под него раскладка оставляет место.
+  static const maxSide = 72.0;
+
+  /// Габарит, при котором в ките задана `DS/Shadow/glow`. У фигурок тень
+  /// растёт вместе с маркером: при 72 она в 1.125 раза шире, при 56 —
+  /// в 0.875. Так в макете. (30.09.2026 ненайденный ненадолго вырос
+  /// до 80, 01.10.2026 автор вернула 72.)
+  static const _glowSide = 64.0;
+
+  /// Поле вокруг фигурки: 6.07 % габарита сверху и снизу, квадрат
+  /// по центру.
+  static const _figureInset = 0.0607;
+
+  /// Кружок галочки у найденного и глиф в нём.
+  static const _checkSide = 24.0;
+  static const _checkGlyph = 20.0;
+
+  /// Кружок совы у тайного: 32 у ненайденного (`882:6899`) и 24
+  /// у найденного (`882:7250`), глиф внутри — 0.73 кружка.
+  ///
+  /// У найденного кружок стоит **правее галочки и выходит за габарит**
+  /// маркера на 15 — так в макете. Обрезки не будет: картинку для карты
+  /// печатают с полем под тень (`yandex_layer.dart`).
+  static const _owlFresh = 32.0;
+  static const _owlFound = 24.0;
+  static const _owlGlyph = 0.73;
+  static const _owlBesideCheck = 15.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final side = sideOf(type);
+    return GestureDetector(
+      onTap: onPressed,
+      child: SizedBox(
+        width: side,
+        height: side,
+        child: type == DsMarkerType.cluster ? _cluster() : _statue(side),
+      ),
+    );
+  }
+
+  /// Кластер по макету `285:1681`: круг 40 `surface-sunken`, обводка 2
+  /// `border-accent-soft`, число `DS/Label/base`. Был 64, белый, с серой
+  /// обводкой, потом 48 с `DS/Label/lg` (28.09.2026); 30.09.2026 автор
+  /// уменьшила до 40 и 16 — кружок ещё мельче фигурки 80.
+  Widget _cluster() => Container(
+        decoration: BoxDecoration(
+          color: S.surfaceSunken,
+          border: Border.all(color: S.borderAccentSoft, width: 2),
+          borderRadius: BorderRadius.circular(Radii.full),
+          // `DS/Shadow/glow` отрывает маркер от картографии: без него
+          // он сливается с пёстрым фоном.
+          boxShadow: Shadows.glow,
+        ),
+        child: Center(
+          child: Text('${count ?? 0}',
+              style: T.labelBase.copyWith(color: InkMode.light.textDefault)),
+        ),
+      );
+
+  /// Фигурка без подложки. Тень рисовать не на чем, поэтому свечение
+  /// повторяет **силуэт**. У найденного в силуэт входит и кружок
+  /// с галочкой: в макете тень висит на маркере целиком.
+  Widget _statue(double side) {
+    final body = Stack(
+      fit: StackFit.expand,
+      // Кружок совы у найденного выходит за габарит маркера — обрезать
+      // его нельзя (`882:7250`).
+      clipBehavior: Clip.none,
+      children: [
+        Padding(
+          padding: EdgeInsets.all(side * _figureInset),
+          child: _figure(),
+        ),
+        // Сова **под** галочкой: кружки стоят внахлёст, и в макете
+        // (`882:7250`) слой совы объявлен раньше галочки, то есть
+        // лежит ниже. Было наоборот — сова накрывала галочку
+        // (автор, 28.09.2026).
+        if (secret) _owl(),
+        if (type == DsMarkerType.found)
+          const Positioned(
+            right: 0,
+            bottom: 0,
+            width: _checkSide,
+            height: _checkSide,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: S.surfaceTileSage,
+                shape: BoxShape.circle,
+              ),
+              child: Center(
+                child: DsIcon(DsIconName.check,
+                    size: _checkGlyph, color: S.bgSuccess),
+              ),
+            ),
+          ),
+      ],
+    );
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        for (final layer in Shadows.glow)
+          _silhouette(layer.scale(side / _glowSide), body),
+        body,
+      ],
+    );
+  }
+
+  /// Кружок с совой — метка тайного слоя.
+  Widget _owl() {
+    final side = type == DsMarkerType.found ? _owlFound : _owlFresh;
+    return Positioned(
+      right: type == DsMarkerType.found ? -_owlBesideCheck : 0,
+      bottom: 0,
+      width: side,
+      height: side,
+      child: DecoratedBox(
+        decoration: const BoxDecoration(
+          color: S.surfacePaper,
+          shape: BoxShape.circle,
+        ),
+        child: Center(
+          child: SecretOwl(
+            size: side * _owlGlyph,
+            color: InkMode.light.textDefault,
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Один слой тени по силуэту.
+  ///
+  /// `srcIn` заливает краской всё непрозрачное и выбрасывает собственный
+  /// цвет — получается силуэт. Размытие превращает силуэт в тень, сдвиг
+  /// ставит её под фигурку.
+  ///
+  /// Пересчёт радиуса в сигму: у `BoxShadow` радиус — ширина размытия,
+  /// у `ImageFilter.blur` — сигма гауссианы, и одно в другое переводится
+  /// делением на 3.4641. Так же считает и сам Skia, когда рисует
+  /// `BoxShadow`, — цифра не подобрана, а взята из его формулы.
+  Widget _silhouette(BoxShadow layer, Widget child) => Transform.translate(
+        offset: layer.offset,
+        child: ImageFiltered(
+          imageFilter: ui.ImageFilter.blur(
+            sigmaX: layer.blurRadius / 3.4641,
+            sigmaY: layer.blurRadius / 3.4641,
+          ),
+          child: ColorFiltered(
+            colorFilter: ColorFilter.mode(layer.color, BlendMode.srcIn),
+            child: child,
+          ),
+        ),
+      );
+
+  Widget _figure() => figure == null
+      ? const SizedBox.shrink()
+      : Image(
+          image: figure!,
+          fit: BoxFit.contain,
+          filterQuality: FilterQuality.medium,
+        );
 }

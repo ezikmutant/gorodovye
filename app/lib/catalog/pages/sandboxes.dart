@@ -24,8 +24,8 @@ import '../model.dart';
 final sheetSandbox = DocPage(
   title: 'Шторка находки',
   doc: 'Главный экран продукта по макету `Sheet` (`301:1872`). Числа сняты '
-      'с узлов: фигурка 300×300, имя `DS/Heading/3xl` — единственное место, '
-      'где в интерфейсе появляется Dela Gothic. Отметка находки лежит '
+      'с узлов: фигурка 300×300, имя `DS/Heading/3xl` — самый крупный текст '
+      'в интерфейсе. Отметка находки лежит '
       '**поверх** имени и увеличена: это оттиск, а оттиск ставят по месту, '
       'а не вкладывают в строку. Переключите «найдено» — уйдут отметка и '
       'блок «Мои фото»: своих снимков до находки не бывает.',
@@ -42,6 +42,13 @@ class _FindSheet extends StatefulWidget {
 class _FindSheetState extends State<_FindSheet>
     with SingleTickerProviderStateMixin {
   bool _found = true;
+
+  /// Видео фигурки доехало. Не доехало — фигурка дышит: см. `_figure`.
+  bool _video = true;
+
+  /// Свои снимки есть. Многие отметят «Нашёл!» и пойдут дальше, не доставая
+  /// камеру, — тогда блока «Мои фото» на экране просто нет.
+  bool _photos = true;
 
   /// Спойлер «Как выглядит» открыт: по этому флагу снимки играют появление.
   bool _looksOpen = false;
@@ -114,7 +121,7 @@ class _FindSheetState extends State<_FindSheet>
   static const _lookHeight = 225.0;
 
   static const _screen = 375.0;
-  static const _pad = Space.s4;
+  static const _pad = Space.s16;
 
   @override
   Widget build(BuildContext context) {
@@ -170,9 +177,9 @@ class _FindSheetState extends State<_FindSheet>
               )),
             ),
             Positioned(
-              left: Space.s5,
-              right: Space.s5,
-              bottom: Space.s6,
+              left: Space.s20,
+              right: Space.s20,
+              bottom: Space.s24,
               child: DsButton(
                 label: _found ? L.showMap : L.found,
                 type: _found ? DsButtonType.secondary : DsButtonType.primary,
@@ -227,13 +234,16 @@ class _FindSheetState extends State<_FindSheet>
                   // столько нужно, чтобы последний блок ушёл из-под плавающей
                   // кнопки, а не прятался за ней.
                   padding: const EdgeInsets.fromLTRB(
-                      _pad, Space.s6, 0, Space.s20 + Space.s4),
+                      _pad, Space.s24, 0, Space.s80 + Space.s16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (_found) ...[
+                      // Блок бывает только у найденного — и только если
+                      // снимки есть. Нет снимков — нет блока: заглушка
+                      // врала бы о наполнении (`ds/screens/find-details.md`).
+                      if (_found && _photos) ...[
                         _myPhotos(),
-                        const SizedBox(height: Space.s8),
+                        const SizedBox(height: Space.s32),
                       ],
                       _inset(DsSpoilers(children: [
                         DsSpoiler(
@@ -252,7 +262,7 @@ class _FindSheetState extends State<_FindSheet>
                           child: _looksLike(),
                         ),
                       ])),
-                      const SizedBox(height: Space.s8),
+                      const SizedBox(height: Space.s32),
                       _inset(Text(
                         'В 2014 году в Будапеште установили скульптуру '
                         'лейтенанта Коломбо — герою американского '
@@ -263,12 +273,24 @@ class _FindSheetState extends State<_FindSheet>
                         style: T.bodyBase
                             .copyWith(color: InkMode.light.textDefault),
                       )),
-                      const SizedBox(height: Space.s6),
+                      const SizedBox(height: Space.s24),
                       _inset(DsButton(
                         label: _found ? 'Ненайденный' : 'Найденный',
                         type: DsButtonType.ghost,
                         size: DsButtonSize.sm,
                         onPressed: () => setState(() => _found = !_found),
+                      )),
+                      _inset(DsButton(
+                        label: _video ? 'Видео не доехало' : 'Видео доехало',
+                        type: DsButtonType.ghost,
+                        size: DsButtonSize.sm,
+                        onPressed: () => setState(() => _video = !_video),
+                      )),
+                      _inset(DsButton(
+                        label: _photos ? 'Своих фото нет' : 'Свои фото есть',
+                        type: DsButtonType.ghost,
+                        size: DsButtonSize.sm,
+                        onPressed: () => setState(() => _photos = !_photos),
                       )),
                     ],
                   ),
@@ -290,6 +312,38 @@ class _FindSheetState extends State<_FindSheet>
 
   /// Фигурка, имя и адрес одним блоком на 494. Отметка находки лежит поверх
   /// него, а не в потоке: у оттиска своё место и свой масштаб.
+  /// Фигурка в шапке — слот на 300, и в нём **видео**, а не картинка.
+  ///
+  /// Проигрывателя здесь нет и быть не может: пакет для видео в проект
+  /// не заведён, а ставить что-либо без спроса нельзя. Место под него
+  /// размечено, состояний два, и переключаются они кнопкой песочницы.
+  ///
+  /// **Не доехало — фигурка дышит.** Это не украшение и не «пока грузится»:
+  /// дыхание остаётся и тогда, когда видео нет вовсе. Мёртвый круг на месте
+  /// главного объекта карточки сообщает о поломке; дышащий — что объект
+  /// живой, просто показан неподвижно. Шторка ненайденного вся состоит
+  /// из текста, и кроме фигурки в ней двигаться нечему.
+  Widget _figure() {
+    // Под фигуркой **ничего нет** — ни плитки, ни тинта: в шторке она стоит
+    // прямо на серой шапке, в альбоме на белой карточке. Значит, приходит
+    // она с прозрачностью, а фоном ей служит то, на чём лежит.
+    // Обводка здесь — только чтобы в песочнице было видно границы слота.
+    final slot = Container(
+      width: 300,
+      height: 300,
+      foregroundDecoration: BoxDecoration(
+        border: Border.all(color: S.borderDefault),
+        borderRadius: BorderRadius.circular(Radii.full),
+      ),
+      alignment: Alignment.center,
+      child: Mono(_video ? 'городовой · видео' : 'городовой'),
+    );
+    if (_video) return slot;
+    // Дыхание выключается вместе с просмотрщиком: пока снимок развёрнут
+    // на весь экран, фигурка за ним не видна, и дышать ей незачем.
+    return DsBreath(play: _viewing == null, child: slot);
+  }
+
   Widget _hero() => DecoratedBox(
         // Серая шапка (`301:1801`, `surface-subtle`) со своим скруглением.
         decoration: const BoxDecoration(
@@ -312,24 +366,12 @@ class _FindSheetState extends State<_FindSheet>
             // каким `Content` разделяет свои блоки. В Figma пока 24:
             // правка макета за автором.
             Padding(
-              padding: const EdgeInsets.only(top: 36, bottom: Space.s6),
+              padding: const EdgeInsets.only(top: 36, bottom: Space.s24),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Слот: фигурка приходит из снапшота, в ДС её нет.
-                  Align(
-                    child: Container(
-                      width: 300,
-                      height: 300,
-                      decoration: BoxDecoration(
-                        color: S.surfaceTileBlush,
-                        borderRadius: BorderRadius.circular(Radii.full),
-                      ),
-                      alignment: Alignment.center,
-                      child: Mono('городовой'),
-                    ),
-                  ),
+                  Align(child: _figure()),
                   const SizedBox(height: 4),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: _pad),
@@ -339,7 +381,7 @@ class _FindSheetState extends State<_FindSheet>
                         Text('Белка с пистолетом',
                             style: T.heading3xl
                                 .copyWith(color: InkMode.light.textDefault)),
-                        const SizedBox(height: Space.s2),
+                        const SizedBox(height: Space.s8),
                         Text('Средний Кисловский пер., 12',
                             style: T.bodyBase
                                 .copyWith(color: InkMode.light.textMuted)),
@@ -401,7 +443,7 @@ class _FindSheetState extends State<_FindSheet>
               ),
             ],
           )),
-          const SizedBox(height: Space.s3),
+          const SizedBox(height: Space.s12),
           _photoStrip(),
         ],
       );
@@ -421,7 +463,7 @@ class _FindSheetState extends State<_FindSheet>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           for (var i = 0; i < _looks.length; i++) ...[
-            if (i > 0) const SizedBox(height: Space.s3),
+            if (i > 0) const SizedBox(height: Space.s12),
             DsAppear(
               index: i,
               play: _looksOpen,
@@ -515,7 +557,7 @@ class _FindSheetState extends State<_FindSheet>
                         ),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: Space.s3, vertical: Space.s1),
+                              horizontal: Space.s12, vertical: Space.s4),
                           child: Text('${index + 1} / ${_looks.length}',
                               style: T.labelSm
                                   .copyWith(color: InkMode.light.textDefault)),
@@ -526,7 +568,7 @@ class _FindSheetState extends State<_FindSheet>
                   Positioned(
                     left: 0,
                     right: 0,
-                    bottom: Space.s8,
+                    bottom: Space.s32,
                     child: Align(
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -537,7 +579,7 @@ class _FindSheetState extends State<_FindSheet>
                             size: DsIconButtonSize.sm,
                             onPressed: () {},
                           ),
-                          const SizedBox(width: Space.s12),
+                          const SizedBox(width: Space.s48),
                           DsIconButton(
                             icon: DsIconName.share2,
                             type: DsIconButtonType.glass,
@@ -561,7 +603,7 @@ class _FindSheetState extends State<_FindSheet>
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.only(right: _pad),
           itemCount: 5,
-          separatorBuilder: (_, __) => const SizedBox(width: Space.s3),
+          separatorBuilder: (_, __) => const SizedBox(width: Space.s12),
           itemBuilder: (context, i) => Container(
             width: 139,
             decoration: BoxDecoration(
@@ -588,9 +630,8 @@ final filtersSandbox = DocPage(
   doc: 'Выпадающая панель: статус списком с галочкой, коллекции чипами '
       'с переносом. Форма кодирует тип выбора — галочка читается как '
       '«один из», чип как «сколько угодно». Объяснять это текстом не нужно, '
-      'если форма уже показывает правило. Один-два чипа снимаются повторным '
-      'тапом; с третьего появляется сброс — перещёлкивать их по одному '
-      'дольше, чем нажать крестик.',
+      'если форма уже показывает правило. При выборе двух или более чипов '
+      'появляется кнопка сброса.',
   body: (context) => const _MapFilters(),
 );
 
@@ -601,168 +642,116 @@ class _MapFilters extends StatefulWidget {
   State<_MapFilters> createState() => _MapFiltersState();
 }
 
-class _MapFiltersState extends State<_MapFilters>
-    with SingleTickerProviderStateMixin {
+class _MapFiltersState extends State<_MapFilters> {
   String _status = 'Все';
-  final _collections = <String>{'Звери'};
+  final _collections = <String>{'Драконы', 'Совы', 'Новый год'};
 
-  /// Сброс держим на своём контроллере, а не на неявной анимации: пока он
-  /// уезжает, виджет обязан оставаться в списке, иначе Wrap выкинет его
-  /// мгновенно и чипы всё равно прыгнут.
-  late final AnimationController _resetC = AnimationController(
-    vsync: this,
-    duration: Motion.popIn,
-    reverseDuration: Motion.popOut,
-  );
-
-  /// Кривая живёт здесь, а не внутри DsPop: контроллер один и на монтаж,
-  /// и на вид, иначе два таймера расходятся и появление рвётся.
-  late final Animation<double> _resetT = CurvedAnimation(
-    parent: _resetC,
-    curve: Motion.easeOutBack,
-    reverseCurve: Motion.easeOut,
-  );
-
-  bool get _showReset => _collections.length > 2;
-
-  @override
-  void dispose() {
-    _resetC.dispose();
-    super.dispose();
-  }
-
-  void _pick(String collection) {
-    setState(() {
-      if (!_collections.remove(collection)) _collections.add(collection);
-    });
-    if (_showReset) {
-      _resetC.forward();
-    } else {
-      _resetC.reverse();
-    }
-  }
+  /// Панель открыта: кадр `474:5221` так и называется — «Map — фильтры
+  /// открыты». Закрыть её можно той же кнопкой.
+  bool _open = true;
 
   static const _statuses = ['Все', 'Найдено', 'Не найдено'];
-  static const _all = ['Звери', 'Птицы', 'Мифические', 'Без коллекции'];
+  static const _all = ['Драконы', 'Совы', 'Новый год', 'Без коллекции'];
 
-  /// Заголовок группы. В макете (`474:5190`) это DS/Label/xs цветом
-  /// text-muted — он называет, что настраивает группа, и не спорит по весу
-  /// со строками выбора.
-  Widget _heading(String text) => Padding(
-        padding:
-            const EdgeInsets.fromLTRB(Space.s4, Space.s2, Space.s4, Space.s1),
-        child: Text(text,
-            style: T.labelXs.copyWith(color: InkMode.light.textMuted)),
-      );
+  /// Карта показывает не всё. Точка на кнопке — единственный способ узнать
+  /// об этом со свёрнутой панелью.
+  bool get _applied => _status != _statuses.first || _collections.isNotEmpty;
 
-  /// Сброс коллекций. Появляется с третьего выбранного чипа: два снимаются
-  /// повторным тапом быстрее, чем находится отдельная кнопка, а с трёх это
-  /// уже перещёлкивание.
-  ///
-  /// Встаёт первым в ряду чипов: место у него постоянное, и его не надо
-  /// искать глазами в конце — а конец ещё и переезжает при переносе строк.
-  /// Появляется и исчезает вместе с условием, поэтому в покое ряд выглядит
-  /// как раньше.
-  Widget _reset() => DsPop.driven(
-        animation: _resetT,
-        alignment: Alignment.centerLeft,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: _clear,
-          child: Container(
-            width: Space.s8,
-            height: Space.s8,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(color: S.borderDefault),
-            ),
-            child: DsIcon(DsIconName.x, color: InkMode.light.textMuted),
-          ),
-        ),
-      );
-
-  /// Сброс снимает выбор целиком, поэтому и уезжает он целиком — вместе
-  /// с местом, которое занимал.
-  void _clear() {
-    setState(_collections.clear);
-    _resetC.reverse();
-  }
+  // Числа с узла: `TopControls` 343×44 в точке (16, 44), панель под ними
+  // с зазором 8 и по их же правому краю.
+  static const _pad = Space.s16;
+  static const _rowTop = 44.0;
+  static const _rowH = Sizes.touchMin;
 
   @override
   Widget build(BuildContext context) {
     return StageBox(
       stage: Stage.map,
-      child: Align(
-        alignment: Alignment.topLeft,
-        child: Container(
-          width: 240,
-          padding: const EdgeInsets.symmetric(vertical: Space.s2),
-          decoration: BoxDecoration(
-            color: S.surfaceDefault,
-            borderRadius: BorderRadius.circular(Radii.base),
-            boxShadow: Shadows.lg,
-          ),
-          child: Column(
-            // Панель обжимает содержимое: в макете она 346 при потолке 420
-            // со скроллом, а не во всю высоту слоя.
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _heading('Показывать'),
-              for (final status in _statuses)
-                DsFilterRow(
-                  label: status,
-                  selected: _status == status,
-                  onTap: () => setState(() => _status = status),
-                ),
-              const Padding(
-                padding: EdgeInsets.symmetric(
-                    horizontal: Space.s4, vertical: Space.s2),
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    border: Border(bottom: BorderSide(color: S.borderDefault)),
-                  ),
-                  child: SizedBox(width: double.infinity),
+      child: SizedBox(
+        width: 375,
+        height: 480,
+        child: Stack(
+          children: [
+            // Клик мимо карты закрывает панель — под заголовком, чтобы
+            // не съедать нажатия по самим кнопкам.
+            if (_open)
+              Positioned.fill(
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => setState(() => _open = false),
                 ),
               ),
-              _heading('Коллекции'),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                    Space.s4, Space.s1, Space.s4, Space.s2),
-                // Перестраиваем сам список, а не одного ребёнка в нём.
-                // `Wrap` ставит зазор между детьми независимо от их ширины,
-                // поэтому «пустой» крестик — `SizedBox.shrink` на месте —
-                // всё равно отодвигал первый чип от края на восемь пикселей.
-                // Ушедший должен исчезнуть из списка, а не сжаться в нём.
-                child: AnimatedBuilder(
-                  animation: _resetC,
-                  builder: (context, _) => Wrap(
-                    spacing: Space.s2,
-                    runSpacing: Space.s2,
-                    // Круг сброса ниже чипа: 32 против 37. Ряд равняем по
-                    // середине, иначе он повиснет на верхней кромке.
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      // В списке, пока не доехал до нуля: выкинутый
-                      // на полпути крестик увёл бы чипы скачком.
-                      if (_resetC.value != 0) _reset(),
-                      for (final collection in _all)
-                        DsChip(
-                          label: collection,
-                          selected: _collections.contains(collection),
-                          onTap: () => _pick(collection),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
+            Positioned(
+              left: _pad,
+              top: _rowTop,
+              width: 375 - _pad * 2,
+              child: _controls(),
+            ),
+            // Выпадающее принадлежит тому, из чего выпало: правый край
+            // панели совпадает с правым краем кнопки, зазор 8, и оттуда же
+            // она разворачивается.
+            Positioned(
+              right: _pad,
+              top: _rowTop + _rowH + Space.s8,
+              child: DsPopover(open: _open, child: _panel()),
+            ),
+          ],
         ),
       ),
     );
   }
+
+  /// `TopControls` (`227:1625`): помощь, включить камеру, фильтры.
+  Widget _controls() => SizedBox(
+        height: _rowH,
+        child: Row(
+          children: [
+            DsIconButton(
+              icon: DsIconName.question,
+              type: DsIconButtonType.secondary,
+              size: DsIconButtonSize.sm,
+              onPressed: () {},
+            ),
+            const Spacer(),
+            DsButton(
+              label: 'Включить камеру',
+              icon: DsIconName.camera,
+              type: DsButtonType.secondary,
+              size: DsButtonSize.sm,
+              onPressed: () {},
+            ),
+            const Spacer(),
+            // Открытая панель держит кнопку в нажатом виде — своей краски
+            // у «открыто» пока нет, решено смотреть вживую.
+            DsIconButton(
+              icon: DsIconName.slidersHorizontal,
+              type: DsIconButtonType.secondary,
+              size: DsIconButtonSize.sm,
+              active: _open,
+              dot: _applied,
+              onPressed: () => setState(() => _open = !_open),
+            ),
+          ],
+        ),
+      );
+
+  Widget _panel() => DsFilterPanel(groups: [
+        DsFilterChoice(
+          title: 'Показывать',
+          options: _statuses,
+          selected: _status,
+          onPick: (s) => setState(() => _status = s),
+        ),
+        DsFilterChips(
+          title: 'Коллекции',
+          options: _all,
+          selected: _collections,
+          onToggle: (c) => setState(() {
+            if (!_collections.remove(c)) _collections.add(c);
+          }),
+          onClear: () => setState(_collections.clear),
+        ),
+      ]);
 }
 
 // ---------------------------------------------------------------------------
@@ -789,6 +778,19 @@ class _MapOverlayState extends State<_MapOverlay> {
   DsTab _tab = DsTab.map;
   bool _offline = true;
 
+  /// Панель фильтров — здесь она нужна затем же, зачем на экране: кнопка
+  /// фильтров обязана открывать фильтры. До 09.09.2026 она переключала
+  /// плашку «Нет сети» — витринный костыль, чтобы плашку было чем вызвать
+  /// повторно. Со стороны это читалось поломкой, и справедливо.
+  bool _filters = false;
+  String _status = 'Все';
+  final _collections = <String>{};
+
+  static const _statuses = ['Все', 'Найдено', 'Не найдено'];
+  static const _all = ['Драконы', 'Совы', 'Новый год', 'Без коллекции'];
+
+  bool get _applied => _status != _statuses.first || _collections.isNotEmpty;
+
   @override
   Widget build(BuildContext context) {
     return StageBox(
@@ -809,7 +811,7 @@ class _MapOverlayState extends State<_MapOverlay> {
                     type: DsIconButtonType.glass,
                     onPressed: () {},
                   ),
-                  const SizedBox(width: Space.s2),
+                  const SizedBox(width: Space.s8),
                   DsIconButton(
                     icon: DsIconName.camera,
                     type: DsIconButtonType.glass,
@@ -819,9 +821,37 @@ class _MapOverlayState extends State<_MapOverlay> {
                   DsIconButton(
                     icon: DsIconName.slidersHorizontal,
                     type: DsIconButtonType.glass,
-                    onPressed: () => setState(() => _offline = !_offline),
+                    active: _filters,
+                    dot: _applied,
+                    onPressed: () => setState(() => _filters = !_filters),
                   ),
                 ],
+              ),
+            ),
+            // Панель висит под своей кнопкой и по её правому краю —
+            // то же правило, что на «Фильтрах карты».
+            Positioned(
+              top: Sizes.touchMin + Space.s8,
+              right: 0,
+              child: DsPopover(
+                open: _filters,
+                child: DsFilterPanel(groups: [
+                  DsFilterChoice(
+                    title: 'Показывать',
+                    options: _statuses,
+                    selected: _status,
+                    onPick: (v) => setState(() => _status = v),
+                  ),
+                  DsFilterChips(
+                    title: 'Коллекции',
+                    options: _all,
+                    selected: _collections,
+                    onToggle: (c) => setState(() {
+                      if (!_collections.remove(c)) _collections.add(c);
+                    }),
+                    onClear: () => setState(_collections.clear),
+                  ),
+                ]),
               ),
             ),
             if (_offline)
@@ -831,7 +861,7 @@ class _MapOverlayState extends State<_MapOverlay> {
                 // 64 — высота навбара, 16 — зазор. Плашка не прилипает
                 // к кнопке: слипшись, они читаются как один блок, и палец
                 // тянется закрыть сообщение, а попадает в таб.
-                bottom: Space.s16 + Space.s4,
+                bottom: Space.s64 + Space.s16,
                 child: DsToastError(
                   message: M.offlineMap,
                   // Повтор не выключает сеть обратно: сообщение о сбое
@@ -852,6 +882,19 @@ class _MapOverlayState extends State<_MapOverlay> {
                   active: _tab,
                   onChanged: (tab) => setState(() => _tab = tab),
                 ),
+              ),
+            ),
+            // Плашка — состояние, а не событие: свайпнув её, вернуть уже
+            // нечем. Переключатель витринный и стоит отдельно от кнопок
+            // экрана, чтобы его не путали с интерфейсом продукта.
+            Positioned(
+              left: 0,
+              top: Sizes.touchMin + Space.s8,
+              child: DsButton(
+                label: _offline ? 'Сеть появилась' : 'Сеть пропала',
+                type: DsButtonType.ghost,
+                size: DsButtonSize.sm,
+                onPressed: () => setState(() => _offline = !_offline),
               ),
             ),
           ],
@@ -906,20 +949,20 @@ class _FormState extends State<_Form> {
           children: [
             Text('Как назвать находку',
                 style: T.headingLg.copyWith(color: InkMode.light.textDefault)),
-            const SizedBox(height: Space.s3),
+            const SizedBox(height: Space.s12),
             DsInput(
               controller: _name,
               placeholder: 'Название',
               error: error,
               onChanged: (_) => setState(() {}),
             ),
-            const SizedBox(height: Space.s2),
+            const SizedBox(height: Space.s8),
             const DsInput(placeholder: 'Заметка — необязательно'),
-            const SizedBox(height: Space.s2),
+            const SizedBox(height: Space.s8),
             const DsInput(
                 placeholder: 'Адрес подставляется сам',
                 state: DsState.disabled),
-            const SizedBox(height: Space.s3),
+            const SizedBox(height: Space.s12),
             Row(
               children: [
                 if (error)
@@ -933,7 +976,7 @@ class _FormState extends State<_Form> {
               ],
             ),
             if (error) ...[
-              const SizedBox(height: Space.s3),
+              const SizedBox(height: Space.s12),
               DsToastError(
                 message: M.saveFailed,
                 // «Повторить» повторяет попытку, а не прячет сообщение.
@@ -947,7 +990,7 @@ class _FormState extends State<_Form> {
                 onDismiss: () => setState(() => _submitted = false),
               ),
             ],
-            const SizedBox(height: Space.s4),
+            const SizedBox(height: Space.s16),
             Row(
               children: [
                 DsButton(
@@ -958,7 +1001,7 @@ class _FormState extends State<_Form> {
                     _saved = !_empty;
                   }),
                 ),
-                const SizedBox(width: Space.s2),
+                const SizedBox(width: Space.s8),
                 DsButton(
                   label: 'Отмена',
                   type: DsButtonType.ghost,
@@ -1028,7 +1071,7 @@ class _AlbumState extends State<_Album> {
   // Снято с `308:2101`. Ширина экрана 375, поля 16, колонка 163.5,
   // зазор между колонками 16.
   static const _screen = 375.0;
-  static const _pad = Space.s4;
+  static const _pad = Space.s16;
   static const _col = 163.5;
 
   /// Доля карточки, которую занимает белый блок. В макете он задан
@@ -1119,7 +1162,7 @@ class _AlbumState extends State<_Album> {
                       if (_empty) _emptyState() else _grid(),
                       // Место под плавающий таб-бар: 64 его высоты плюс 32
                       // от низа. Последний ряд не должен прятаться под ним.
-                      const SizedBox(height: Space.s16 + Space.s8),
+                      const SizedBox(height: Space.s64 + Space.s32),
                     ],
                   ),
                   // Таб-бар в макете абсолютный (`283:428`, y=716 при экране
@@ -1127,7 +1170,7 @@ class _AlbumState extends State<_Album> {
                   Positioned(
                     left: 0,
                     right: 0,
-                    bottom: Space.s8,
+                    bottom: Space.s32,
                     child: Align(
                       child: DsNavbar(
                         active: _tab,
@@ -1139,7 +1182,7 @@ class _AlbumState extends State<_Album> {
               ),
             ),
           ),
-          const SizedBox(height: Space.s4),
+          const SizedBox(height: Space.s16),
           // Переключатель — приём песочницы, а не экрана: он живёт снаружи
           // серого поля, чтобы его не путали с продуктом.
           DsButton(
@@ -1155,14 +1198,14 @@ class _AlbumState extends State<_Album> {
 
   /// `CollectionHeader` (`158:413`): имя экрана крупно и счётчик под ним.
   Widget _header() => Padding(
-        padding: const EdgeInsets.fromLTRB(_pad, Space.s2, _pad, Space.s4),
+        padding: const EdgeInsets.fromLTRB(_pad, Space.s8, _pad, Space.s16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('Находки',
                 style: T.display4xl.copyWith(color: InkMode.light.textDefault)),
             // Зазор 4: в макете `CollectionHeader` имеет gap 4, а не 12.
-            const SizedBox(height: Space.s1),
+            const SizedBox(height: Space.s4),
             Text(_empty ? 'ни одного' : '${_finds.length} городовых',
                 style: T.bodySm.copyWith(color: InkMode.light.textMuted)),
           ],
@@ -1188,7 +1231,7 @@ class _AlbumState extends State<_Album> {
                   children: [
                     for (var col = 0; col < 2; col++)
                       if (row * 2 + col < _finds.length) ...[
-                        if (col > 0) const SizedBox(width: Space.s4),
+                        if (col > 0) const SizedBox(width: Space.s16),
                         SizedBox(
                           width: _col,
                           child: _cell(
@@ -1244,22 +1287,25 @@ class _AlbumState extends State<_Album> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: Space.s1),
+              const SizedBox(height: Space.s4),
               // Слот: фигурка приходит из снапшота, в ДС её нет.
               Container(
                 width: _col,
                 height: _col,
-                decoration: BoxDecoration(
-                  color: S.surfaceTileSage,
+                // Фигурка стоит прямо на белой карточке — плитки под ней нет.
+                // Видео в альбоме тоже нет: шесть роликов в сетке это и
+                // нагрузка, и шум. Здесь кадр.
+                foregroundDecoration: BoxDecoration(
+                  border: Border.all(color: S.borderDefault),
                   borderRadius: BorderRadius.circular(Radii.full),
                 ),
                 alignment: Alignment.center,
                 child: Mono('городовой'),
               ),
-              const SizedBox(height: Space.s1),
+              const SizedBox(height: Space.s4),
               Padding(
                 padding:
-                    const EdgeInsets.fromLTRB(Space.s3, 0, Space.s3, Space.s4),
+                    const EdgeInsets.fromLTRB(Space.s12, 0, Space.s12, Space.s16),
                 child: Text(name,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -1282,36 +1328,22 @@ class _AlbumState extends State<_Album> {
     );
   }
 
-  /// `EmptyState` (`323:6042`): спящая фигурка, заголовок, объяснение и одна
-  /// кнопка. Серой плашки на месте будущей сетки нет — «рыбы в макете нет».
-  Widget _emptyState() => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Space.s5),
-        child: Column(
-          children: [
-            Container(
-              width: 296,
-              height: 296,
-              decoration: BoxDecoration(
-                color: S.surfaceTileSky,
-                borderRadius: BorderRadius.circular(Radii.full),
-              ),
-              alignment: Alignment.center,
-              child: Mono('городовой/спящий'),
-            ),
-            const SizedBox(height: Space.s4),
-            Text('Пока пусто',
-                style: T.heading2xl.copyWith(color: InkMode.light.textDefault)),
-            const SizedBox(height: Space.s4),
-            Text(
-              'Городовые ждут на улицах. Когда ты их найдёшь — соберутся '
-              'здесь. Пойдём посмотрим?',
-              textAlign: TextAlign.center,
-              style: T.bodyBase.copyWith(color: InkMode.light.textMuted),
-            ),
-            const SizedBox(height: Space.s4),
-            DsButton(
-                label: 'На карту', size: DsButtonSize.sm, onPressed: () {}),
-          ],
+  /// `EmptyState` (`323:6042`), случай «альбом пуст» (`325:421`).
+  ///
+  /// Компонент приехал в ДС 2026-09-09; до того здесь стояла витринная
+  /// копия со слотом-заглушкой вместо фигурки. Заодно выяснилось, что
+  /// подпись и кнопка были пересказаны по памяти: в макете «найдешь»
+  /// без ё, а кнопка называется «Посмотреть на карте», не «На карту».
+  Widget _emptyState() => DsEmptyState(
+        figure: const AssetImage('assets/figures/sleeping-3.webp'),
+        title: M.albumEmptyTitle,
+        hint: M.albumEmptyHint,
+        action: DsButton(
+          label: L.lookOnMap,
+          icon: DsIconName.mapPin,
+          type: DsButtonType.secondary,
+          size: DsButtonSize.sm,
+          onPressed: () {},
         ),
       );
 }
@@ -1321,5 +1353,296 @@ final sandboxPages = <DocPage>[
   filtersSandbox,
   overlaySandbox,
   albumSandbox,
+  albumFiltersSandbox,
   formSandbox,
 ];
+
+// ---------------------------------------------------------------------------
+// Фильтры находок
+// ---------------------------------------------------------------------------
+
+final albumFiltersSandbox = DocPage(
+  title: 'Фильтры находок',
+  doc: 'Верх экрана «Находки» по узлу `716:5669`: заголовок, счётчик и две '
+      'кнопки — сортировка и календарь. Открытая панель держит свою кнопку '
+      'в нажатом виде, как в макете. Панель фильтров — тот же `DsFilterPanel`, '
+      'что на карте, поменялось только содержимое групп: вместо «Показывать» '
+      'стоит «Сортировка», статуса в альбоме нет — там всё найдено. Календарь '
+      'живёт отдельно, за своей кнопкой: он не про «какие показывать», '
+      'а про «когда собирали». Открыто одновременно только одно: две панели '
+      'разом закрыли бы половину альбома. Зазор между кнопками 8, а в макете '
+      '0 — «чтоб было проще попадать»; правка макета за автором.',
+  body: (context) => const _AlbumFilters(),
+);
+
+class _AlbumFilters extends StatefulWidget {
+  const _AlbumFilters();
+
+  @override
+  State<_AlbumFilters> createState() => _AlbumFiltersState();
+}
+
+class _AlbumFiltersState extends State<_AlbumFilters> {
+  /// Сортировка — один из трёх, значит строки с галочкой. Порядок и подписи
+  /// с узла `716:5669`.
+  static const _orders = ['Сначала новые', 'Сначала старые', 'По алфавиту'];
+  String _order = _orders.first;
+
+  /// Коллекции ведут себя ровно как на карте — это один и тот же компонент
+  /// (`DsFilterPanel`), включая сброс от двух выбранных чипов. «Без коллекции»
+  /// последним, как в макете.
+  static const _all = ['Драконы', 'Совы', 'Новый год', 'Без коллекции'];
+  final _collections = <String>{'Драконы'};
+
+  /// «Сегодня» песочницы прибито числом: живая дата сделала бы золотой
+  /// снимок разным в разные дни.
+  static final _today = DateTime(2026, 9, 9);
+
+  late DateTime _month = DateTime(_today.year, _today.month);
+  DsDateRange? _range;
+
+  /// Дни сборов. В продукте приходят из находок.
+  static final _marked = <DateTime>{
+    for (final d in [2, 3, 9, 14, 15, 21, 28]) DateTime(2026, 8, d),
+    for (final d in [1, 4, 5, 6, 9]) DateTime(2026, 9, d),
+  };
+
+  /// Что открыто. Одновременно — ничего: две панели разом закрыли бы
+  /// половину альбома, а обе они про один и тот же список.
+  bool _sort = true;
+  bool _dates = false;
+
+  /// У каждой кнопки своя точка — так решено 09.09.2026. Иначе одна точка
+  /// на две кнопки не отвечала бы на вопрос «а что именно я настроил».
+  ///
+  /// Точка у сортировки зажигается и от порядка, и от коллекций: обе группы
+  /// живут под этой кнопкой, и человеку важно «я тут что-то менял», а не
+  /// «в какой именно группе». Порядок сам по себе ничего не прячет — но
+  /// вернуться к альбому, отсортированному не как обычно, и не понимать
+  /// почему, так же неприятно.
+  bool get _sortApplied => _order != _orders.first || _collections.isNotEmpty;
+
+  /// Сколько находок прошло фильтр. В песочнице считается по-игрушечному:
+  /// у каждой коллекции своё число, «Без коллекции» пуста. Настоящий счёт
+  /// придёт из снапшота — здесь важно только то, что ноль достижим и его
+  /// видно глазами, а не по описанию.
+  static const _inCollection = {
+    'Драконы': 2,
+    'Совы': 3,
+    'Новый год': 1,
+    'Без коллекции': 0,
+  };
+
+  int get _found {
+    // Ни одной коллекции не выбрано — показываем всё.
+    final base = _collections.isEmpty
+        ? _inCollection.values.reduce((a, b) => a + b)
+        : _collections.fold(0, (n, c) => n + (_inCollection[c] ?? 0));
+    // Диапазон дат в песочнице режет всё: дни сборов заданы числами, и
+    // проверять пересечение по-настоящему тут нечего. Ноль достижим двумя
+    // путями — так же, как в продукте.
+    if (_range?.to != null && _range!.from.month != _today.month) return 0;
+    return base;
+  }
+
+  // Числа с узла `716:5669`. Поля экрана 16, строка заголовка 44, кнопки
+  // по 44. Зазор между кнопками — **8**, а в макете 0: «чтоб было проще
+  // попадать» (09.09.2026). Правка макета за автором.
+  static const _screenW = 375.0;
+  static const _pad = Space.s16;
+  static const _gap = Space.s8;
+  static const _btn = Sizes.touchMin;
+  static const _rowTop = Space.s8;
+  static const _sortRight = _screenW - _pad - _btn - _gap;
+  static const _panelTop = _rowTop + _btn + Space.s8;
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.topLeft,
+      child: SizedBox(
+        width: _screenW,
+        height: 560,
+        child: ColoredBox(
+          color: S.surfaceDefault,
+          child: Stack(
+            children: [
+              // Клик мимо закрывает. Барьер лежит **под** заголовком, иначе
+              // он съедал бы нажатия по самим кнопкам, и переключиться
+              // с фильтров на календарь было бы нельзя с одного тапа.
+              if (_sort || _dates)
+                Positioned.fill(
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => setState(() {
+                      _sort = false;
+                      _dates = false;
+                    }),
+                  ),
+                ),
+              // Пустое состояние живёт под шапкой и над панелями: панель
+              // открыта поверх него, иначе фильтр нечем было бы снять.
+              if (_found == 0)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: _rowTop + _btn + Space.s16,
+                  bottom: 0,
+                  child: const Center(
+                    child: DsEmptyState(
+                      figure: AssetImage('assets/figures/nothing-found.webp'),
+                      title: M.filterEmptyTitle,
+                      hint: M.filterEmptyHint,
+                    ),
+                  ),
+                ),
+              _header(),
+              // Обе панели висят под своей кнопкой и выровнены по её правому
+              // краю: выпадающее принадлежит тому, из чего выпало, — и
+              // разворачивается оттуда же.
+              Positioned(
+                top: _panelTop,
+                left: _sortRight - DsFilterPanel.width + _btn,
+                child: DsPopover(open: _sort, child: _panel()),
+              ),
+              Positioned(
+                top: _panelTop,
+                left: _pad,
+                child: DsPopover(open: _dates, child: _calendar()),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// `CollectionHeader`: заголовок, счётчик и две кнопки в строке 343×44.
+  Widget _header() => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: _pad),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: _rowTop),
+            SizedBox(
+              height: _btn,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text('Находки',
+                        style: T.display4xl
+                            .copyWith(color: InkMode.light.textDefault)),
+                  ),
+                  // Открытая панель держит кнопку в нажатом виде — так это
+                  // нарисовано и здесь, и на карте (`474:5221`). Своей краски
+                  // у «открыто» пока нет: решено смотреть вживую.
+                  DsIconButton(
+                    icon: DsIconName.slidersHorizontal,
+                    type: DsIconButtonType.ghost,
+                    active: _sort,
+                    dot: _sortApplied,
+                    onPressed: () => setState(() {
+                      _sort = !_sort;
+                      if (_sort) _dates = false;
+                    }),
+                  ),
+                  const SizedBox(width: _gap),
+                  DsIconButton(
+                    icon: DsIconName.calendar,
+                    type: DsIconButtonType.ghost,
+                    active: _dates,
+                    dot: _range != null,
+                    onPressed: () => setState(() {
+                      _dates = !_dates;
+                      if (_dates) _sort = false;
+                    }),
+                  ),
+                ],
+              ),
+            ),
+            // Счётчик скрывается, когда фильтр ничего не нашёл: «0 городовых»
+            // над словами «таких городовых нет» — счёт недостачи. В макете
+            // `727:5850` он так и выключен.
+            if (_found > 0) ...[
+              const SizedBox(height: Space.s4),
+              Text('$_found городовых',
+                  style: T.bodySm.copyWith(color: InkMode.light.textMuted)),
+            ],
+          ],
+        ),
+      );
+
+  Widget _panel() => DsFilterPanel(groups: [
+        DsFilterChoice(
+          title: 'Сортировка',
+          options: _orders,
+          selected: _order,
+          onPick: (o) => setState(() => _order = o),
+        ),
+        // Группы коллекций нет вовсе, когда фильтровать не по чему: пустая
+        // группа обещает настройку, которой не существует.
+        if (_all.isNotEmpty)
+          DsFilterChips(
+            title: 'Коллекции',
+            options: _all,
+            selected: _collections,
+            onToggle: (c) => setState(() {
+              if (!_collections.remove(c)) _collections.add(c);
+            }),
+            onClear: () => setState(_collections.clear),
+          ),
+      ]);
+
+  /// Календарь стоит **отдельно** от фильтров, за своей кнопкой: он не про
+  /// «какие показывать», а про «когда собирали». В макете его нет — рисуется
+  /// кодом; коробка вокруг взята от панели фильтров, чтобы выпадающие
+  /// не разъезжались.
+  Widget _calendar() => Container(
+        width: _screenW - _pad * 2,
+        padding:
+            const EdgeInsets.fromLTRB(Space.s8, Space.s8, Space.s8, Space.s16),
+        decoration: BoxDecoration(
+          color: S.surfaceDefault,
+          borderRadius: BorderRadius.circular(Radii.base),
+          boxShadow: Shadows.lg,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            DsCalendar(
+              month: _month,
+              marked: _marked,
+              range: _range,
+              last: _today,
+              onMonthChanged: (m) => setState(() => _month = m),
+              onRangeChanged: (r) => setState(() => _range = r),
+            ),
+            // Кнопки «Сбросить» нет: выбор снимается повторным тапом
+            // по тому же дню — тем же движением, каким его поставили.
+            // Так же снимается чип.
+            Padding(
+              padding:
+                  const EdgeInsets.fromLTRB(Space.s8, Space.s8, Space.s8, 0),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(_rangeLabel,
+                    style: T.bodySm.copyWith(color: InkMode.light.textMuted)),
+              ),
+            ),
+          ],
+        ),
+      );
+
+  /// Подпись под календарём: полоса на сетке отвечает «вот эти клетки»,
+  /// а человек думает датами. Пока край один — так и написано.
+  String get _rangeLabel {
+    final r = _range;
+    if (r == null) return 'Весь срок';
+    String d(DateTime t) => '${t.day.toString().padLeft(2, '0')}.'
+        '${t.month.toString().padLeft(2, '0')}.${t.year % 100}';
+    if (r.to == null) return 'С ${d(r.from)} — выберите второй день';
+    if (r.from == r.to) return d(r.from);
+    return '${d(r.from)} — ${d(r.to!)}';
+  }
+}

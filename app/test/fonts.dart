@@ -12,8 +12,7 @@ import 'package:gorodovye/ds/ds.dart';
 
 Future<void> loadFont(String family, String path) async {
   final loader = FontLoader(family)
-    ..addFont(
-        Future.value(File(path).readAsBytesSync().buffer.asByteData()));
+    ..addFont(Future.value(File(path).readAsBytesSync().buffer.asByteData()));
   await loader.load();
 }
 

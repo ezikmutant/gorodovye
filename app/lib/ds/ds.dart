@@ -13,12 +13,16 @@
 /// `ds/flutter.md`.
 library;
 
+export 'components/calendar.dart';
 export 'components/elements.dart';
+export 'components/filter_panel.dart';
 export 'components/foundation.dart';
+export 'components/secret_owl.dart';
 export 'ink_mode.dart';
 export 'tokens/motion.dart';
 export 'tokens/primitives.dart';
 export 'tokens/semantics.dart';
 export 'tokens/shadows.dart';
 export 'tokens/strings.dart';
+export 'tokens/typograph.dart';
 export 'tokens/typography.dart';

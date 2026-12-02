@@ -153,8 +153,8 @@ class _TopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(
-          horizontal: Space.s4, vertical: Space.s2),
+      padding:
+          const EdgeInsets.symmetric(horizontal: Space.s16, vertical: Space.s8),
       decoration: const BoxDecoration(
         color: S.surfaceSubtle,
         border: Border(bottom: BorderSide(color: S.borderDefault)),
@@ -167,7 +167,7 @@ class _TopBar extends StatelessWidget {
             size: DsIconButtonSize.sm,
             onPressed: onMenu,
           ),
-          const SizedBox(width: Space.s3),
+          const SizedBox(width: Space.s12),
           Expanded(
             child: Text(title,
                 style: T.labelBase.copyWith(color: InkMode.light.textDefault)),
@@ -202,27 +202,27 @@ class _Nav extends StatelessWidget {
       ),
       child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(
-            horizontal: Space.s3, vertical: Space.s4),
+            horizontal: Space.s12, vertical: Space.s16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
               padding: const EdgeInsets.only(
-                  left: Space.s2, right: Space.s2, bottom: Space.s1),
+                  left: Space.s8, right: Space.s8, bottom: Space.s4),
               child: Text('Каталог ДС',
-                  style: T.headingLg
-                      .copyWith(color: InkMode.light.textDefault)),
+                  style:
+                      T.headingLg.copyWith(color: InkMode.light.textDefault)),
             ),
             Padding(
               padding: const EdgeInsets.only(
-                  left: Space.s2, right: Space.s2, bottom: Space.s4),
+                  left: Space.s8, right: Space.s8, bottom: Space.s16),
               child: Text('«Городовые» · зеркало Figma',
                   style: T.bodyXs.copyWith(color: InkMode.light.textMuted)),
             ),
             for (final section in sections) ...[
               Padding(
                 padding: const EdgeInsets.only(
-                    left: Space.s2, top: Space.s3, bottom: Space.s2),
+                    left: Space.s8, top: Space.s12, bottom: Space.s8),
                 child: Text(section.title.toUpperCase(),
                     style: T.labelXs.copyWith(color: InkMode.light.textMuted)),
               ),
@@ -233,7 +233,7 @@ class _Nav extends StatelessWidget {
                   onTap: () => onSelect(entry),
                 ),
             ],
-            const SizedBox(height: Space.s8),
+            const SizedBox(height: Space.s32),
           ],
         ),
       ),
@@ -273,7 +273,7 @@ class _NavItemState extends State<_NavItem> {
           curve: Motion.easeOut,
           margin: const EdgeInsets.only(bottom: 2),
           padding: const EdgeInsets.symmetric(
-              horizontal: Space.s2, vertical: Space.s2),
+              horizontal: Space.s8, vertical: Space.s8),
           decoration: BoxDecoration(
             color: widget.active
                 ? S.surfaceActionPrimary
@@ -312,12 +312,12 @@ class _EntryView extends StatelessWidget {
     return switch (entry) {
       ComponentEntry(:final page) => ComponentView(page: page),
       DocEntry(:final page) => ListView(
-          padding: const EdgeInsets.all(Space.s6),
+          padding: const EdgeInsets.all(Space.s24),
           children: [
             CatalogHeading(page.title, doc: page.doc),
-            const SizedBox(height: Space.s6),
+            const SizedBox(height: Space.s24),
             Builder(builder: page.body),
-            const SizedBox(height: Space.s20),
+            const SizedBox(height: Space.s80),
           ],
         ),
     };
@@ -360,10 +360,10 @@ class _ComponentViewState extends State<ComponentView> {
     final args = Args(_values);
 
     return ListView(
-      padding: const EdgeInsets.all(Space.s6),
+      padding: const EdgeInsets.all(Space.s24),
       children: [
         CatalogHeading(page.name, doc: page.doc, tag: page.figma),
-        const SizedBox(height: Space.s6),
+        const SizedBox(height: Space.s24),
         StageBox(
           stage: page.stage,
           // Ключ по значениям: компоненты, которые держат состояние внутри
@@ -374,10 +374,10 @@ class _ComponentViewState extends State<ComponentView> {
           ),
         ),
         if (page.presets.isNotEmpty) ...[
-          const SizedBox(height: Space.s4),
+          const SizedBox(height: Space.s16),
           Wrap(
-            spacing: Space.s2,
-            runSpacing: Space.s2,
+            spacing: Space.s8,
+            runSpacing: Space.s8,
             children: [
               for (final preset in page.presets)
                 DsChip(
@@ -391,30 +391,30 @@ class _ComponentViewState extends State<ComponentView> {
             for (final preset in page.presets)
               if (preset.name == _preset && preset.doc.isNotEmpty)
                 Padding(
-                  padding: const EdgeInsets.only(top: Space.s2),
+                  padding: const EdgeInsets.only(top: Space.s8),
                   child: CatalogNote(preset.doc),
                 ),
         ],
         if (page.props.isNotEmpty) ...[
-          const SizedBox(height: Space.s6),
+          const SizedBox(height: Space.s24),
           CatalogBlock(
             'Контролы',
             doc: 'Крутятся живьём — стенд перерисовывается сразу.',
             child: _Controls(props: page.props, values: _values, onSet: _set),
           ),
         ],
-        const SizedBox(height: Space.s6),
+        const SizedBox(height: Space.s24),
         CatalogBlock(
           'Код',
           doc: 'То, что вставляют в экран. Меняется вместе с контролами.',
           child: CodeBlock(page.code(args)),
         ),
         if (page.props.isNotEmpty) ...[
-          const SizedBox(height: Space.s6),
+          const SizedBox(height: Space.s24),
           CatalogBlock('Пропсы', child: _PropsTable(page.props)),
         ],
         if (page.notes.isNotEmpty) ...[
-          const SizedBox(height: Space.s6),
+          const SizedBox(height: Space.s24),
           CatalogBlock(
             'Оговорки',
             child: Column(
@@ -422,7 +422,7 @@ class _ComponentViewState extends State<ComponentView> {
               children: [
                 for (final note in page.notes)
                   Padding(
-                    padding: const EdgeInsets.only(bottom: Space.s2),
+                    padding: const EdgeInsets.only(bottom: Space.s8),
                     child: CatalogNote('· $note'),
                   ),
               ],
@@ -430,14 +430,14 @@ class _ComponentViewState extends State<ComponentView> {
           ),
         ],
         if (page.matrix != null) ...[
-          const SizedBox(height: Space.s6),
+          const SizedBox(height: Space.s24),
           CatalogBlock(
             page.matrixTitle,
             doc: page.matrixDoc,
             child: Builder(builder: page.matrix!),
           ),
         ],
-        const SizedBox(height: Space.s20),
+        const SizedBox(height: Space.s80),
       ],
     );
   }
@@ -466,17 +466,17 @@ class _Controls extends StatelessWidget {
         for (final prop in props)
           if (prop.kind != ControlKind.none)
             Padding(
-              padding: const EdgeInsets.only(bottom: Space.s3),
+              padding: const EdgeInsets.only(bottom: Space.s12),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(
                     width: 132,
                     child: Padding(
-                      padding: const EdgeInsets.only(top: Space.s1),
+                      padding: const EdgeInsets.only(top: Space.s4),
                       child: Text(prop.name,
-                          style: _mono.copyWith(
-                              color: InkMode.light.textDefault)),
+                          style:
+                              _mono.copyWith(color: InkMode.light.textDefault)),
                     ),
                   ),
                   Expanded(
@@ -521,8 +521,8 @@ class _RadioControl extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Wrap(
-      spacing: Space.s2,
-      runSpacing: Space.s2,
+      spacing: Space.s8,
+      runSpacing: Space.s8,
       children: [
         for (final option in prop.options)
           DsChip(
@@ -595,7 +595,7 @@ class _TextControlState extends State<_TextControl> {
       duration: Motion.pressIn,
       curve: Motion.easeOut,
       height: Sizes.touchMin,
-      padding: const EdgeInsets.symmetric(horizontal: Space.s3),
+      padding: const EdgeInsets.symmetric(horizontal: Space.s12),
       alignment: Alignment.centerLeft,
       decoration: BoxDecoration(
         color: S.surfaceDefault,
@@ -635,8 +635,7 @@ class _PropsTable extends StatelessWidget {
           [
             Text(prop.name,
                 style: _mono.copyWith(color: InkMode.light.textDefault)),
-            Text(prop.type,
-                style: _mono.copyWith(color: S.textAccent)),
+            Text(prop.type, style: _mono.copyWith(color: S.textAccent)),
             Text(prop.show(prop.initial),
                 style: T.bodyXs.copyWith(color: InkMode.light.textSubtle)),
             Text(prop.doc,
@@ -689,7 +688,7 @@ class _CodeBlockState extends State<CodeBlock> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.all(Space.s4),
+            padding: const EdgeInsets.all(Space.s16),
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Text(widget.code,
@@ -698,7 +697,7 @@ class _CodeBlockState extends State<CodeBlock> {
           ),
           Padding(
             padding: const EdgeInsets.only(
-                left: Space.s4, right: Space.s4, bottom: Space.s4),
+                left: Space.s16, right: Space.s16, bottom: Space.s16),
             child: Row(
               children: [
                 DsButton(
@@ -737,13 +736,13 @@ class CatalogHeading extends StatelessWidget {
             style: T.heading2xl.copyWith(color: InkMode.light.textDefault)),
         if (tag.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.only(top: Space.s1),
+            padding: const EdgeInsets.only(top: Space.s4),
             child: Text('Figma · $tag',
                 style: _mono.copyWith(color: S.textAccent)),
           ),
         if (doc.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.only(top: Space.s3),
+            padding: const EdgeInsets.only(top: Space.s12),
             child: SizedBox(
               width: 720,
               child: Text(doc,
@@ -772,10 +771,10 @@ class CatalogBlock extends StatelessWidget {
             style: T.headingLg.copyWith(color: InkMode.light.textDefault)),
         if (doc.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.only(top: Space.s1),
+            padding: const EdgeInsets.only(top: Space.s4),
             child: CatalogNote(doc),
           ),
-        const SizedBox(height: Space.s3),
+        const SizedBox(height: Space.s12),
         child,
       ],
     );
@@ -823,7 +822,7 @@ class CatalogTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget cells(List<Widget> row) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: Space.s2),
+          padding: const EdgeInsets.symmetric(vertical: Space.s8),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -831,7 +830,7 @@ class CatalogTable extends StatelessWidget {
                 Expanded(
                   flex: flex[i],
                   child: Padding(
-                    padding: const EdgeInsets.only(right: Space.s3),
+                    padding: const EdgeInsets.only(right: Space.s12),
                     child: row[i],
                   ),
                 ),
@@ -874,7 +873,7 @@ class StageBox extends StatelessWidget {
   Widget build(BuildContext context) {
     final content = Container(
       constraints: const BoxConstraints(minHeight: 168),
-      padding: const EdgeInsets.all(Space.s6),
+      padding: const EdgeInsets.all(Space.s24),
       alignment: Alignment.center,
       child: child,
     );
@@ -893,7 +892,8 @@ class StageBox extends StatelessWidget {
           borderRadius: BorderRadius.circular(Radii.md),
         ),
         child: stage == Stage.map
-            ? Stack(children: [const Positioned.fill(child: _MapHint()), content])
+            ? Stack(
+                children: [const Positioned.fill(child: _MapHint()), content])
             : content,
       ),
     );
@@ -921,10 +921,10 @@ class _MapHintPainter extends CustomPainter {
       ..color = S.surfaceTileSun
       ..strokeWidth = 6;
 
-    canvas.drawLine(
-        Offset(0, size.height * 0.7), Offset(size.width, size.height * 0.3), road);
-    canvas.drawLine(
-        Offset(size.width * 0.25, 0), Offset(size.width * 0.4, size.height), road);
+    canvas.drawLine(Offset(0, size.height * 0.7),
+        Offset(size.width, size.height * 0.3), road);
+    canvas.drawLine(Offset(size.width * 0.25, 0),
+        Offset(size.width * 0.4, size.height), road);
     canvas.drawLine(Offset(size.width * 0.6, 0),
         Offset(size.width * 0.75, size.height), thin);
   }

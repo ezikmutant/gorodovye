@@ -86,6 +86,10 @@ abstract final class S {
   static const borderDefault = P.gray200;
   static const borderStrong = P.gray300;
   static const borderAccent = P.accent500;
+  /// Мягкая терракотовая обводка — светлее основной на две ступени.
+  /// Заведена под кластер на карте (`285:1681`): там обводка держит
+  /// кружок на пёстрой картографии, но спорить с фигурками не должна.
+  static const borderAccentSoft = P.accent300;
   static const borderError = P.error500;
   static const borderFocusRing = P.accent500;
   static const borderPaperRule = P.paper200;
@@ -149,6 +153,7 @@ abstract final class S {
     'border-default': borderDefault,
     'border-strong': borderStrong,
     'border-accent': borderAccent,
+    'border-accent-soft': borderAccentSoft,
     'border-error': borderError,
     'border-focus-ring': borderFocusRing,
     'border-paper-rule': borderPaperRule,
@@ -197,6 +202,7 @@ abstract final class S {
     'border-default': 'gray-200',
     'border-strong': 'gray-300',
     'border-accent': 'accent-500',
+    'border-accent-soft': 'accent-300',
     'border-error': 'error-500',
     'border-focus-ring': 'accent-500',
     'border-paper-rule': 'paper-200',

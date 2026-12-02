@@ -1,7 +1,7 @@
 name: gorodovye
 description: «Городовые» — краеведческое приложение-карта Москвы.
 publish_to: none
-version: 0.1.0
+version: 1.1.0+1
 
 environment:
   # Нижняя граница задана плагином карт: yandex_maps_mapkit требует Flutter >= 3.29.
@@ -9,8 +9,22 @@ environment:
   flutter: ">=3.29.0"
 
 dependencies:
+  appmetrica_plugin: ^4.1.0
+  camera: ^0.12.1
   flutter:
     sdk: flutter
+  geolocator: ^14.0.3
+  # Телеграм-версия (веб): запросы к хостингу из браузера. Оба пакета уже
+  # стояли в проекте вложенными зависимостями — подняты в прямые, без
+  # скачивания (08.10.2026).
+  http: ^1.6.0
+  permission_handler: ^13.0.2
+  rive: 0.14.11
+  shared_preferences: ^2.5.5
+  url_launcher: ^6.3.2
+  video_player: ^2.14.0
+  web: ^1.1.1
+  yandex_maps_mapkit: ^4.42.0
 
 dev_dependencies:
   flutter_test:
@@ -19,6 +33,33 @@ dev_dependencies:
 
 flutter:
   uses-material-design: false
+
+  # iOS-библиотеки — через Swift Package Manager, без CocoaPods: все плагины
+  # проекта его умеют (проверено 02.10.2026), и ставить CocoaPods не нужно.
+  # Включено здесь, а не глобальной настройкой Flutter на компьютере.
+  config:
+    enable-swift-package-manager: true
+
+  # Снапшот контента — копия dist/snapshot/, положенная сюда
+  # `python3 app/tool/snapshot_to_assets.py`. Руками не правится: правки
+  # идут в content/*.md, потом публикация, потом копирование.
+  #
+  # Две строки, а не одна: перечисление папки в Flutter не рекурсивное —
+  # `assets/snapshot/` возьмёт только content.json и version.json,
+  # а картинки и видео лежат на уровень глубже.
+  assets:
+    - assets/snapshot/
+    - assets/snapshot/assets/
+    # Фигурки интерфейса — спящий и с лупой, для пустых состояний.
+    # Не контент: к местам на карте не привязаны, через снапшот не идут.
+    # Собрано `python3 app/tool/figures_to_assets.py`.
+    - assets/figures/
+    # Анимации Rive: конфетти находки. Выгружено из редактора Rive
+    # (`Export → For Runtime`), цвета перекрашены в палитру кита.
+    - assets/rive/
+    # Онбординг: клипы и первые кадры к ним. Исходники — img/onboarding/,
+    # паузы вырезаны, у шага 4 конец сведён в начало (12.09.2026).
+    - assets/onboarding/
 
   # Гарнитуры из ds/foundation.md, обе под OFL (лицензии лежат рядом с файлами).
   #
