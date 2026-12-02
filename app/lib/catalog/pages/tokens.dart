@@ -35,14 +35,14 @@ class _Swatch extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            height: Space.s12,
+            height: Space.s48,
             decoration: BoxDecoration(
               color: color,
               borderRadius: BorderRadius.circular(Radii.sm),
               border: Border.all(color: S.borderDefault),
             ),
           ),
-          const SizedBox(height: Space.s1),
+          const SizedBox(height: Space.s4),
           Text(name,
               style: T.bodyXs.copyWith(color: InkMode.light.textDefault)),
           Mono(_hex(color)),
@@ -54,8 +54,8 @@ class _Swatch extends StatelessWidget {
 }
 
 Widget _swatches(List<Widget> children) => Wrap(
-      spacing: Space.s3,
-      runSpacing: Space.s4,
+      spacing: Space.s12,
+      runSpacing: Space.s16,
       children: children,
     );
 
@@ -77,14 +77,15 @@ final colorPage = DocPage(
     children: [
       CatalogBlock(
         'Смысловые — поверхности',
-        doc: 'Под каждым свотчем: значение и примитив, на который он ссылается.',
+        doc:
+            'Под каждым свотчем: значение и примитив, на который он ссылается.',
         child: _swatches([
           for (final e in S.all.entries)
             if (e.key.startsWith('surface-'))
               _Swatch(e.key, e.value, alias: S.aliases[e.key]),
         ]),
       ),
-      const SizedBox(height: Space.s6),
+      const SizedBox(height: Space.s24),
       CatalogBlock(
         'Смысловые — текст, обводки, состояния, чернила',
         child: _swatches([
@@ -94,7 +95,7 @@ final colorPage = DocPage(
               _Swatch(e.key, e.value, alias: S.aliases[e.key]),
         ]),
       ),
-      const SizedBox(height: Space.s6),
+      const SizedBox(height: Space.s24),
       CatalogBlock(
         'Три чернильных режима',
         doc: 'Из 58 смысловых токенов режим меняет ровно три текстовых — '
@@ -105,12 +106,12 @@ final colorPage = DocPage(
           children: [
             for (final mode in InkMode.values) ...[
               Expanded(child: _InkModeCard(mode)),
-              const SizedBox(width: Space.s3),
+              const SizedBox(width: Space.s12),
             ],
           ],
         ),
       ),
-      const SizedBox(height: Space.s6),
+      const SizedBox(height: Space.s24),
       CatalogBlock(
         'Примитивы',
         doc: 'В компонентах не используются никогда. Показаны здесь, потому '
@@ -132,7 +133,7 @@ class _InkModeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final onDark = mode == InkMode.onDark;
     return Container(
-      padding: const EdgeInsets.all(Space.s4),
+      padding: const EdgeInsets.all(Space.s16),
       decoration: BoxDecoration(
         color: onDark ? S.surfaceOverlay : S.surfaceSubtle,
         borderRadius: BorderRadius.circular(Radii.md),
@@ -142,7 +143,7 @@ class _InkModeCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(mode.name, style: T.labelXs.copyWith(color: mode.textMuted)),
-          const SizedBox(height: Space.s3),
+          const SizedBox(height: Space.s12),
           Text('text-default',
               style: T.bodySm.copyWith(color: mode.textDefault)),
           Text('text-subtle', style: T.bodySm.copyWith(color: mode.textSubtle)),
@@ -161,23 +162,24 @@ final typographyPage = DocPage(
   title: 'Типографика',
   doc: 'Пятнадцать стилей. Цвет в стиль не зашит — иначе весь текст оказался '
       'бы одного цвета и три чернильных режима перестали бы работать. '
-      'Dela Gothic One — только Display и Heading 3xl/2xl, остальное Onest.',
+      'Одна гарнитура на весь продукт: Onest. Крупное от мелкого отличают '
+      'вес и кегль, а не смена шрифта.',
   body: (context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       for (final e in T.all.entries)
         Padding(
-          padding: const EdgeInsets.only(bottom: Space.s5),
+          padding: const EdgeInsets.only(bottom: Space.s20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('Городовые ходят по крышам',
                   style: e.value.copyWith(color: InkMode.light.textDefault)),
-              const SizedBox(height: Space.s1),
+              const SizedBox(height: Space.s4),
               Row(
                 children: [
                   Mono(e.key, color: S.textAccent),
-                  const SizedBox(width: Space.s3),
+                  const SizedBox(width: Space.s12),
                   Mono(_styleSpec(e.value)),
                 ],
               ),
@@ -213,8 +215,8 @@ final shadowPage = DocPage(
       'фон под маркером меняется каждые несколько пикселей, и односторонняя '
       'тень читается как грязь, а не как объём.',
   body: (context) => Wrap(
-    spacing: Space.s8,
-    runSpacing: Space.s8,
+    spacing: Space.s32,
+    runSpacing: Space.s32,
     children: [
       for (final e in Shadows.all.entries)
         SizedBox(
@@ -223,10 +225,10 @@ final shadowPage = DocPage(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.all(Space.s4),
+                padding: const EdgeInsets.all(Space.s16),
                 child: Container(
-                  width: Space.s16,
-                  height: Space.s16,
+                  width: Space.s64,
+                  height: Space.s64,
                   decoration: BoxDecoration(
                     color: S.surfaceDefault,
                     borderRadius: BorderRadius.circular(Radii.md),
@@ -266,7 +268,7 @@ final spacePage = DocPage(
           children: [
             for (final e in Space.all.entries)
               Padding(
-                padding: const EdgeInsets.only(bottom: Space.s2),
+                padding: const EdgeInsets.only(bottom: Space.s8),
                 child: Row(
                   children: [
                     SizedBox(width: 96, child: Mono(e.key)),
@@ -275,7 +277,7 @@ final spacePage = DocPage(
                         child: Mono('${e.value.toStringAsFixed(0)}px')),
                     Container(
                       width: e.value == 0 ? 1 : e.value,
-                      height: Space.s3,
+                      height: Space.s12,
                       color: e.value == 0 ? S.borderStrong : S.surfaceAccent,
                     ),
                   ],
@@ -284,12 +286,12 @@ final spacePage = DocPage(
           ],
         ),
       ),
-      const SizedBox(height: Space.s6),
+      const SizedBox(height: Space.s24),
       CatalogBlock(
         'Радиусы',
         child: Wrap(
-          spacing: Space.s4,
-          runSpacing: Space.s4,
+          spacing: Space.s16,
+          runSpacing: Space.s16,
           children: [
             for (final e in Radii.all.entries)
               SizedBox(
@@ -298,15 +300,15 @@ final spacePage = DocPage(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
-                      width: Space.s16,
-                      height: Space.s16,
+                      width: Space.s64,
+                      height: Space.s64,
                       decoration: BoxDecoration(
                         color: S.surfaceSunken,
                         borderRadius: BorderRadius.circular(e.value),
                         border: Border.all(color: S.borderStrong),
                       ),
                     ),
-                    const SizedBox(height: Space.s1),
+                    const SizedBox(height: Space.s4),
                     Mono('${e.key} · ${e.value.toStringAsFixed(0)}'),
                   ],
                 ),
@@ -314,7 +316,7 @@ final spacePage = DocPage(
           ],
         ),
       ),
-      const SizedBox(height: Space.s6),
+      const SizedBox(height: Space.s24),
       CatalogBlock(
         'Размеры и кегль',
         child: CatalogTable(
@@ -350,7 +352,6 @@ final spacePage = DocPage(
 // ---------------------------------------------------------------------------
 // Движение
 // ---------------------------------------------------------------------------
-
 
 /// Стенд движения: замедление, общий пуск и сравнение кривых парами.
 ///
@@ -395,8 +396,8 @@ class _MotionLabState extends State<_MotionLab> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Wrap(
-          spacing: Space.s2,
-          runSpacing: Space.s2,
+          spacing: Space.s8,
+          runSpacing: Space.s8,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             for (final v in [1.0, 3.0, 5.0])
@@ -405,7 +406,7 @@ class _MotionLabState extends State<_MotionLab> {
                 selected: _slow == v,
                 onTap: () => _setSlow(v),
               ),
-            const SizedBox(width: Space.s4),
+            const SizedBox(width: Space.s16),
             DsButton(
               label: 'Проиграть',
               size: DsButtonSize.sm,
@@ -413,11 +414,13 @@ class _MotionLabState extends State<_MotionLab> {
             ),
           ],
         ),
-        const SizedBox(height: Space.s6),
-        _stand('Переезд таба', DsNavbar(
-          active: _tab,
-          onChanged: (t) => setState(() => _tab = t),
-        )),
+        const SizedBox(height: Space.s24),
+        _stand(
+            'Переезд таба',
+            DsNavbar(
+              active: _tab,
+              onChanged: (t) => setState(() => _tab = t),
+            )),
         _stand(
           'Появление галочки',
           SizedBox(
@@ -429,29 +432,35 @@ class _MotionLabState extends State<_MotionLab> {
             ),
           ),
         ),
-        const SizedBox(height: Space.s4),
+        const SizedBox(height: Space.s16),
         CatalogNote(
           'Кривые парами. Обе дорожки трогаются от одной кнопки, поэтому '
           'разницу видно, а не приходится помнить.',
         ),
-        const SizedBox(height: Space.s3),
-        _Race(run: _run, top: ('ease-out', Motion.easeOut),
+        const SizedBox(height: Space.s12),
+        _Race(
+            run: _run,
+            top: ('ease-out', Motion.easeOut),
             bottom: ('ease-out-back', Motion.easeOutBack)),
-        const SizedBox(height: Space.s3),
-        _Race(run: _run, top: ('ease-out-back · перелёт 10%', Motion.easeOutBack),
-            bottom: ('ease-out-soft-back · перелёт 2.6%',
-                Motion.easeOutSoftBack)),
+        const SizedBox(height: Space.s12),
+        _Race(run: _run, top: (
+          'ease-out-back · перелёт 10%',
+          Motion.easeOutBack
+        ), bottom: (
+          'ease-out-soft-back · перелёт 2.6%',
+          Motion.easeOutSoftBack
+        )),
       ],
     );
   }
 
   Widget _stand(String title, Widget child) => Padding(
-        padding: const EdgeInsets.only(bottom: Space.s5),
+        padding: const EdgeInsets.only(bottom: Space.s20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Mono(title),
-            const SizedBox(height: Space.s2),
+            const SizedBox(height: Space.s8),
             child,
           ],
         ),
@@ -471,7 +480,7 @@ class _Race extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _lane(top),
-          const SizedBox(height: Space.s2),
+          const SizedBox(height: Space.s8),
           _lane(bottom),
         ],
       );
@@ -482,11 +491,11 @@ class _Race extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Mono(name),
-        const SizedBox(height: Space.s1),
+        const SizedBox(height: Space.s4),
         Container(
-          height: Space.s8,
+          height: Space.s32,
           width: 320,
-          padding: const EdgeInsets.all(Space.s1),
+          padding: const EdgeInsets.all(Space.s4),
           decoration: BoxDecoration(
             color: S.surfaceSunken,
             borderRadius: BorderRadius.circular(Radii.full),
@@ -502,8 +511,8 @@ class _Race extends StatelessWidget {
               child: child,
             ),
             child: Container(
-              width: Space.s6,
-              height: Space.s6,
+              width: Space.s24,
+              height: Space.s24,
               decoration: const BoxDecoration(
                 color: S.surfaceActionPrimary,
                 shape: BoxShape.circle,
@@ -535,14 +544,14 @@ final motionPage = DocPage(
             'при уходе со страницы.',
         child: _MotionLab(),
       ),
-      const SizedBox(height: Space.s6),
+      const SizedBox(height: Space.s24),
       CatalogBlock(
         'Живьём',
         doc: 'Нажмите и подержите. Просадка 3% приходит за 120 мс, '
             'возвращается за 180 — вход быстрый, возврат спокойнее.',
         child: Wrap(
-          spacing: Space.s4,
-          runSpacing: Space.s4,
+          spacing: Space.s16,
+          runSpacing: Space.s16,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             DsButton(label: L.found, onPressed: () {}),
@@ -551,14 +560,14 @@ final motionPage = DocPage(
           ],
         ),
       ),
-      const SizedBox(height: Space.s6),
+      const SizedBox(height: Space.s24),
       const CatalogBlock(
         'Кривые',
         doc: 'ease-in не используется нигде: он начинается медленно ровно '
             'в тот момент, когда человек смотрит внимательнее всего.',
         child: _CurveDemo(),
       ),
-      const SizedBox(height: Space.s6),
+      const SizedBox(height: Space.s24),
       CatalogBlock(
         'Длительности',
         child: CatalogTable(
@@ -607,13 +616,13 @@ class _CurveDemoState extends State<_CurveDemo> {
       children: [
         for (final e in Motion.curves.entries)
           Padding(
-            padding: const EdgeInsets.only(bottom: Space.s3),
+            padding: const EdgeInsets.only(bottom: Space.s12),
             child: Row(
               children: [
                 SizedBox(width: 120, child: Mono(e.key, color: S.textAccent)),
                 Expanded(
                   child: Container(
-                    height: Space.s8,
+                    height: Space.s32,
                     decoration: BoxDecoration(
                       color: S.surfaceSunken,
                       borderRadius: BorderRadius.circular(Radii.full),
@@ -624,8 +633,8 @@ class _CurveDemoState extends State<_CurveDemo> {
                       duration: Motion.drawerIn,
                       curve: e.value,
                       child: Container(
-                        width: Space.s8,
-                        height: Space.s8,
+                        width: Space.s32,
+                        height: Space.s32,
                         decoration: const BoxDecoration(
                           color: S.surfaceAccent,
                           shape: BoxShape.circle,
@@ -677,7 +686,7 @@ final stringsPage = DocPage(
           ],
         ),
       ),
-      const SizedBox(height: Space.s6),
+      const SizedBox(height: Space.s24),
       CatalogBlock(
         'msg-* — сообщения',
         child: CatalogTable(

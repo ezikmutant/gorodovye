@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Цвет края иконки (store/src/icon-1024.png), снят замером. -->
+    <color name="ic_launcher_background">#C04B24</color>
+</resources>

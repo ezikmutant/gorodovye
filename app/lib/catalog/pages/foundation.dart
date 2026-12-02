@@ -11,20 +11,20 @@ import '../code.dart';
 import '../model.dart';
 
 Widget _group(String label, Widget child) => Padding(
-      padding: const EdgeInsets.only(bottom: Space.s5),
+      padding: const EdgeInsets.only(bottom: Space.s20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Mono(label),
-          const SizedBox(height: Space.s2),
+          const SizedBox(height: Space.s8),
           child,
         ],
       ),
     );
 
 Widget _wrap(List<Widget> children) => Wrap(
-      spacing: Space.s2,
-      runSpacing: Space.s2,
+      spacing: Space.s8,
+      runSpacing: Space.s8,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: children,
     );
@@ -108,7 +108,8 @@ final buttonPage = ComponentPage(
       type: 'bool',
       initial: false,
       kind: ControlKind.toggle,
-      doc: 'Занять всю ширину. В Figma это решает раскладка экрана, тут — флаг.',
+      doc:
+          'Занять всю ширину. В Figma это решает раскладка экрана, тут — флаг.',
     ),
     const Prop(
       name: 'onPressed',
@@ -191,7 +192,7 @@ final buttonPage = ComponentPage(
             children: [
               for (final type in DsButtonType.values)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: Space.s2),
+                  padding: const EdgeInsets.only(bottom: Space.s8),
                   child: _wrap([
                     for (final state in DsState.values)
                       DsButton(
@@ -265,6 +266,23 @@ final iconButtonPage = ComponentPage(
       doc: 'Ячейка матрицы для витрины.',
     ),
     const Prop(
+      name: 'active',
+      type: 'bool',
+      initial: false,
+      kind: ControlKind.toggle,
+      doc: 'Кнопка держит что-то открытым — панель фильтров, календарь. '
+          'Рисуется нажатым видом: своей краски у «открыто» пока нет.',
+    ),
+    const Prop(
+      name: 'dot',
+      type: 'bool',
+      initial: false,
+      kind: ControlKind.toggle,
+      doc: 'Точка 12 на углу: то, что кнопка открывает, не в исходном виде. '
+          'Со свёрнутой панелью это единственный способ об этом узнать. '
+          'У активной кнопки не рисуется.',
+    ),
+    const Prop(
       name: 'onPressed',
       type: 'VoidCallback?',
       initial: null,
@@ -274,14 +292,36 @@ final iconButtonPage = ComponentPage(
   ],
   presets: [
     Preset('Стекло на карте', {'type': DsIconButtonType.glass}),
-    Preset('Затвор', {
-      'type': DsIconButtonType.primary,
-      'icon': DsIconName.camera,
-    }, doc: 'Главные кнопки на камере остаются плотными — их ищут не глядя.'),
+    Preset(
+        'Затвор',
+        {
+          'type': DsIconButtonType.primary,
+          'icon': DsIconName.camera,
+        },
+        doc: 'Главные кнопки на камере остаются плотными — их ищут не глядя.'),
     Preset('Фильтры', {
       'type': DsIconButtonType.ghost,
       'icon': DsIconName.slidersHorizontal,
     }),
+    Preset(
+        'Фильтр применён',
+        {
+          'type': DsIconButtonType.secondary,
+          'icon': DsIconName.slidersHorizontal,
+          'dot': true,
+        },
+        doc: 'Свёрнутая панель молчит о себе. Точка — единственный ответ '
+            'на вопрос, почему на экране не всё.'),
+    Preset(
+        'Панель открыта',
+        {
+          'type': DsIconButtonType.secondary,
+          'icon': DsIconName.slidersHorizontal,
+          'active': true,
+          'dot': true,
+        },
+        doc: 'Точка при этом не горит: состояние видно в самой панели, '
+            'а на терракоте она бы и не читалась.'),
     Preset('Маленькая', {'size': DsIconButtonSize.sm}),
   ],
   build: (context, a, set) {
@@ -306,6 +346,8 @@ final iconButtonPage = ComponentPage(
       icon: a.get<DsIconName>('icon'),
       type: type,
       size: a.get<DsIconButtonSize>('size'),
+      active: a.get<bool>('active'),
+      dot: a.get<bool>('dot'),
       forceState: state,
       onPressed: () {},
     );
@@ -319,6 +361,8 @@ final iconButtonPage = ComponentPage(
       if (type != DsIconButtonType.primary)
         'type: DsIconButtonType.${type.name}',
       if (size != DsIconButtonSize.lg) 'size: DsIconButtonSize.${size.name}',
+      if (a.get<bool>('active')) 'active: _open',
+      if (a.get<bool>('dot')) 'dot: _filterApplied',
       if (disabled) 'onPressed: null' else 'onPressed: () => openCamera()',
     ]);
   },
@@ -432,11 +476,11 @@ final inputPage = ComponentPage(
     child: Column(
       children: const [
         DsInput(placeholder: 'default'),
-        SizedBox(height: Space.s2),
+        SizedBox(height: Space.s8),
         DsInput(placeholder: 'focus — кликните сюда'),
-        SizedBox(height: Space.s2),
+        SizedBox(height: Space.s8),
         DsInput(placeholder: 'error', error: true),
-        SizedBox(height: Space.s2),
+        SizedBox(height: Space.s8),
         DsInput(placeholder: 'disabled', state: DsState.disabled),
       ],
     ),
@@ -488,7 +532,7 @@ final badgePage = ComponentPage(
   notes: const [
     'У warning своя пара цветов: жёлтый под белым текстом не читается, '
         'поэтому там text-on-warning, а не text-on-status.',
-    'Вертикальные поля приведены к шкале 2026-08-11: 6 → 8 (space-2).',
+    'Вертикальные поля приведены к шкале 2026-08-11: 6 → 8 (space-8).',
   ],
 );
 
@@ -532,7 +576,7 @@ final navbarPage = ComponentPage(
     children: [
       for (final tab in DsTab.values)
         Padding(
-          padding: const EdgeInsets.only(bottom: Space.s3),
+          padding: const EdgeInsets.only(bottom: Space.s12),
           child: DsNavbar(active: tab, onChanged: (_) {}),
         ),
     ],
@@ -566,9 +610,8 @@ final statusBarPage = ComponentPage(
     final theme = a.get<DsStatusBarTheme>('theme');
     return Container(
       width: 320,
-      color: theme == DsStatusBarTheme.light
-          ? S.surfaceDefault
-          : S.surfaceOverlay,
+      color:
+          theme == DsStatusBarTheme.light ? S.surfaceDefault : S.surfaceOverlay,
       child: DsStatusBar(theme: theme),
     );
   },
@@ -597,7 +640,7 @@ final handlePage = ComponentPage(
     ),
     child: const Column(
       mainAxisSize: MainAxisSize.min,
-      children: [DsHandle(), SizedBox(height: Space.s5)],
+      children: [DsHandle(), SizedBox(height: Space.s20)],
     ),
   ),
   code: (a) => snippet('DsHandle', const []),
@@ -647,8 +690,8 @@ final iconPage = ComponentPage(
   ]),
   matrixTitle: 'Все 19 глифов',
   matrix: (context) => Wrap(
-    spacing: Space.s5,
-    runSpacing: Space.s4,
+    spacing: Space.s20,
+    runSpacing: Space.s16,
     children: [
       for (final name in DsIconName.values)
         SizedBox(
@@ -656,7 +699,7 @@ final iconPage = ComponentPage(
           child: Column(
             children: [
               DsIcon(name, size: 20),
-              const SizedBox(height: Space.s1),
+              const SizedBox(height: Space.s4),
               Mono(name.name),
             ],
           ),

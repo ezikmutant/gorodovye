@@ -8,6 +8,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/physics.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
 import '../ink_mode.dart';
@@ -18,6 +19,7 @@ import '../tokens/shadows.dart';
 import '../tokens/typography.dart';
 import 'icon_names.dart';
 import 'icon_paths.dart';
+import '../tokens/typograph.dart';
 
 export 'icon_names.dart';
 
@@ -40,9 +42,9 @@ extension on DsButtonSize {
       };
 
   double get padH => switch (this) {
-        DsButtonSize.lg => Space.s6,
-        DsButtonSize.md => Space.s5,
-        DsButtonSize.sm => Space.s4,
+        DsButtonSize.lg => Space.s24,
+        DsButtonSize.md => Space.s20,
+        DsButtonSize.sm => Space.s16,
       };
 
   TextStyle get labelStyle => switch (this) {
@@ -109,7 +111,7 @@ class _DsPressWashState extends State<DsPressWash>
   /// Гашение отдельным контроллером, а не обратным ходом того же: пятно
   /// продолжает расходиться, пока гаснет.
   late final AnimationController _out =
-      AnimationController(vsync: this, duration: Motion.pressOut);
+      AnimationController(vsync: this, duration: Motion.washFade);
 
   @override
   void didUpdateWidget(DsPressWash old) {
@@ -119,6 +121,11 @@ class _DsPressWashState extends State<DsPressWash>
       _out.value = 0;
       _grow.forward(from: 0);
     } else {
+      // Пятно доводит путь до конца и гаснет медленнее, чем добегает:
+      // видно, как цвет разлился по всей кнопке, и только потом отступил.
+      // Раньше рост здесь просто останавливался, и короткий тап оставлял
+      // кляксу на четверть кнопки — «нажал, убрал».
+      _grow.animateTo(1, duration: Motion.washFinish, curve: Motion.easeOut);
       _out.forward(from: 0).then((_) {
         // Сброс только если за время гашения не нажали снова.
         if (mounted && !widget.pressed) _grow.value = 0;
@@ -145,7 +152,7 @@ class _DsPressWashState extends State<DsPressWash>
               animation: Listenable.merge([_grow, _out]),
               builder: (context, child) {
                 final t = Motion.washGrowth.transform(_grow.value);
-                final opacity = 1 - Motion.easeOut.transform(_out.value);
+                final opacity = 1 - Motion.washFading.transform(_out.value);
                 if (t == 0 || opacity == 0) return const SizedBox.shrink();
                 return ClipPath(
                   clipper: _WashClipper(origin: widget.origin, t: t),
@@ -264,10 +271,38 @@ class DsPressShadow extends StatelessWidget {
 /// упругой из образца ([Motion.tiltSpring]), просадка — критической
 /// ([Motion.tiltSinkSpring]), чтобы карточка не отпрыгивала от стола.
 class DsTilt extends StatefulWidget {
-  const DsTilt(
-      {super.key, required this.child, this.degrees = Motion.tiltDegrees});
+  const DsTilt({
+    super.key,
+    required this.child,
+    this.degrees = Motion.tiltDegrees,
+    this.sink = Motion.pressScale,
+    this.onTap,
+    this.minPress = Duration.zero,
+  });
 
   final Widget child;
+
+  /// Тап по предмету. Отдан сюда, а не `GestureDetector` снаружи, чтобы
+  /// тап знал, когда палец коснулся, и мог дождаться [minPress].
+  final VoidCallback? onTap;
+
+  /// Сколько просадка держится при самом коротком тапе.
+  ///
+  /// Короткий тап короче самой просадки. Если по нему сразу что-то
+  /// открывается — шторка, экран, — нажатие уходит под новый слой, так
+  /// и не став видимым: глазами «никакой реакции на палец» (автор,
+  /// 10.09 и 11.09.2026, карточка альбома). Здесь просадка доигрывает
+  /// до конца, и только потом срабатывает [onTap].
+  final Duration minPress;
+
+  /// Во сколько раз предмет ужимается, прижатый до дна.
+  ///
+  /// По умолчанию — общая просадка системы, как у кнопки и чипа.
+  /// Карточка альбома берёт глубже (`Motion.cardPressScale`): её жмут
+  /// пальцем посередине, и палец закрывает ровно ту часть, что проседает
+  /// сильнее всего. Видны только края, а при общей просадке они сдвигаются
+  /// на пару точек — глазами это «не реагирует» (автор, 10.09.2026).
+  final double sink;
 
   /// Наибольший угол по каждой оси.
   final double degrees;
@@ -279,20 +314,36 @@ class DsTilt extends StatefulWidget {
 class _DsTiltState extends State<DsTilt>
     with TickerProviderStateMixin
     implements ValueListenable<DsTiltPress> {
-  late final AnimationController _x =
-      AnimationController.unbounded(vsync: this);
-  late final AnimationController _y =
-      AnimationController.unbounded(vsync: this);
+  // Три оси на **одних часах**, а не три `AnimationController`.
+  //
+  // Живой палец на стекле шлёт движение каждый кадр, даже неподвижный.
+  // Контроллер на каждое движение перезапускал пружину, а перезапуск
+  // обнуляет его часы: первый кадр новой пружины — её начало, и значение
+  // не сдвигается. Движения шли чаще кадров, и карточка стояла, пока палец
+  // лежал на ней, — просадка проигрывалась только после отпускания, уже под
+  // шторкой. Три дня «никакой реакции на тап» (автор, 09–11.09.2026);
+  // тесты и тапы через adb её не видели — у них движений нет. Замер на
+  // Galaxy S25 Ultra 11.09.2026: удержание 400 мс без движений просаживало
+  // край на 18 точек, с движениями — ни на одну.
+  //
+  // Здесь часы идут, пока хоть одна ось в пути, и новая цель только
+  // заводит пружину из текущего положения на текущем времени. Та же цель
+  // пружину не трогает вовсе.
+  late final Ticker _clock = createTicker(_tick);
+  double _now = 0;
+
+  final _TiltAxis _x = _TiltAxis(Motion.tiltSpring);
+  final _TiltAxis _y = _TiltAxis(Motion.tiltSpring);
 
   /// Просадка: 0 лежит, 1 прижата. Отдельно от наклона, потому что живёт
   /// по другой пружине — наклону упругость идёт, просадке нет.
-  late final AnimationController _down =
-      AnimationController.unbounded(vsync: this);
+  final _TiltAxis _down = _TiltAxis(Motion.tiltSinkSpring);
 
-  late final Listenable _all = Listenable.merge([_x, _y, _down]);
+  /// Кадр движения — для тех, кто рисует: карточка и тень под ней.
+  final ValueNotifier<int> _all = ValueNotifier(0);
 
   // Состояние наружу — тени под карточкой. Значение считаем на месте:
-  // хранить копию значит держать её в согласии с тремя контроллерами.
+  // хранить копию значит держать её в согласии с тремя осями.
   @override
   DsTiltPress get value =>
       DsTiltPress(Offset(_x.value, _y.value), _down.value.clamp(0.0, 1.0));
@@ -303,44 +354,102 @@ class _DsTiltState extends State<DsTilt>
   @override
   void removeListener(VoidCallback listener) => _all.removeListener(listener);
 
-  void _spring(AnimationController c, double target,
-          [SpringDescription? spring]) =>
-      c.animateWith(SpringSimulation(
-          spring ?? Motion.tiltSpring, c.value, target, c.velocity));
+  void _tick(Duration elapsed) {
+    _now = elapsed.inMicroseconds / Duration.microsecondsPerSecond;
+    // Без короткого замыкания: каждая ось обязана сделать свой шаг.
+    final moving = _x.step(_now) | _y.step(_now) | _down.step(_now);
+    _all.value++;
+    if (!moving) _clock.stop();
+  }
+
+  /// Часы стоят, пока всё в покое. Пошли заново — время снова с нуля,
+  /// и пружины, заведённые сейчас, заводятся на этом нуле.
+  void _wake() {
+    if (_clock.isActive) return;
+    _now = 0;
+    _clock.start();
+  }
 
   void _follow(Offset local) {
     final size = context.size;
     if (size == null || size.isEmpty) return;
-    _spring(_x, local.dx / size.width - 0.5);
-    _spring(_y, local.dy / size.height - 0.5);
-    _spring(_down, 1, Motion.tiltSinkSpring);
+    _wake();
+    _x.aim(local.dx / size.width - 0.5, _now);
+    _y.aim(local.dy / size.height - 0.5, _now);
+    _down.aim(1, _now);
   }
 
   void _release() {
-    _spring(_x, 0);
-    _spring(_y, 0);
-    _spring(_down, 0, Motion.tiltSinkSpring);
+    _wake();
+    _x.aim(0, _now);
+    _y.aim(0, _now);
+    _down.aim(0, _now);
+  }
+
+  /// Часы короткого тапа: идут от касания ровно [DsTilt.minPress].
+  /// На кадрах, а не на `DateTime`: их двигает и подменённое время тестов,
+  /// и отпускание с тапом ждут одно и то же.
+  late final AnimationController _hold =
+      AnimationController(vsync: this, duration: widget.minPress)
+        ..addStatusListener((status) {
+          if (status != AnimationStatus.completed) return;
+          if (_releaseAfterHold) {
+            _releaseAfterHold = false;
+            _release();
+          }
+          final taps = List.of(_tapsAfterHold);
+          _tapsAfterHold.clear();
+          for (final tap in taps) {
+            tap();
+          }
+        });
+
+  bool _releaseAfterHold = false;
+  final _tapsAfterHold = <VoidCallback>[];
+
+  void _lift() {
+    if (_hold.isAnimating) {
+      _releaseAfterHold = true;
+    } else {
+      _release();
+    }
+  }
+
+  void _tap() {
+    final onTap = widget.onTap;
+    if (onTap == null) return;
+    if (_hold.isAnimating) {
+      _tapsAfterHold.add(onTap);
+    } else {
+      onTap();
+    }
   }
 
   @override
   void dispose() {
-    _x.dispose();
-    _y.dispose();
-    _down.dispose();
+    _hold.dispose();
+    _clock.dispose();
+    _all.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Listener(
+    final tilt = Listener(
       // Непрозрачный для хит-теста: по умолчанию `Listener` ждёт попадания
       // в ребёнка, а пустое место карточки хит-тест не проходит — палец
       // в углу не доходил вовсе. Дети события всё равно получают: `opaque`
       // добавляет слушателя к результату, а не отбирает у них.
       behavior: HitTestBehavior.opaque,
-      onPointerDown: (e) => _follow(e.localPosition),
+      onPointerDown: (e) {
+        // Новое касание отменяет отложенное отпускание прошлого: палец
+        // снова на предмете. Отложенный тап остаётся — он уже случился.
+        _releaseAfterHold = false;
+        if (widget.minPress > Duration.zero) _hold.forward(from: 0);
+        _follow(e.localPosition);
+      },
       onPointerMove: (e) => _follow(e.localPosition),
-      onPointerUp: (_) => _release(),
+      onPointerUp: (_) => _lift(),
       onPointerCancel: (_) => _release(),
       child: AnimatedBuilder(
         animation: _all,
@@ -349,7 +458,7 @@ class _DsTiltState extends State<DsTilt>
           // Просадка — общая для всей системы: та же, что у кнопки и чипа.
           // Карточка обязана нажиматься как всё остальное, иначе рядом
           // с лежащей кнопкой она читается как парящая.
-          final sink = 1 - (1 - Motion.pressScale) * value.depth;
+          final sink = 1 - (1 - widget.sink) * value.depth;
           return Transform(
             alignment: Alignment.center,
             // Знаки обратны образцу, и это не описка: у CSS перспектива
@@ -373,7 +482,165 @@ class _DsTiltState extends State<DsTilt>
         child: _TiltScope(press: this, child: widget.child),
       ),
     );
+    // Тап — снаружи `Listener`: тот в арене жестов не участвует и тап
+    // не отнимает, просадка и тап уживаются.
+    return widget.onTap == null
+        ? tilt
+        : GestureDetector(onTap: _tap, child: tilt);
   }
+}
+
+/// Одна ось нажатия: положение, скорость и пружина к цели.
+///
+/// Время даёт [_DsTiltState] — общее на три оси и не обнуляемое новой
+/// целью; почему это важно, написано там.
+class _TiltAxis {
+  _TiltAxis(this.spring);
+
+  final SpringDescription spring;
+  double value = 0;
+  double velocity = 0;
+  double target = 0;
+
+  SpringSimulation? _run;
+  double _from = 0;
+
+  /// Новая цель. Та же, что была, — ничего: пружина уже туда идёт,
+  /// и перезапуск только сбил бы её.
+  void aim(double to, double now) {
+    if (to == target) return;
+    target = to;
+    _run = SpringSimulation(spring, value, to, velocity);
+    _from = now;
+  }
+
+  /// Шаг к моменту [now]. `false` — ось пришла и стоит.
+  bool step(double now) {
+    final run = _run;
+    if (run == null) return false;
+    final t = now - _from;
+    if (run.isDone(t)) {
+      value = target;
+      velocity = 0;
+      _run = null;
+      return false;
+    }
+    value = run.x(t);
+    velocity = run.dx(t);
+    return true;
+  }
+}
+
+/// Дыхание: предмет живёт, пока ждёт своё содержимое.
+///
+/// Стоит на месте фигурки, **у которой нет клипа**. Пока клип заводится,
+/// дыхания нет: там стоит его точный первый кадр, неподвижно, иначе в момент
+/// подмены фигурка дёргалась (бесшовный старт, автор 11.09.2026). Мёртвый
+/// серый круг вместо фигурки сообщает о поломке; дышащий сообщает, что тут
+/// вообще-то живое, просто показано неподвижно.
+///
+/// **Единственное бесконечное движение в системе,** и обходиться с ним
+/// надо иначе, чем с остальными. Всё прочее запускается действием
+/// и кончается — у этого конца нет, поэтому нет и момента, когда оно
+/// перестанет мешать. Отсюда два выключателя, а не один:
+///
+/// - системное «уменьшить движение» ([Motion.stilled]). Это обязательство,
+///   а не любезность: бесконечная пульсация первой мешает тем, у кого
+///   от движения кружится голова, и уходить она должна совсем, а не
+///   становиться помягче;
+/// - [play] от того, кто показывает, — чтобы не дышать в закрытой шторке
+///   и не тратить кадры за пределами экрана.
+///
+/// Масштаб, а не прозрачность: мигание читается как поломка, рост и спад —
+/// как жизнь.
+class DsBreath extends StatefulWidget {
+  const DsBreath({
+    super.key,
+    required this.child,
+    this.play = true,
+    this.phase = 0,
+  });
+
+  final Widget child;
+
+  /// Сдвиг по фазе, доля цикла от 0 до 1.
+  ///
+  /// Нужен там, где дышат несколько фигурок разом: в альбоме их шесть
+  /// на экране, и в один такт они читаются как один механизм, а не как
+  /// шесть живых существ. Сдвиг разводит их по времени.
+  ///
+  /// Берётся от находки — тем же вечным сидом, что цвет оттиска, — и
+  /// поэтому не пляшет при перерисовке.
+  final double phase;
+
+  /// Дышать ли сейчас. Выключенное дыхание — это покой, а не застывший
+  /// вдох: масштаб возвращается к единице.
+  final bool play;
+
+  @override
+  State<DsBreath> createState() => _DsBreathState();
+}
+
+class _DsBreathState extends State<DsBreath>
+    with SingleTickerProviderStateMixin {
+  /// Половина цикла: контроллер ходит туда-обратно, и полный вдох-выдох
+  /// складывается из двух проходов.
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: Motion.breathPeriod ~/ 2,
+  );
+
+  /// Синус, а не `ease-in-out` из набора: наш токен (0.77, 0, 0.175, 1)
+  /// почти ступенька — он для переездов по экрану, где важно быстро
+  /// проскочить середину. У дыхания середина и есть всё движение,
+  /// а на краях оно должно замирать.
+  late final Animation<double> _t =
+      CurvedAnimation(parent: _c, curve: Curves.easeInOutSine);
+
+  bool _stilled = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _stilled = Motion.stilled(context);
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(DsBreath old) {
+    super.didUpdateWidget(old);
+    _sync();
+  }
+
+  void _sync() {
+    final live = widget.play && !_stilled;
+    if (live && !_c.isAnimating) {
+      // Стартуем не с нуля, а со своей точки цикла: `repeat` продолжает
+      // с текущего значения.
+      _c.value = widget.phase.clamp(0.0, 1.0);
+      _c.repeat(reverse: true);
+    } else if (!live && _c.isAnimating) {
+      _c
+        ..stop()
+        ..value = 0;
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+        animation: _t,
+        builder: (context, child) => Transform.scale(
+          scale: 1 + (Motion.breathScale - 1) * _t.value,
+          child: child,
+        ),
+        child: widget.child,
+      );
 }
 
 /// Появление по очереди. Порт `AnimatedGroup` из motion-primitives,
@@ -477,27 +744,50 @@ class DsButton extends StatefulWidget {
     required this.label,
     this.onPressed,
     this.type = DsButtonType.primary,
+    this.surface,
     this.size = DsButtonSize.lg,
     this.subtitle,
     this.icon,
     this.forceState,
     this.expand = false,
+    this.inline = false,
   });
 
   final String label;
 
   /// Вторая строка под подписью. Нужна там, где условие объясняется на самой
-  /// кнопке: «Я на месте, поверить мне» + «По GPS городовой далеко».
+  /// кнопке: «Я нашел, поверить мне» + «По GPS городовой далеко».
   final String? subtitle;
 
   final DsIconName? icon;
   final VoidCallback? onPressed;
   final DsButtonType type;
+
+  /// Перекрасить заливку вопреки типу.
+  ///
+  /// Нужен ровно там, где так нарисовано в макете: на карте «Включить
+  /// камеру» белая (`323:7274`), хотя кит красит вторичную бежевой;
+  /// в онбординге «Начать» на последнем шаге терракотовая
+  /// (`surface-accent`, `756:6345`) — единственный призыв к действию
+  /// на весь продукт (автор, 11.09.2026).
+  /// В Figma это переопределение инстанса — здесь тоже. Вместе с белым
+  /// приходит обводка, иначе кнопка исчезнет на белом фоне.
+  ///
+  /// **Не для настроения.** Появится третий такой экран — заводим тип
+  /// в ките, а не красим по месту (`ds/components.md`).
+  final Color? surface;
   final DsButtonSize size;
 
   /// Занять всю доступную ширину. В Figma это решает раскладка экрана,
   /// в коде — флаг.
   final bool expand;
+
+  /// Кнопка в потоке текста: без боковых полей и высотой 32, подпись
+  /// встаёт вровень с текстом над ней. Так нарисована «Маршрут
+  /// в Яндекс.Картах» в шторке (`323:7276`) — ghost, у которого поля
+  /// сняты в инстансе. Только для ghost и без подзаголовка: у заливки
+  /// без полей подпись упёрлась бы в край.
+  final bool inline;
 
   /// Показать конкретную ячейку матрицы, не трогая палец. Только для витрины:
   /// в продукте состояние определяется взаимодействием и наличием [onPressed].
@@ -524,11 +814,33 @@ class _DsButtonState extends State<DsButton> {
   /// поверх содержимого, и вспышка заливки вырезала бы в нём дыру.
   Color _background(DsState s) => switch ((widget.type, s)) {
         (DsButtonType.ghost, _) => const Color(0x00000000),
+        // Перекрашенная основная жмётся на ступень темнее: общая нажатая
+        // заливка сама терракотовая, и на терракотовой кнопке нажатия
+        // не было бы видно.
+        (DsButtonType.primary, DsState.pressed) when widget.surface != null =>
+          P.accent700,
         (_, DsState.pressed) => S.surfaceActionPressed,
         (_, DsState.disabled) => S.surfaceActionDisabled,
-        (DsButtonType.primary, _) => S.surfaceActionPrimary,
-        (DsButtonType.secondary, _) => S.surfaceActionSecondary,
+        (DsButtonType.primary, _) => widget.surface ?? S.surfaceActionPrimary,
+        // Вторичная бежевая — это кит, и он верен: на шторке «Отмена
+        // находки» (`451:5147`) кнопка в `BottomAction` именно бежевая.
+        //
+        // Белой она бывает **на карте** — там инстанс перекрашен, чтобы
+        // встать в один ряд с иконочными кнопками (у `IconButton` тип
+        // с тем же именем белый). Это переопределение экрана, а не другое
+        // значение кита, поэтому живёт в `surface`, а не в новом типе.
+        (DsButtonType.secondary, _) =>
+          widget.surface ?? S.surfaceActionSecondary,
       };
+
+  /// Обводка появляется только вместе с перекраской в белое: белая кнопка
+  /// на белом фоне без неё исчезает. У бежевой обводки нет — она и так
+  /// отделяется от фона цветом.
+  Border? _border(DsState s) => widget.type == DsButtonType.secondary &&
+          widget.surface != null &&
+          s != DsState.pressed
+      ? Border.all(color: S.borderDefault)
+      : null;
 
   /// Режим, в котором рисуется содержимое кнопки. На чёрной и на терракотовой
   /// заливке — «на тёмном», в выключенном состоянии — «выключено». Это тот же
@@ -559,22 +871,30 @@ class _DsButtonState extends State<DsButton> {
     // Содержимое строится дважды — по разу на слой заливки. Дублирование
     // здесь дешевле полумер: красить подпись усреднённым цветом, пока под
     // ней ползёт граница, значит на полпути получить серый текст.
+    // Подпись длиннее кнопки — уменьшается, а не вылезает за край. Только
+    // у растянутой кнопки: её ширина задана, и есть во что вписывать.
+    // Поймано прогоном вёрстки 11.09.2026 — «Листать карту без геолокации»
+    // на экранах шириной 360 и уже переполняла кнопку.
+    Widget fit(Widget labels) => widget.expand
+        ? Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: labels))
+        : labels;
+
     Widget content(DsState s) => Row(
           mainAxisSize: widget.expand ? MainAxisSize.max : MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (widget.icon != null) ...[
               DsIcon(widget.icon!, size: 16, color: _content(s)),
-              const SizedBox(width: Space.s2),
+              const SizedBox(width: Space.s8),
             ],
-            Column(
+            fit(Column(
               mainAxisSize: MainAxisSize.min,
               // Обе строки по центру. Подзаголовок объясняет условие на самой
               // кнопке и читается вместе с подписью — прижатый влево, он
               // разваливал бы блок надвое.
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Text(widget.label,
+                Text(typograph(widget.label),
                     style: widget.size.labelStyle.copyWith(color: _content(s)),
                     textAlign: TextAlign.center),
                 // Гэп между строками — space-0: подпись и подзаголовок
@@ -583,11 +903,11 @@ class _DsButtonState extends State<DsButton> {
                 // так в макете. Приглушённый серый на чёрной кнопке читался
                 // хуже, а мельче — вовсе терялся.
                 if (widget.subtitle != null)
-                  Text(widget.subtitle!,
+                  Text(typograph(widget.subtitle!),
                       style: T.bodySm.copyWith(color: _content(s)),
                       textAlign: TextAlign.center),
               ],
-            ),
+            )),
           ],
         );
 
@@ -596,48 +916,71 @@ class _DsButtonState extends State<DsButton> {
     Widget layer(DsState s) => DsInk(
           mode: _ink(s),
           child: Container(
-            height: widget.subtitle == null ? widget.size.height : null,
+            // Высота одна и та же с подзаголовком и без. Кнопка на месте
+            // «Нашёл!» подменяется на «Убрать из находок · Ещё 10 секунд»,
+            // и если бы вторая строка её раздувала, кнопка прыгала бы
+            // под пальцем ровно в момент награды (автор, 10.09.2026).
+            // Две строки помещаются в любой размер: у крупной 25 + 21
+            // при высоте 56, у средней и малой 20 + 21 при 48 и 44.
+            height: widget.inline ? Space.s32 : widget.size.height,
             padding: EdgeInsets.symmetric(
-              horizontal: widget.size.padH,
-              vertical: widget.subtitle == null ? 0 : Space.s2,
-            ),
+                horizontal: widget.inline ? 0 : widget.size.padH),
             // alignment здесь не ставим: Container с выравниванием
             // растягивается на всю разрешённую ширину, и кнопка «Нашёл!»
             // уезжает во весь экран. Ширину задаёт Row — min по содержимому
             // или max при expand.
-            color: _background(s),
+            decoration: BoxDecoration(
+              color: _background(s),
+              border: _border(s),
+              // Скругление обязано быть **здесь**, а не только во внешней
+              // обрезке. Заливке хватало и обрезки — она всё равно
+              // подрезается по форме кнопки. А обводка рисуется по контуру
+              // самой коробки: без радиуса это прямоугольник, у которого
+              // обрезка съедает углы, и рамка обрывается на скруглениях.
+              // У `IconButton` этого не было видно — там `shape: circle`.
+              borderRadius: BorderRadius.circular(Radii.base),
+            ),
             child: content(s),
           ),
         );
 
-    return GestureDetector(
+    // Вид нажатия ведёт `Listener`, а не распознаватель жеста.
+    //
+    // `onTapDown` приходит не в момент касания, а когда распознаватель
+    // выиграл арену или истекли 100 мс. Тап короче этого не показывал
+    // ответа **вовсе**: нажатие и отпускание приходили в один кадр, и
+    // заливка не успевала родиться. `Listener` в арене не участвует,
+    // тап у `GestureDetector` не отбирает, но срабатывает сразу.
+    return Listener(
       // Точка касания нужна заливке: цвет расходится оттуда, куда нажали.
-      onTapDown: enabled
-          ? (d) => setState(() {
+      onPointerDown: enabled
+          ? (e) => setState(() {
                 _down = true;
-                _origin = d.localPosition;
+                _origin = e.localPosition;
               })
           : null,
-      onTapUp: enabled ? (_) => setState(() => _down = false) : null,
-      onTapCancel: enabled ? () => setState(() => _down = false) : null,
-      onTap: enabled ? widget.onPressed : null,
-      // Просадка под пальцем — на нажатии, не на отпускании. Вход 120 мс,
-      // возврат 180 мс: система отвечает мгновенно, отпускание может быть
-      // спокойным (`ds/motion.md`, «Остальные компоненты»).
-      //
-      // Просадка привязана к пальцу, а не к состоянию: forceState — витринный
-      // приём, он показывает ячейку матрицы, а не нажатие. Иначе снимок
-      // витрины поехал бы вместе с ней.
-      child: AnimatedScale(
-        scale: _down ? Motion.pressScale : 1,
-        duration: _down ? Motion.pressIn : Motion.pressOut,
-        curve: Motion.easeOut,
-        child: DsPressWash(
-          pressed: state == DsState.pressed,
-          origin: _origin,
-          borderRadius: BorderRadius.circular(Radii.base),
-          resting: layer(state == DsState.pressed ? DsState.normal : state),
-          washed: layer(DsState.pressed),
+      onPointerUp: enabled ? (_) => setState(() => _down = false) : null,
+      onPointerCancel: enabled ? (_) => setState(() => _down = false) : null,
+      child: GestureDetector(
+        onTap: enabled ? widget.onPressed : null,
+        // Просадка под пальцем — на нажатии, не на отпускании. Вход 120 мс,
+        // возврат 180 мс: система отвечает мгновенно, отпускание может быть
+        // спокойным (`ds/motion.md`, «Остальные компоненты»).
+        //
+        // Просадка привязана к пальцу, а не к состоянию: forceState — витринный
+        // приём, он показывает ячейку матрицы, а не нажатие. Иначе снимок
+        // витрины поехал бы вместе с ней.
+        child: AnimatedScale(
+          scale: _down ? Motion.pressScale : 1,
+          duration: _down ? Motion.pressIn : Motion.pressOut,
+          curve: Motion.easeOut,
+          child: DsPressWash(
+            pressed: state == DsState.pressed,
+            origin: _origin,
+            borderRadius: BorderRadius.circular(Radii.base),
+            resting: layer(state == DsState.pressed ? DsState.normal : state),
+            washed: layer(DsState.pressed),
+          ),
         ),
       ),
     );
@@ -657,19 +1000,73 @@ class DsIconButton extends StatefulWidget {
   const DsIconButton({
     super.key,
     required this.icon,
+    this.glyph,
+    this.thumbnail,
     this.onPressed,
     this.type = DsIconButtonType.primary,
     this.size = DsIconButtonSize.lg,
+    this.active = false,
+    this.dot = false,
     this.forceState,
+    this.surface,
   }) : assert(
           type != DsIconButtonType.glass || forceState != DsState.disabled,
           'у glass нет состояния disabled: стеклянные кнопки не выключаются',
         );
 
   final DsIconName icon;
+
+  /// Заливка вторичной кнопки, если в макете инстанс перекрашен. Камера
+  /// в шторке — `surface-action-secondary`, бежевая, как вторичные кнопки
+  /// (Figma `331:1306`); по умолчанию вторичная белая.
+  final Color? surface;
+
+  /// Знак вместо глифа из кита.
+  ///
+  /// Нужен ровно там, где знака в ките ещё нет: плюс, минус и прицел
+  /// «показать меня» на карте (заказаны автором 09.09.2026, в Figma
+  /// не нарисованы). Рисуются на месте простыми линиями — это геометрия,
+  /// а не фирменная графика, и подделкой глифа не притворяется.
+  ///
+  /// **Появятся в макете — свойство уходит.** Оно временное, и это
+  /// написано здесь затем, чтобы через месяц его не приняли за штатный
+  /// способ вставлять картинки в кнопку.
+  final Widget? glyph;
+
+  /// Круглое превью для кнопки галереи. При загрузке и ошибке виден глиф.
+  final ImageProvider<Object>? thumbnail;
+
   final VoidCallback? onPressed;
   final DsIconButtonType type;
   final DsIconButtonSize size;
+
+  /// Кнопка держит что-то открытым — панель фильтров, календарь.
+  ///
+  /// В макете это нарисовано **нажатым видом** (`surface-action-pressed`),
+  /// и на карте (`474:5221`), и в альбоме (`716:5669`): своей краски
+  /// у «открыто» пока нет, и это осознанно — «посмотрим, как выглядит
+  /// вживую, если что, сделаем другого цвета» (09.09.2026).
+  ///
+  /// Свойство всё равно своё, а не `forceState`, по двум причинам.
+  /// `forceState` — приём витрины, и он **отбирает у кнопки палец**:
+  /// принудительное состояние выключает жесты, а закрыть панель тем же
+  /// нажатием обязательно. И когда краска у «открыто» появится, менять
+  /// придётся одну строку здесь, а не все места вызова.
+  final bool active;
+
+  /// Точка на углу: то, что кнопка открывает, сейчас **не в исходном виде**.
+  ///
+  /// Нужна затем, что свёрнутая панель ничего о себе не сообщает: человек
+  /// возвращается на экран, видит половину городовых и не понимает, почему
+  /// (`ds/screens/map.md`). Двенадцать пикселей, `surface-accent` — тот же
+  /// цвет, что у точки пользователя, но вдвое меньше: одинаковая краска,
+  /// разный размер, спутать нельзя.
+  ///
+  /// Рисуется **только у неактивной кнопки**. Пока панель открыта, состояние
+  /// видно в ней самой, а на терракотовой заливке точка того же цвета всё
+  /// равно бы пропала.
+  final bool dot;
+
   final DsState? forceState;
 
   @override
@@ -688,22 +1085,30 @@ class _DsIconButtonState extends State<DsIconButton> {
   DsState get _state {
     if (widget.forceState != null) return widget.forceState!;
     if (widget.onPressed == null) return DsState.disabled;
-    return _down ? DsState.pressed : DsState.normal;
+    return _down || widget.active ? DsState.pressed : DsState.normal;
   }
 
   @override
   Widget build(BuildContext context) {
     final state = _state;
-    final glass = widget.type == DsIconButtonType.glass;
-
+    // Заливки сняты с вариантов кита (`77:49`) поштучно 09.09.2026, после
+    // «те кнопки, которые у тебя коричневые, — в фигме белые».
+    //
+    // Иконочная кнопка **не повторяет текстовую**: у `Button` вторичная
+    // бежевая (`surface-action-secondary`), у `IconButton` — белая
+    // (`surface-default`) с обводкой. Имя типа одно, краска разная; в коде
+    // стояло по аналогии, и вторичные кнопки выходили коричневыми.
+    //
+    // Призрачная не имеет заливки вовсе — ни в покое, ни выключенной.
+    // Ей ставили белую, и она читалась как вторичная.
     Color background(DsState s) => switch ((widget.type, s)) {
           (DsIconButtonType.glass, DsState.pressed) => S.surfaceGlassPressed,
           (DsIconButtonType.glass, _) => S.surfaceGlass,
           (_, DsState.pressed) => S.surfaceActionPressed,
+          (DsIconButtonType.ghost, _) => const Color(0x00000000),
           (_, DsState.disabled) => S.surfaceActionDisabled,
           (DsIconButtonType.primary, _) => S.surfaceActionPrimary,
-          (DsIconButtonType.secondary, _) => S.surfaceActionSecondary,
-          (DsIconButtonType.ghost, _) => S.surfaceDefault,
+          (DsIconButtonType.secondary, _) => widget.surface ?? S.surfaceDefault,
         };
 
     InkMode ink(DsState s) => switch ((widget.type, s)) {
@@ -723,42 +1128,163 @@ class _DsIconButtonState extends State<DsIconButton> {
           decoration: BoxDecoration(
             color: background(s),
             shape: BoxShape.circle,
-            border: widget.type == DsIconButtonType.ghost && !glass
+            // Обводка — **у вторичной**, и только пока она не нажата:
+            // на терракоте её в макете нет. У призрачной обводки нет вовсе;
+            // в коде она стояла именно у неё, зеркально неверно.
+            border: widget.type == DsIconButtonType.secondary &&
+                    s != DsState.pressed
                 ? Border.all(color: S.borderDefault)
                 : null,
           ),
           // Глиф 16 в любом размере — так во всех 22 ячейках макета.
           // Крупнее он был по недосмотру: у большой кнопки растёт круг,
           // а не значок.
-          child: DsIcon(widget.icon, color: ink(s).textDefault),
+          // Знак рисует вызывающий и красит сам: чернильный режим кнопки
+          // ему известен — на карте он всегда светлый.
+          child: widget.glyph ?? DsIcon(widget.icon, color: ink(s).textDefault),
         );
 
     final enabled = widget.onPressed != null && widget.forceState == null;
 
-    return GestureDetector(
-      onTapDown: enabled
-          ? (d) => setState(() {
+    // Вид нажатия ведёт `Listener` — по той же причине, что у `DsButton`:
+    // `onTapDown` приходит через 100 мс или на выигрыше арены, и короткий
+    // тап оставался без ответа вовсе.
+    return Listener(
+      onPointerDown: enabled
+          ? (e) => setState(() {
                 _down = true;
-                _origin = d.localPosition;
+                _origin = e.localPosition;
               })
           : null,
-      onTapUp: enabled ? (_) => setState(() => _down = false) : null,
-      onTapCancel: enabled ? () => setState(() => _down = false) : null,
-      onTap: enabled ? widget.onPressed : null,
-      child: AnimatedScale(
-        scale: _down ? Motion.pressScale : 1,
-        duration: _down ? Motion.pressIn : Motion.pressOut,
-        curve: Motion.easeOut,
-        child: DsPressWash(
-          pressed: state == DsState.pressed,
-          origin: _origin,
-          borderRadius: BorderRadius.circular(_side / 2),
-          resting: layer(state == DsState.pressed ? DsState.normal : state),
-          washed: layer(DsState.pressed),
+      onPointerUp: enabled ? (_) => setState(() => _down = false) : null,
+      onPointerCancel: enabled ? (_) => setState(() => _down = false) : null,
+      child: GestureDetector(
+        onTap: enabled ? widget.onPressed : null,
+        child: AnimatedScale(
+          scale: _down ? Motion.pressScale : 1,
+          duration: _down ? Motion.pressIn : Motion.pressOut,
+          curve: Motion.easeOut,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              DsPressWash(
+                pressed: state == DsState.pressed,
+                origin: _origin,
+                borderRadius: BorderRadius.circular(_side / 2),
+                resting:
+                    layer(state == DsState.pressed ? DsState.normal : state),
+                washed: layer(DsState.pressed),
+              ),
+              if (widget.thumbnail case final thumbnail?)
+                Positioned.fill(
+                  child: _DsIconButtonThumbnail(image: thumbnail),
+                ),
+              // Числа сняты с кадра `Map — фильтр применён` (`479:5273`):
+              // эллипс 12 в точке (28, 2) на кнопке 44, обводка **белая, 2,
+              // по центру контура**.
+              //
+              // Обводка здесь не украшение. Без белого зазора точка сливается
+              // с краем кнопки, и глаз читает это как задиру на круге,
+              // а не как отметку. Я сперва двигала точку глубже — «неприятно
+              // касается края» лечится зазором, а не положением; глубже она
+              // вдобавок наезжала на глиф (09.09.2026).
+              if (widget.dot && !widget.active)
+                Positioned(
+                  right: _dotRight,
+                  top: _dotTop,
+                  child: SizedBox(
+                    width: _dotSize,
+                    height: _dotSize,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: S.surfaceAccent,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: S.surfaceDefault,
+                          width: _dotRing,
+                          // По центру контура, как в макете: половина
+                          // обводки ложится наружу, половина внутрь.
+                          strokeAlign: BorderSide.strokeAlignCenter,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );
   }
+
+  /// Двенадцать — из `ds/screens/map.md`: вдвое меньше точки пользователя.
+  static const _dotSize = 12.0;
+
+  /// Белый зазор между точкой и кнопкой. Два, по центру контура (`479:5273`).
+  static const _dotRing = 2.0;
+
+  /// Отступы с кадра: точка стоит в (28, 2) на кнопке 44 — четыре справа
+  /// и два сверху. Большого размера в макете нет; берём те же отступы,
+  /// точка одна и та же и от угла стоит одинаково.
+  static const _dotRight = 4.0;
+  static const _dotTop = 2.0;
+}
+
+class _DsIconButtonThumbnail extends StatefulWidget {
+  const _DsIconButtonThumbnail({required this.image});
+
+  final ImageProvider<Object> image;
+
+  @override
+  State<_DsIconButtonThumbnail> createState() => _DsIconButtonThumbnailState();
+}
+
+class _DsIconButtonThumbnailState extends State<_DsIconButtonThumbnail> {
+  ImageProvider<Object>? _visible;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _prepare(widget.image);
+  }
+
+  @override
+  void didUpdateWidget(_DsIconButtonThumbnail oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.image != oldWidget.image) _prepare(widget.image);
+  }
+
+  Future<void> _prepare(ImageProvider<Object> image) async {
+    var failed = false;
+    // Меняем превью после первого декодированного кадра, чтобы между
+    // фотографиями не мелькала иконка.
+    await precacheImage(image, context, onError: (_, __) => failed = true);
+    if (!mounted || widget.image != image) return;
+    final next = failed ? null : image;
+    if (next != _visible) setState(() => _visible = next);
+  }
+
+  @override
+  Widget build(BuildContext context) => ClipOval(
+        child: AnimatedSwitcher(
+          duration: Motion.pressOut,
+          switchInCurve: Motion.easeOut,
+          layoutBuilder: (current, previous) => Stack(
+            fit: StackFit.expand,
+            children: [...previous, if (current != null) current],
+          ),
+          child: switch (_visible) {
+            final image? => Image(
+                key: ValueKey(image),
+                image: image,
+                fit: BoxFit.cover,
+                excludeFromSemantics: true,
+                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+              ),
+            null => null,
+          },
+        ),
+      );
 }
 
 /// Поле формы. Figma `Input` (`29:18`), матрица `State=default/focus/error/disabled`.
@@ -820,7 +1346,7 @@ class _DsInputState extends State<DsInput> {
       duration: Motion.pressIn,
       curve: Motion.easeOut,
       height: Sizes.controlMd,
-      padding: const EdgeInsets.symmetric(horizontal: Space.s4),
+      padding: const EdgeInsets.symmetric(horizontal: Space.s16),
       alignment: Alignment.centerLeft,
       decoration: BoxDecoration(
         color: disabled ? S.surfaceActionDisabled : S.surfaceSunken,
@@ -857,7 +1383,7 @@ enum DsBadgeVariant { success, warning, error, info }
 
 /// Статус. Figma `Badge` (`29:31`).
 ///
-/// Вертикальные поля приведены к шкале 2026-08-11: 6 → 8 (`space-2`), плашка
+/// Вертикальные поля приведены к шкале 2026-08-11: 6 → 8 (`space-8`), плашка
 /// перестала выглядеть поджатой.
 class DsBadge extends StatelessWidget {
   const DsBadge({super.key, required this.label, required this.variant});
@@ -881,7 +1407,7 @@ class DsBadge extends StatelessWidget {
 
     return Container(
       padding:
-          const EdgeInsets.symmetric(horizontal: Space.s3, vertical: Space.s2),
+          const EdgeInsets.symmetric(horizontal: Space.s12, vertical: Space.s8),
       decoration: BoxDecoration(
         color: background,
         borderRadius: BorderRadius.circular(Radii.full),
@@ -907,12 +1433,12 @@ class DsNavbar extends StatefulWidget {
 class _DsNavbarState extends State<DsNavbar>
     with SingleTickerProviderStateMixin {
   /// Снято с Figma (`29:48`): два инстанса `Button` размера md, 120×48,
-  /// зазор `space-2`. Ширина одинаковая у обоих — от этого зависит переезд
+  /// зазор `space-8`. Ширина одинаковая у обоих — от этого зависит переезд
   /// пилюли, и подгонять её по длине слова нельзя.
   static const _tabW = 120.0;
   static const _tabH = 48.0;
-  static const _row = _tabW * 2 + Space.s2;
-  static const _shift = _tabW + Space.s2;
+  static const _row = _tabW * 2 + Space.s8;
+  static const _shift = _tabW + Space.s8;
 
   /// Наклона нет: панель проседает ровно, без стороны.
   ///
@@ -968,7 +1494,7 @@ class _DsNavbarState extends State<DsNavbar>
       child: DsPressShadow(
         shadow: Shadows.lg,
         builder: (context, shadow) => Container(
-          padding: const EdgeInsets.all(Space.s2),
+          padding: const EdgeInsets.all(Space.s8),
           decoration: BoxDecoration(
             color: S.surfaceDefault,
             borderRadius: BorderRadius.circular(Radii.card),
@@ -1029,7 +1555,7 @@ class _DsNavbarState extends State<DsNavbar>
                     Row(
                       children: [
                         _hit(DsTab.map),
-                        const SizedBox(width: Space.s2),
+                        const SizedBox(width: Space.s8),
                         _hit(DsTab.finds),
                       ],
                     ),
@@ -1048,7 +1574,7 @@ class _DsNavbarState extends State<DsNavbar>
   Widget _labels(InkMode ink) => Row(
         children: [
           _label('Карта', ink),
-          const SizedBox(width: Space.s2),
+          const SizedBox(width: Space.s8),
           _label('Находки', ink),
         ],
       );
@@ -1087,7 +1613,7 @@ class DsStatusBar extends StatelessWidget {
     return SizedBox(
       height: Sizes.touchMin,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Space.s4),
+        padding: const EdgeInsets.symmetric(horizontal: Space.s16),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -1109,10 +1635,10 @@ class DsHandle extends StatelessWidget {
     // Блок 16 высотой: 12 сверху и полоска 44×4 (`301:741`). Снизу поля
     // нет — под ручкой сразу начинается содержимое шторки.
     return Padding(
-      padding: const EdgeInsets.only(top: Space.s3),
+      padding: const EdgeInsets.only(top: Space.s12),
       child: Container(
         width: Sizes.touchMin,
-        height: Space.s1,
+        height: Space.s4,
         decoration: BoxDecoration(
           color: S.borderStrong,
           borderRadius: BorderRadius.circular(Radii.full),

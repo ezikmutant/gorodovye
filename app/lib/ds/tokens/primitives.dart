@@ -107,6 +107,10 @@ abstract final class P {
 /// Гарнитуры.
 abstract final class FontFamily {
   /// Только Display и Heading 3xl/2xl.
+  /// Больше не используется: 2026-09-09 автор заменила Dela Gothic One
+  /// на Onest Bold во всех четырёх стилях, где она стояла (`28:359`).
+  /// Константа и файл шрифта пока на месте — снимать их отдельным решением,
+  /// вернуть акцидентную гарнитуру дешевле, чем заводить заново.
   static const display = 'Dela Gothic One';
 
   /// Всё остальное.
@@ -164,35 +168,35 @@ abstract final class Radii {
   };
 }
 
-/// Отступы. Имена — как в Figma (`space-0` … `space-40`), значения в логических
+/// Отступы. Имена — как в Figma (`space-0` … `space-160`), значения в логических
 /// пикселях.
 abstract final class Space {
   static const s0 = 0.0;
-  static const s1 = 4.0;
-  static const s2 = 8.0;
-  static const s3 = 12.0;
-  static const s4 = 16.0;
-  static const s5 = 20.0;
-  static const s6 = 24.0;
-  static const s8 = 32.0;
-  static const s12 = 48.0;
-  static const s16 = 64.0;
-  static const s20 = 80.0;
-  static const s40 = 160.0;
+  static const s4 = 4.0;
+  static const s8 = 8.0;
+  static const s12 = 12.0;
+  static const s16 = 16.0;
+  static const s20 = 20.0;
+  static const s24 = 24.0;
+  static const s32 = 32.0;
+  static const s48 = 48.0;
+  static const s64 = 64.0;
+  static const s80 = 80.0;
+  static const s160 = 160.0;
 
   static const all = <String, double>{
     'space-0': s0,
-    'space-1': s1,
-    'space-2': s2,
-    'space-3': s3,
     'space-4': s4,
-    'space-5': s5,
-    'space-6': s6,
     'space-8': s8,
     'space-12': s12,
     'space-16': s16,
     'space-20': s20,
-    'space-40': s40,
+    'space-24': s24,
+    'space-32': s32,
+    'space-48': s48,
+    'space-64': s64,
+    'space-80': s80,
+    'space-160': s160,
   };
 }
 

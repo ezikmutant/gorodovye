@@ -1,11 +1,11 @@
 {
-    "name": "gorodovye",
-    "short_name": "gorodovye",
+    "name": "Городовые",
+    "short_name": "Городовые",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#ffffff",
+    "theme_color": "#ffffff",
+    "description": "Звери, птицы и чудища на домах Москвы.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

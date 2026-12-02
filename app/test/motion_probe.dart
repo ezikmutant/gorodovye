@@ -15,6 +15,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gorodovye/ds/ds.dart';
+import 'finders.dart';
 
 /// Что видно на кадре: сдвиг, масштаб, поворот.
 class Frame {
@@ -41,7 +42,8 @@ Future<List<Frame>> sample(
     if (finder.evaluate().isEmpty) {
       out.add(Frame(i * stepMs, Matrix4.identity()..setEntry(3, 3, 0)));
     } else {
-      out.add(Frame(i * stepMs, tester.renderObject(finder).getTransformTo(null)));
+      out.add(
+          Frame(i * stepMs, tester.renderObject(finder).getTransformTo(null)));
     }
     await tester.pump(Duration(milliseconds: stepMs));
   }
@@ -78,17 +80,16 @@ Metrics report(String title, List<Frame> f, double Function(Frame) pick) {
   final first = v.first, last = v.last;
   final span = (last - first).abs();
   final jump = span == 0 ? 0.0 : (v[1] - v[0]).abs() / span;
-  final over = v.reduce((a, b) =>
-      (b - first).abs() > (a - first).abs() ? b : a);
-  final overshoot =
-      span == 0 ? 0.0 : ((over - first).abs() - span) / span;
+  final over =
+      v.reduce((a, b) => (b - first).abs() > (a - first).abs() ? b : a);
+  final overshoot = span == 0 ? 0.0 : ((over - first).abs() - span) / span;
 
   // Когда доехало: первый кадр, после которого значение больше не уходит
   // дальше одного процента фактического размаха. Считаем от размаха, а не
   // от пути — иначе у движения «туда и обратно» порог нулевой и «доехало»
   // показывает последний кадр всегда.
-  final spread = (v.reduce((a, b) => a > b ? a : b) -
-      v.reduce((a, b) => a < b ? a : b));
+  final spread =
+      (v.reduce((a, b) => a > b ? a : b) - v.reduce((a, b) => a < b ? a : b));
   var settled = v.length - 1;
   for (var i = 1; i < v.length; i++) {
     if (v.sublist(i).every((x) => (x - last).abs() < spread * 0.01 + 1e-9)) {
@@ -138,8 +139,8 @@ class _Tabs extends StatefulWidget {
 class _TabsState extends State<_Tabs> {
   DsTab tab = DsTab.map;
   @override
-  Widget build(BuildContext context) => DsNavbar(
-      active: tab, onChanged: (t) => setState(() => tab = t));
+  Widget build(BuildContext context) =>
+      DsNavbar(active: tab, onChanged: (t) => setState(() => tab = t));
 }
 
 class _Row extends StatefulWidget {
@@ -169,8 +170,8 @@ void main() {
 
     // --- навбар: переезд пилюли -----------------------------------------
     await tester.pumpWidget(bare(const _Tabs()));
-    await tester.tapAt(tester.getCenter(find.byType(DsNavbar)) +
-        const Offset(64, 0));
+    await tester
+        .tapAt(tester.getCenter(find.byType(DsNavbar)) + const Offset(64, 0));
     final pill = find.descendant(
         of: find.byType(DsNavbar), matching: find.byType(ClipRRect));
     final navbar = await sample(tester, pill, frames: 45);
@@ -201,14 +202,13 @@ void main() {
         mainAxisSize: MainAxisSize.min,
         children: [
           DsSpoiler(
-              title: 'Где искать',
-              child: Text('Подсказка', style: T.bodySm)),
+              title: 'Где искать', child: Text('Подсказка', style: T.bodySm)),
           const SizedBox(key: marker, height: 1),
         ],
       ),
     )));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Где искать'));
+    await tester.tap(findText('Где искать'));
     final grow = await sample(tester, find.byKey(marker), frames: 25);
     print('');
     print('СПОЙЛЕР');
@@ -217,8 +217,7 @@ void main() {
 
     // Раскрытие: 300 мс, как у аккордеона motion-primitives. Кривая пологая,
     // поэтому первый кадр обязан быть маленьким — рывка в начале нет.
-    expect(height.span, greaterThan(10),
-        reason: 'содержимое не раскрывается');
+    expect(height.span, greaterThan(10), reason: 'содержимое не раскрывается');
     expect(height.jump, lessThan(0.1),
         reason: 'раскрытие стартует рывком, а не пологой кривой');
     expect(height.settledMs, inInclusiveRange(272, 320),
@@ -227,7 +226,7 @@ void main() {
     // --- строка фильтра: появление галочки ------------------------------
     await tester.pumpWidget(bare(const _Row()));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Все'));
+    await tester.tap(findText('Все'));
     final check = find.descendant(
         of: find.byType(DsFilterRow), matching: find.byType(DsIcon));
     final row = await sample(tester, check, frames: 20);

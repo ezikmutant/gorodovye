@@ -21,36 +21,51 @@ double _tracking(double size, double percent) => size * percent / 100;
 List<FontVariation> _wght(double weight) => [FontVariation('wght', weight)];
 
 abstract final class T {
-  // --- Display: только Dela Gothic One, только крупные заголовки -----------
-  static const display5xl = TextStyle(
-    fontFamily: FontFamily.display,
+  // --- Display: Onest Bold, только крупные заголовки -----------------------
+  //
+  // **Гарнитура сменилась 2026-09-09.** Была Dela Gothic One — отдельная
+  // акцидентная гарнитура на четыре крупных стиля. Стала Onest Bold: автор
+  // заменила её везде в макете (`28:359`). Кегли, интерлиньяжи и трекинг
+  // остались прежними — поменялись только семейство и насыщенность.
+  //
+  // Практическое следствие: **в продукте теперь одна гарнитура**. Крупное
+  // от мелкого отличает вес и кегль, а не смена шрифта.
+  //
+  // `static final`, а не `const`: Onest — вариативный шрифт, вес задаётся
+  // осью `wght` через `fontVariations`, а это не константное выражение.
+  static final display5xl = TextStyle(
+    fontFamily: FontFamily.sans,
+    fontVariations: _wght(700),
     fontSize: FontSize.xl5,
-    fontWeight: FontWeight.w400,
+    fontWeight: FontWeight.w700,
     height: 1.10,
     letterSpacing: -0.56, // −1%
   );
 
-  static const display4xl = TextStyle(
-    fontFamily: FontFamily.display,
+  static final display4xl = TextStyle(
+    fontFamily: FontFamily.sans,
+    fontVariations: _wght(700),
     fontSize: FontSize.xl4,
-    fontWeight: FontWeight.w400,
+    fontWeight: FontWeight.w700,
     height: 1.10,
     letterSpacing: -0.40, // −1%
   );
 
   // --- Heading -------------------------------------------------------------
-  static const heading3xl = TextStyle(
-    fontFamily: FontFamily.display,
+  static final heading3xl = TextStyle(
+    fontFamily: FontFamily.sans,
+    fontVariations: _wght(700),
     fontSize: FontSize.xl3,
-    fontWeight: FontWeight.w400,
+    fontWeight: FontWeight.w700,
     height: 1.15,
     letterSpacing: -0.32, // −1%
   );
 
-  static const heading2xl = TextStyle(
-    fontFamily: FontFamily.display,
+  static final heading2xl = TextStyle(
+    fontFamily: FontFamily.sans,
+    fontVariations: _wght(700),
     fontSize: FontSize.xl2,
-    fontWeight: FontWeight.w400,
+    fontWeight: FontWeight.w700,
     height: 1.20,
   );
 

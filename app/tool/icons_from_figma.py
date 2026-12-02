@@ -29,14 +29,15 @@ DART_NAME = {
     'chevron-right': 'chevronRight', 'chevron-up': 'chevronUp',
     'map-pin': 'mapPin', 'image': 'image', 'arrow-left': 'arrowLeft',
     'expand': 'expand', 'sign': 'sign', 'calendar': 'calendar',
-    'arrow-up-down': 'arrowUpDown', 'download': 'download',
+    'arrow-up-down': 'arrowUpDown', 'download': 'download', 'trash': 'trash',
+    'rotate': 'rotate',
 }
 
 # Порядок в enum DsIconName — генерируем в нём же, чтобы файлы читались рядом.
 ORDER = ['check', 'warning', 'info', 'question', 'camera', 'eye', 'x',
          'share-2', 'sliders-horizontal', 'chevron-right', 'map-pin', 'image',
          'arrow-left', 'sign', 'chevron-up', 'expand', 'calendar',
-         'arrow-up-down', 'download']
+         'arrow-up-down', 'download', 'trash', 'rotate']
 
 
 def num(v, default=0.0):
@@ -117,7 +118,11 @@ TINT = {
     '#7E9E6B': 'S.bgSuccess',  # success-500
     '#EBC94C': 'S.bgWarning',  # warning-500
     '#8E90D8': 'S.bgInfo',     # info-500
+    '#9C2542': 'S.textError',  # error-500 — корзина: удаление необратимо
     '#FFFFFF': None,           # белый приходит от режима «На тёмном»
+    # `rotate` (919:5720, 01.10.2026) обведён голым чёрным, а не
+    # text-default; смысл тот же — красится чернильным режимом.
+    'BLACK': None,
 }
 
 

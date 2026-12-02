@@ -6,7 +6,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gorodovye/ds/ds.dart';
-import 'package:gorodovye/main.dart';
+import 'package:gorodovye/showcase_main.dart';
+import 'finders.dart';
 
 /// Компонент без приложения: только направление письма, ничего больше.
 Widget bare(Widget child) => Directionality(
@@ -24,15 +25,15 @@ void wideSurface(WidgetTester tester) {
 
 void main() {
   testWidgets('витрина строится и прокручивается до кнопок', (tester) async {
-    await tester.pumpWidget(const GorodovyeApp());
-    expect(find.text('Дизайн-система «Городовых»'), findsOneWidget);
+    await tester.pumpWidget(const ShowcaseApp());
+    expect(findText('Дизайн-система «Городовых»'), findsOneWidget);
 
     // ListView строит только видимую часть, поэтому до кнопок надо доехать.
     // Цель прокрутки обязана быть единственной: `scrollUntilVisible` требует
     // ровно один элемент — и на пустом наборе, и на множественном он падает.
     // Подходит подпись кнопки с подзаголовком, она на витрине одна.
-    await tester.scrollUntilVisible(find.text(L.trustMe), 400);
-    expect(find.text(L.found), findsWidgets);
+    await tester.scrollUntilVisible(findText(L.trustMe), 400);
+    expect(findText(L.found), findsWidgets);
   });
 
   testWidgets('матрица Button — 27 ячеек строятся', (tester) async {
@@ -51,7 +52,8 @@ void main() {
     expect(cells.length, 27);
 
     wideSurface(tester);
-    await tester.pumpWidget(bare(Wrap(spacing: 8, runSpacing: 8, children: cells)));
+    await tester
+        .pumpWidget(bare(Wrap(spacing: 8, runSpacing: 8, children: cells)));
     expect(tester.takeException(), isNull);
     expect(find.byType(DsButton), findsNWidgets(27));
   });
@@ -74,7 +76,8 @@ void main() {
     expect(cells.length, 22);
 
     wideSurface(tester);
-    await tester.pumpWidget(bare(Wrap(spacing: 8, runSpacing: 8, children: cells)));
+    await tester
+        .pumpWidget(bare(Wrap(spacing: 8, runSpacing: 8, children: cells)));
     expect(tester.takeException(), isNull);
   });
 
@@ -100,12 +103,14 @@ void main() {
     // Слоёв теперь два: нижний в покое, верхний нажатый и обрезанный кругом.
     // Проверяем оба — иначе можно не заметить, что покой уехал вместе
     // с нажатием.
-    List<Color> layers(WidgetTester t) => t
-        .widgetList<ColoredBox>(find.descendant(
+    // Заливка едет в `BoxDecoration`, а не в `ColoredBox`: у вторичной
+    // рядом с цветом лежит обводка, и Container рисует их одним слоем.
+    List<Color?> layers(WidgetTester t) => t
+        .widgetList<DecoratedBox>(find.descendant(
           of: find.byType(DsButton),
-          matching: find.byType(ColoredBox),
+          matching: find.byType(DecoratedBox),
         ))
-        .map((b) => b.color)
+        .map((b) => (b.decoration as BoxDecoration).color)
         .toList();
 
     final resting = {
@@ -136,7 +141,7 @@ void main() {
     // когда доходит до места под ней.
     expect(
       tester
-          .widgetList<Text>(find.text(L.found))
+          .widgetList<Text>(findText(L.found))
           .map((t) => t.style!.color)
           .toList(),
       [InkMode.light.textDefault, S.textAccent],
@@ -147,8 +152,7 @@ void main() {
     // Верхний слой существует, пока идёт нажатие или гашение, и уходит
     // из дерева совсем. Иначе прозрачный слой ловил бы попадания и
     // перерисовывался бы впустую на каждой кнопке экрана.
-    await tester.pumpWidget(
-        bare(DsButton(label: L.found, onPressed: () {})));
+    await tester.pumpWidget(bare(DsButton(label: L.found, onPressed: () {})));
     final wash = find.descendant(
         of: find.byType(DsButton), matching: find.byType(ClipPath));
     expect(wash, findsNothing);
@@ -173,8 +177,8 @@ void main() {
     // у выбранного просто цветом заливки.
     final sizes = <bool, Size>{};
     for (final selected in [false, true]) {
-      await tester.pumpWidget(bare(
-          DsChip(label: 'Мифические', selected: selected, onTap: () {})));
+      await tester.pumpWidget(
+          bare(DsChip(label: 'Мифические', selected: selected, onTap: () {})));
       sizes[selected] = tester.getSize(find.byType(DsChip));
     }
     expect(sizes[true], sizes[false]);
@@ -197,10 +201,10 @@ void main() {
         .color;
 
     expect(glyph(), S.inkNeutral);
-    await tester.tap(find.text('Где искать'));
+    await tester.tap(findText('Где искать'));
     await tester.pumpAndSettle();
     expect(glyph(), S.iconAccent);
-    await tester.tap(find.text('Где искать'));
+    await tester.tap(findText('Где искать'));
     await tester.pumpAndSettle();
     expect(glyph(), S.inkNeutral, reason: 'закрылся, а цвет остался');
   });
@@ -256,6 +260,115 @@ void main() {
     expect(gone, 1, reason: 'свайп вниз не убрал плашку');
   });
 
+  testWidgets('календарь набирает отрезок и начинает его заново',
+      (tester) async {
+    // Вся логика диапазона живёт в компоненте, а не на экране, и держится
+    // на трёх случаях. Третий главный: тап по закрытому отрезку начинает
+    // новый, а не растягивает старый — иначе из выбранной недели невозможно
+    // выйти, не найдя кнопку сброса.
+    final month = DateTime(2026, 9);
+    DsDateRange? range;
+    Widget cal() => bare(SizedBox(
+          width: 343,
+          child: DsCalendar(
+            month: month,
+            marked: {DateTime(2026, 9, 4)},
+            range: range,
+            last: DateTime(2026, 9, 9),
+            onRangeChanged: (r) => range = r,
+          ),
+        ));
+
+    await tester.pumpWidget(cal());
+    await tester.tap(findText('3'));
+    expect(range?.from, DateTime(2026, 9, 3));
+    expect(range?.to, isNull, reason: 'один край — ещё не отрезок');
+
+    await tester.pumpWidget(cal());
+    await tester.tap(findText('7'));
+    expect(range?.to, DateTime(2026, 9, 7));
+
+    await tester.pumpWidget(cal());
+    await tester.tap(findText('5'));
+    expect(range?.from, DateTime(2026, 9, 5));
+    expect(range?.to, isNull, reason: 'тап по готовому отрезку растянул его');
+
+    // Потянули назад — отрезок разворачивается, а не ломается.
+    await tester.pumpWidget(cal());
+    await tester.tap(findText('2'));
+    expect(range?.from, DateTime(2026, 9, 2));
+    expect(range?.to, DateTime(2026, 9, 5));
+
+    // Будущего не выбрать: находок там не бывает, и открытый день
+    // обещал бы обратное.
+    range = null;
+    await tester.pumpWidget(cal());
+    await tester.tap(findText('20'));
+    expect(range, isNull, reason: 'будущий день оказался нажимаемым');
+
+    // Повторный тап по краю отжимает выбор. Кнопки «Сбросить» нет
+    // и не нужно: снимаем тем же движением, каким ставили, — как у чипа.
+    range = DsDateRange(DateTime(2026, 9, 2), DateTime(2026, 9, 5));
+    await tester.pumpWidget(cal());
+    await tester.tap(findText('5'));
+    expect(range, isNull, reason: 'повторный тап по краю не снял отрезок');
+
+    range = DsDateRange(DateTime(2026, 9, 3));
+    await tester.pumpWidget(cal());
+    await tester.tap(findText('3'));
+    expect(range, isNull, reason: 'одиночный день не отжался');
+
+    // А по чужому дню — по-прежнему новый отрезок, а не снятие.
+    range = DsDateRange(DateTime(2026, 9, 2), DateTime(2026, 9, 5));
+    await tester.pumpWidget(cal());
+    await tester.tap(findText('8'));
+    expect(range?.from, DateTime(2026, 9, 8));
+  });
+
+  testWidgets('фигурка дышит, а по системной просьбе замирает', (tester) async {
+    // Единственное бесконечное движение в системе, и проверок ему нужно
+    // больше, чем остальным: у него нет конца, поэтому нет и момента,
+    // когда оно само перестанет мешать.
+    const mark = ValueKey('фигурка');
+    Widget breath({bool play = true, bool stilled = false}) => MediaQuery(
+          data: MediaQueryData(disableAnimations: stilled),
+          child: bare(DsBreath(
+            play: play,
+            child: const SizedBox(key: mark, width: 300, height: 300),
+          )),
+        );
+
+    double size() => tester.getRect(find.byKey(mark)).width;
+
+    await tester.pumpWidget(breath());
+    final rest = size();
+
+    // Вдох — половина цикла.
+    await tester.pump(Motion.breathPeriod ~/ 2);
+    expect(size(), greaterThan(rest), reason: 'фигурка не дышит');
+    expect(size(), closeTo(rest * Motion.breathScale, 0.5),
+        reason: 'вдох не той глубины');
+
+    // И выдох: дыхание возвращается, а не раздувает фигурку.
+    await tester.pump(Motion.breathPeriod ~/ 2);
+    expect(size(), closeTo(rest, 0.5), reason: 'выдоха нет');
+
+    // Системное «уменьшить движение» — не «помягче», а совсем: бесконечная
+    // пульсация первой мешает тем, у кого от движения кружится голова.
+    await tester.pumpWidget(breath(stilled: true));
+    await tester.pump(Motion.breathPeriod ~/ 2);
+    expect(size(), rest,
+        reason: 'дыхание не остановилось по системной просьбе');
+
+    // Выключенное дыхание — покой, а не застывший вдох.
+    await tester.pumpWidget(breath());
+    await tester.pump(const Duration(milliseconds: 1200));
+    expect(size(), greaterThan(rest));
+    await tester.pumpWidget(breath(play: false));
+    await tester.pump();
+    expect(size(), rest, reason: 'фигурка замерла на вдохе');
+  });
+
   testWidgets('плашка приезжает и уезжает, а не возникает кадром',
       (tester) async {
     // Появление и уход — одно движение снизу, на свою высоту.
@@ -268,7 +381,7 @@ void main() {
     )));
     // Меряем содержимое, а не саму плашку: сдвиг живёт внутри неё,
     // и внешняя коробка стоит на месте по построению.
-    final plate = find.text(M.saveFailed);
+    final plate = findText(M.saveFailed);
 
     await tester.pump();
     final start = tester.getRect(plate).top;
@@ -303,8 +416,8 @@ void main() {
     )));
     await tester.pumpAndSettle();
 
-    final gesture = await tester.startGesture(
-        tester.getCenter(find.byType(DsToastError)));
+    final gesture =
+        await tester.startGesture(tester.getCenter(find.byType(DsToastError)));
     // Сдвиг больше порога распознавания, но меньше порога закрытия (24).
     await gesture.moveBy(const Offset(0, 20));
     await tester.pump();
@@ -330,15 +443,15 @@ void main() {
     )));
     // Плашка теперь приезжает: пока она в пути, нажимать её незачем.
     await tester.pumpAndSettle();
-    final action = find.text(L.retry);
+    final action = findText(L.retry);
 
     double scale() => tester
-        .widget<AnimatedScale>(find.ancestor(
-            of: action, matching: find.byType(AnimatedScale)))
+        .widget<AnimatedScale>(
+            find.ancestor(of: action, matching: find.byType(AnimatedScale)))
         .scale;
     double opacity() => tester
-        .widget<AnimatedOpacity>(find.ancestor(
-            of: action, matching: find.byType(AnimatedOpacity)))
+        .widget<AnimatedOpacity>(
+            find.ancestor(of: action, matching: find.byType(AnimatedOpacity)))
         .opacity;
 
     expect(scale(), 1);
@@ -353,6 +466,55 @@ void main() {
     await tester.pumpAndSettle();
     expect(scale(), 1, reason: 'просадка не отпустила');
     expect(opacity(), 1);
+  });
+
+  testWidgets('быстрый тап заливается так же, как долгий', (tester) async {
+    // Две поломки разом, обе видны только на быстром тапе.
+    //
+    // Первая: `onTapDown` приходит не в момент касания, а когда
+    // распознаватель выиграл арену или истекли 100 мс. Тап короче этого
+    // не показывал ответа **вовсе**.
+    //
+    // Вторая: при отпускании пятно замирало там, где его застали, и гасло
+    // с четверти кнопки — «противно дёргается: нажал, убрал» (09.09.2026).
+    // Теперь оно доводит путь до конца и гаснет медленнее, чем добегает.
+    await tester.pumpWidget(bare(SizedBox(
+      width: 343,
+      child: DsButton(label: L.found, expand: true, onPressed: () {}),
+    )));
+    final wash = find.descendant(
+        of: find.byType(DsButton), matching: find.byType(ClipPath));
+    double alpha() => tester
+        .widget<Opacity>(
+            find.descendant(of: wash, matching: find.byType(Opacity)))
+        .opacity;
+
+    // Палец на 30 мс — втрое короче порога распознавания жеста.
+    final gesture =
+        await tester.startGesture(tester.getCenter(find.byType(DsButton)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 30));
+    expect(wash, findsOneWidget,
+        reason: 'короткий тап остался без заливки вовсе');
+    await gesture.up();
+
+    // Пятно живёт своё полное время и гаснет ровно, а не морганием.
+    var previous = 1.0;
+    var alive = 0;
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+      if (wash.evaluate().isEmpty) break;
+      final now = alpha();
+      expect(now, lessThanOrEqualTo(previous + 0.001),
+          reason: 'заливка не гаснет ровно');
+      previous = now;
+      alive += 16;
+    }
+    expect(alive, greaterThan(250),
+        reason: 'заливка исчезла раньше, чем успела разлиться');
+
+    await tester.pumpAndSettle();
+    expect(wash, findsNothing);
   });
 
   testWidgets('карточка проседает под пальцем, а не парит', (tester) async {
@@ -380,8 +542,8 @@ void main() {
             .distance;
 
     final rest = corner(Offset.zero);
-    final gesture =
-        await tester.startGesture(tester.getTopLeft(card) + const Offset(20, 20));
+    final gesture = await tester
+        .startGesture(tester.getTopLeft(card) + const Offset(20, 20));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
 
@@ -400,6 +562,40 @@ void main() {
         reason: 'карточка не вернулась в плоскость');
   });
 
+  testWidgets('карточка проседает и под живым пальцем, который шевелится',
+      (tester) async {
+    // Живой палец на стекле не стоит: экран шлёт движение каждый кадр,
+    // даже когда человек держит палец неподвижно. Три дня карточка альбома
+    // «не реагировала на тап» (автор, 09–11.09.2026), а тесты и тапы
+    // через adb проходили — у них движений нет. Замер на Galaxy S25 Ultra
+    // 11.09.2026: удержание 400 мс без движений просаживает край на
+    // 18 пикселей, удержание с движениями — ни на один.
+    await tester.pumpWidget(
+        bare(const DsTilt(child: SizedBox(width: 164, height: 228))));
+    final card = find.byType(DsTilt);
+    final box = tester.renderObject<RenderBox>(
+        find.descendant(of: card, matching: find.byType(SizedBox)));
+    double width() =>
+        (box.localToGlobal(const Offset(164, 114)) -
+                box.localToGlobal(const Offset(0, 114)))
+            .distance;
+
+    final rest = width();
+    final center = tester.getCenter(card);
+    final gesture = await tester.startGesture(center);
+    for (var i = 0; i < 30; i++) {
+      await gesture.moveTo(center + Offset(i.isEven ? 0.5 : 0, 0));
+      await tester.pump(const Duration(milliseconds: 8));
+    }
+
+    expect(rest - width(), greaterThan(164 * (1 - Motion.pressScale) * 0.8),
+        reason: 'палец шевелится — и карточка стоит, как не нажатая');
+
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(width(), closeTo(rest, 0.5), reason: 'карточка не вернулась');
+  });
+
   testWidgets('навбар проседает под пальцем, но пилюля едет как ехала',
       (tester) async {
     // Просаживается панель целиком, а не отдельный таб: у невыбранного таба
@@ -410,8 +606,8 @@ void main() {
     // не трогает — «переезжает норм» (09.09.2026). `DsTilt` ловит палец
     // `Listener`, тот не входит в арену жестов, и тап по табу доходит.
     DsTab? tapped;
-    await tester.pumpWidget(bare(
-        DsNavbar(active: DsTab.map, onChanged: (t) => tapped = t)));
+    await tester.pumpWidget(
+        bare(DsNavbar(active: DsTab.map, onChanged: (t) => tapped = t)));
     final bar = find.byType(DsNavbar);
     final box = tester.renderObject<RenderBox>(
         find.descendant(of: bar, matching: find.byType(Container)).first);
@@ -461,11 +657,11 @@ void main() {
       ),
     )));
 
-    BoxShadow now() => ((tester
-                .widget<DecoratedBox>(find.byType(DecoratedBox))
-                .decoration as BoxDecoration)
-            .boxShadow!)
-        .single;
+    BoxShadow now() =>
+        ((tester.widget<DecoratedBox>(find.byType(DecoratedBox)).decoration
+                    as BoxDecoration)
+                .boxShadow!)
+            .single;
 
     final calm = Shadows.md.single;
     expect(now().blurRadius, calm.blurRadius, reason: 'в покое тень не своя');

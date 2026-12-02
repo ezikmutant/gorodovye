@@ -167,6 +167,14 @@ const glyphs = <DsIconName, List<GlyphPart>>{
     GlyphPart('M4.5 7L8 10.5L11.5 7'),
     GlyphPart('M2.5 13.5L13.5 13.5'),
   ],
+  // trash — 1 кусок
+  DsIconName.trash: [
+    GlyphPart('M5.361 2.062L10.639 2.062M1.403 4.042L14.597 4.042M12.618 4.042L11.967 13.938L4.057 13.938L3.382 4.042M6.681 6.689L6.681 11.292M9.319 6.689L9.319 11.292'),
+  ],
+  // rotate — 1 кусок
+  DsIconName.rotate: [
+    GlyphPart('M9.157 2.215C9.157 2.215 9.649 2.285 11.682 4.318C13.715 6.352 13.715 9.648 11.682 11.682C10.961 12.402 10.082 12.867 9.157 13.077M9.157 5.686L9.157 2.215L12.628 2.215M6.843 13.785C6.843 13.785 6.352 13.715 4.318 11.682C2.285 9.648 2.285 6.351 4.318 4.318C5.039 3.598 5.918 3.132 6.843 2.923M6.843 10.314L6.843 13.785L3.372 13.785'),
+  ],
 };
 
 /// Глифы, у которых в наборе свой цвет. Остальные шестнадцать берут
@@ -179,4 +187,5 @@ const glyphTint = <DsIconName, Color>{
   DsIconName.check: S.bgSuccess,
   DsIconName.warning: S.bgWarning,
   DsIconName.info: S.bgInfo,
+  DsIconName.trash: S.textError,
 };
